@@ -53,7 +53,8 @@ export interface MobileNavProps {
  * drawer — the section's page cards — with the same nav buttons poking
  * through onto the sheet and a close button at the bottom-right. Tapping
  * that same item again, Escape, the scrim, or the close button dismisses it
- * (and fires `onClose`). Hidden at `md` and up, where the Shell's rails
+ * (and fires `onClose`). The page can't scroll while the drawer is open.
+ * Hidden at `md` and up, where the Shell's rails
  * take over. Place it in the Shell's `overline` slot.
  */
 export function MobileNav({
@@ -83,6 +84,26 @@ export function MobileNav({
     };
     document.addEventListener('keydown', onKey);
     return () => document.removeEventListener('keydown', onKey);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [open]);
+
+  // While the drawer is open only the drawer scrolls: the page behind it is
+  // locked. Crossing into `md` (a rotate or resize) hides the drawer in CSS,
+  // so close it there too rather than leave the page locked with nothing shown.
+  useEffect(() => {
+    if (!open) return;
+    const root = document.documentElement;
+    const previousOverflow = root.style.overflow;
+    root.style.overflow = 'hidden';
+    const wide = window.matchMedia('(min-width: 48rem)');
+    const onChange = (event: MediaQueryListEvent) => {
+      if (event.matches) close();
+    };
+    wide.addEventListener('change', onChange);
+    return () => {
+      root.style.overflow = previousOverflow;
+      wide.removeEventListener('change', onChange);
+    };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [open]);
 
@@ -167,16 +188,20 @@ export function MobileNav({
           >
             <div className="relative flex h-full shadow-xl">
               {secondaryRail}
-              <Stack
-                as="nav"
-                direction="row"
-                align="center"
-                justify="end"
-                gap="sm"
-                className="absolute inset-x-0 top-0 h-14 pl-4 pr-3"
-              >
-                {navButtons()}
-              </Stack>
+              {/* Their own surface, so they stay legible over whatever
+                  scrolls underneath. Inset and padding add up to the top
+                  bar's `pr-3`, so the buttons don't move as the drawer opens. */}
+              <div className="absolute right-1.5 top-0 flex h-14 items-center">
+                <Stack
+                  as="nav"
+                  direction="row"
+                  align="center"
+                  gap="sm"
+                  className="rounded-md bg-chrome-surface p-1.5 shadow-sm"
+                >
+                  {navButtons()}
+                </Stack>
+              </div>
               <Button
                 variant="iconOnly"
                 size="sm"
