@@ -1,3 +1,12 @@
+# [0.11.0](https://github.com/gradyjasonng/gestral-ui/compare/v0.10.2...v0.11.0) (2026-12-10)
+
+
+### Features
+
+* **Dialog:** add a modal dialog on the native element ([e372a88](https://github.com/gradyjasonng/gestral-ui/commit/e372a88ed62e2b31281579b242314d2134be7bab))
+* **RailSection:** add an action slot to the heading ([8cfb88b](https://github.com/gradyjasonng/gestral-ui/commit/8cfb88bc5431e06a48320e2526e93b54ca24f117))
+* **TextArea:** add a multi-line field that grows with its content ([e8609cf](https://github.com/gradyjasonng/gestral-ui/commit/e8609cf7d09e6fd4f630f34bf80879546c64b112))
+
 ## [0.10.2](https://github.com/gradyjasonng/gestral-ui/compare/v0.10.1...v0.10.2) (2026-12-10)
 
 
