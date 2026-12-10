@@ -4,7 +4,7 @@ A React and Tailwind v4 component library that borrows its visual language from 
 
 It is also an argument. AI-built interfaces don't have to look the same, if the foundation they start from carries taste and opinions that the agent can read.
 
-[Source](https://github.com/gradyjasonng/gestral-ui) · [npm](https://www.npmjs.com/package/@gradyjasonng/gestral-ui)
+[Storybook](https://main--6a58691b5cdafff733026425.chromatic.com) · [Source](https://github.com/gradyjasonng/gestral-ui) · [npm](https://www.npmjs.com/package/@gradyjasonng/gestral-ui)
 
 ## For Humans
 
