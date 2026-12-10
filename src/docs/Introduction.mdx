@@ -1,0 +1,42 @@
+import { Meta, Canvas } from '@storybook/addon-docs/blocks';
+import * as Specimens from './Introduction.stories';
+
+<Meta title="Introduction" />
+
+# Gestral: an interface that behaves like a design tool
+
+A tour of the one big opinion: reading a page can borrow the language of designing one. Every example below is the real component, not a picture of it.
+
+## Frames hold content
+
+`Artboard` is the main wrapper for anything on the page. At rest it stays out of the way. Hover or tab to a frame and its outline picks up a colour that says what's inside: emerald for static content, blue for interactive, purple for embeds. Frames nested inside the one you hover show dashed outlines, so you can see the layers.
+
+<Canvas of={Specimens.Frames} sourceState="none" />
+
+### For Humans
+
+I'm mostly quite proud of the artboard. It's the main wrapper for any kind of content in the system. It doesn't fully replicate Figma's frames, but it evokes that metaphor, where things are dashed out if they're out of focus. Within, you're trying to get across the idea of different layers to a certain domain: deconstructing what you see on screen and highlighting different elements in a way that's hopefully not too obtrusive, while still keeping its role as a mostly presentational piece of UI.
+
+## Connectors show relationships
+
+`Connector` draws a line between two things, with a closed set of styles. You choose what the relationship is, and colour, dash and arrowheads follow.
+
+<Canvas of={Specimens.Connected} sourceState="none" />
+
+## Comments annotate
+
+`Comment` puts an aside inline, without moving the paragraph around it.
+
+<Canvas of={Specimens.Annotated} sourceState="none" />
+
+## Layers are the table of contents
+
+`LayerList` mirrors a page's frames in the rail, so navigation reads like a layers panel.
+
+<Canvas of={Specimens.Layers} sourceState="none" />
+
+## Where to go next
+
+- **Design Tokens → Palette** for colour, type, radius and spacing.
+- **Primitives** for the building blocks. Check here before building anything new.
+- **Shell** for the page layout: rails, canvas and frames.
