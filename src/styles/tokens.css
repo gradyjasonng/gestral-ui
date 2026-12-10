@@ -103,8 +103,8 @@
     --color-canvas-muted:            var(--color-stone-900);
     --color-canvas-border:           var(--color-stone-800);
     --color-canvas-text-primary:     var(--color-stone-100);
-    --color-canvas-text-secondary:   var(--color-stone-400);
-    --color-canvas-text-muted:       var(--color-stone-500);
+    --color-canvas-text-secondary:   var(--color-stone-300);
+    --color-canvas-text-muted:       var(--color-stone-400);
 
     --color-editorial-surface:       var(--color-stone-900);
     --color-editorial-text-primary:  var(--color-stone-200);
