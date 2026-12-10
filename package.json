@@ -15,7 +15,8 @@
       "types": "./dist/index.d.ts"
     },
     "./styles": "./dist/index.css",
-    "./theme": "./dist/theme.css"
+    "./theme": "./dist/theme.css",
+    "./tailwind": "./dist/tailwind.css"
   },
   "files": [
     "dist",
