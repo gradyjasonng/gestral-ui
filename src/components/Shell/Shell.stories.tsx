@@ -63,7 +63,7 @@ export const CanvasLayout: Story = {
 /**
  * Top-level index-page composition: an expanded SiteRail alone (no
  * CanvasRail) in the `rails` slot, paired with a Page in the `canvas` slot.
- * Use this layout for Home/Blog/Work index pages where there's no sibling
+ * Use this layout for index pages where there's no sibling
  * "Pages" list or table of contents to show — just the top-level site nav.
  */
 export const PageLayout: Story = {

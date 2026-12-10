@@ -27,7 +27,7 @@ function Swatch({ name, className }: { name: string; className: string }) {
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <div className="mb-10">
-      <p className="font-display uppercase text-xs text-accent-default mb-4 tracking-widest">{title}</p>
+      <p className="font-display uppercase text-xs text-accent-text mb-4 tracking-widest">{title}</p>
       <div className="flex flex-wrap gap-4">{children}</div>
     </div>
   );
@@ -38,7 +38,7 @@ const ICON_SIZES = ['xs', 'sm', 'md', 'lg', 'xl'] as const;
 /**
  * Reference sheet for every design token, grouped by namespace — colors
  * (`chrome.*`, `canvas.*`, `editorial.*`, `accent.*`, `secondary.*`,
- * `input.*`, `selection.*`, `category.work.*`), typography (font families
+ * `input.*`, `selection.*`), typography (font families
  * and the full `Text` size/leading scale), radius, spacing, and icon sizes.
  * Not a real usable component — it's a docs-only page (`tags: ['!autodocs']`
  * opts it out of the autodocs tab) for checking token values visually

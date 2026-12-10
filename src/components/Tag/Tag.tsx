@@ -13,10 +13,10 @@ const variantClass: Record<Exclude<TagVariant, 'solid'>, string> = {
 };
 
 const solidPaletteClass: Record<TagPalette, string> = {
-  chrome: '[background:var(--color-chrome-border-emphasis)] text-white',
-  emerald: '[background:var(--color-selection-emerald)] text-white',
-  blue: '[background:var(--color-selection-blue)] text-white',
-  purple: '[background:var(--color-selection-purple)] text-white',
+  chrome: '[background:var(--color-chrome-border-emphasis)] text-chrome-text-primary',
+  emerald: '[background:var(--color-selection-emerald-text)] text-chrome-surface',
+  blue: '[background:var(--color-selection-blue-text)] text-chrome-surface',
+  purple: '[background:var(--color-selection-purple-text)] text-chrome-surface',
 };
 
 export interface TagProps extends HTMLAttributes<HTMLElement> {
@@ -27,7 +27,7 @@ export interface TagProps extends HTMLAttributes<HTMLElement> {
    *   thumbnail).
    * - `inset`: a plain border, no fill or shadow, for sitting inside a
    *   surface-coloured panel (a metadata list).
-   * - `solid`: an opaque colour fill (see `palette`) with white text — a
+   * - `solid`: an opaque colour fill (see `palette`) with contrasting text — a
    *   called-out annotation rather than metadata, e.g. a `Connector`'s
    *   on-line label.
    */

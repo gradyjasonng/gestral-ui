@@ -18,7 +18,7 @@ const placeholder = (
     <Text variant="hero" className="text-chrome-text-primary mt-20">
       Page Title
     </Text>
-    <Text variant="subheading2" className="text-chrome-text-primary mb-sp-lg">
+    <Text variant="subheading2" as="h2" className="text-chrome-text-primary mb-sp-lg">
       Subtitle
     </Text>
     <CardGrid.render />
@@ -28,7 +28,7 @@ const placeholder = (
 /**
  * Sensible default width (`w-[960px]`, capped by `max-w-full` so it never
  * overflows a narrow viewport). This is the layout to use for top-level
- * index pages (Home/Blog/Work) — it pairs with an expanded SiteRail and no
+ * index pages — it pairs with an expanded SiteRail and no
  * CanvasRail, unlike Artboard-based leaf pages which use Canvas instead.
  */
 export const Default: Story = {

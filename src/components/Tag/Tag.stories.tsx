@@ -57,7 +57,7 @@ export const BothVariants: Story = {
 };
 
 /**
- * `solid` — an opaque colour fill with white text, for a called-out
+ * `solid` — an opaque colour fill with contrasting text, for a called-out
  * annotation rather than metadata (e.g. `Connector`'s on-line label).
  * `palette` picks the fill: `chrome` (default, a neutral emphasis fill) or
  * the `emerald`/`blue`/`purple` "selection" colours `Artboard`/`Connector`

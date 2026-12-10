@@ -5,6 +5,7 @@ const meta = {
   title: 'Forms/InputText',
   component: InputText,
   tags: ['autodocs'],
+  args: { 'aria-label': 'Example field' },
   decorators: [
     (Story) => (
       <div className="bg-chrome-surface p-8 w-64">
