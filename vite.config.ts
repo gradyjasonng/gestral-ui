@@ -84,6 +84,13 @@ export default defineConfig({
       // closeBundle fires on that build too, since it's registered globally here.
       mkdirSync(resolve(dirname, 'dist'), { recursive: true });
       writeFileSync(resolve(dirname, 'dist/theme.css'), theme);
+      // tailwind.css is the one-line consumer entry (exported as `./tailwind`).
+      // @source resolves relative to the file it's written in, so consumers
+      // don't need their own path into node_modules.
+      writeFileSync(
+        resolve(dirname, 'dist/tailwind.css'),
+        "@source './index.mjs';\n@import './index.css';\n@import './theme.css';\n",
+      );
     },
   }],
   resolve: {

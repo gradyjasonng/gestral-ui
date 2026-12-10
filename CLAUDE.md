@@ -33,22 +33,18 @@ could silently outrank a consumer's `sm:`-prefixed responsive variant.
 
 Consequences:
 - **Consumers must add `tailwindcss` themselves** (declared as a
-  `peerDependency`) and point a Tailwind `@source` directive at
-  `node_modules/@gradyjasonng/gestral-ui/dist` so their own build generates
-  whatever stock utility classes gestral-ui's components actually use.
-  Example, in the consumer's global CSS:
+  `peerDependency`) and import the single consumer entry, `./tailwind`:
   ```css
   @import 'tailwindcss';
-  @source '../../node_modules/@gradyjasonng/gestral-ui/dist';
-  @import '@gradyjasonng/gestral-ui/styles';
-  @import '@gradyjasonng/gestral-ui/theme';
+  @import '@gradyjasonng/gestral-ui/tailwind';
   ```
-  That path must stay a real filesystem path, not the bare package name —
-  `@source` resolves as a literal glob, not npm module resolution, so
-  `@source '@gradyjasonng/gestral-ui'` silently matches nothing. It also
-  must point at `dist/` specifically, not the package root: our own
-  `.gitignore` excludes `dist/`, and Tailwind's directory-walk respects
-  `.gitignore`, so pointing at the root silently skips it.
+- `dist/tailwind.css` is written by `vite.config.ts`'s `generate-theme-css`
+  plugin. It pulls in `index.css` and `theme.css` and carries
+  `@source './index.mjs'`, so the consumer's build generates the stock utility
+  classes gestral-ui's components use. `@source` resolves relative to the file
+  it's written in, as a literal glob (not npm module resolution), so keep it a
+  relative path to the built JS. `./styles` and `./theme` remain exported for
+  consumers who wire up `@source` themselves.
 - `dist/index.css` still ships everything that **isn't** JIT-scan-dependent
   in the normal sense: `@theme` registrations, `@font-face`s, and hand-written
   CSS like `.prose`.
