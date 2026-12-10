@@ -1,3 +1,15 @@
+# [0.10.0](https://github.com/gradyjasonng/gestral-ui/compare/v0.9.1...v0.10.0) (2026-12-10)
+
+
+### Bug Fixes
+
+* meet contrast checks and fail tests on a11y violations ([35c0ac4](https://github.com/gradyjasonng/gestral-ui/commit/35c0ac43b617c5047829dfb59325f1559263d67f))
+
+
+### Features
+
+* add a ./tailwind entry for one-line consumer setup ([0b2d1f0](https://github.com/gradyjasonng/gestral-ui/commit/0b2d1f067c768e87fad91a461ae2df4fba312ede))
+
 ## [0.9.1](https://github.com/gradyjasonng/gestral-ui/compare/v0.9.0...v0.9.1) (2026-11-23)
 
 
