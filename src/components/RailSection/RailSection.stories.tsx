@@ -43,3 +43,12 @@ export const Default: Story = {
     ),
   },
 };
+
+/** `action` puts a control at the right end of the heading. */
+export const WithAction: Story = {
+  args: {
+    ...Default.args,
+    label: 'Recents',
+    action: <Button size="sm">Clear</Button>,
+  },
+};
