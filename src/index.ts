@@ -25,6 +25,8 @@ export { LabelledIconButton } from './components/Button/LabelledIconButton';
 export type { LabelledIconButtonProps, LabelledIconButtonDirection } from './components/Button/LabelledIconButton';
 export { InputText } from './components/InputText/InputText';
 export type { InputTextProps } from './components/InputText/InputText';
+export { TextArea } from './components/TextArea/TextArea';
+export type { TextAreaProps } from './components/TextArea/TextArea';
 export { Dialog } from './components/Dialog/Dialog';
 export type { DialogProps } from './components/Dialog/Dialog';
 export { Tag } from './components/Tag/Tag';
