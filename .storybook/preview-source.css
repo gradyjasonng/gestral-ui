@@ -10,3 +10,18 @@
  * this file into the same root so the directive actually applies. */
 @source '../src/**/*.{ts,tsx}';
 @import '../src/styles/global.css';
+
+/* Tokens flip with the OS colour scheme (tokens.css), but nothing there paints
+ * the page: an app puts its own surface behind the components. Storybook is
+ * the app here, so it does the same, in the canvas and in docs' story blocks.
+ * Without this, dark-mode components sit on the browser's white. The chrome
+ * surface is white in light mode, so only dark mode looks different. */
+:root {
+  color-scheme: light dark;
+}
+
+body,
+.docs-story {
+  background-color: var(--color-chrome-surface);
+  color: var(--color-chrome-text-primary);
+}

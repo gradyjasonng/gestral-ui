@@ -1,8 +1,17 @@
 import type { Preview } from '@storybook/react-vite';
+import { themes } from 'storybook/theming';
 import './preview-source.css';
+
+// Docs pages have their own theme, light unless told otherwise. Follow the OS,
+// as the tokens and Storybook's own sidebar do.
+const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
 
 const preview: Preview = {
   parameters: {
+    docs: {
+      theme: prefersDark ? themes.dark : themes.light,
+    },
+
     options: {
       storySort: { order: ['Readme', 'Introduction', '*'] },
     },
