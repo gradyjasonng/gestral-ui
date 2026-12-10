@@ -24,8 +24,7 @@
   /* Headings
    * Self-referential (`&:is(h1, ...)`, not just `& h1`): `p`/`h1`–`h6`/
    * `strong`/`em`/`blockquote`/`ul`/`ol`/`li` are always auto-wrapped by
-   * gradaigh-astro's `ProseP`/`ProseH1`/etc (see its `components` map
-   * override), which merges the `prose` class directly onto the real tag —
+   * the consumer's MDX `components` overrides, which merge the `prose` class directly onto the real tag —
    * so these never need a `.prose`-classed ancestor to match; `.prose` on
    * the element itself is enough. No vertical margin on any of these on
    * purpose: spacing between artboarded blocks is the artboard's own

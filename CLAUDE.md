@@ -18,7 +18,7 @@ The short version: Gestral's visual language is a **deconstructed design tool UI
 - `tokens.css`'s `:root` token *values* (colors, fonts, icon-size) are hand-authored; its `@theme inline { ... }` Tailwind-registration block is **fully generated** (nothing hand-maintained there, for any token family) into a single gitignored `src/styles/generated.css` (imported by `tokens.css`), via `vite.config.ts`'s `generate-tokens-css` plugin. The text-size, radius, and spacing scale *values* are also generated, from `src/lib/{textScale,radiusScale,spacingScale}.ts` — those are the source of truth for that scale (including `Text.tsx`'s HTML element/font classes and the `@source` safelist Tailwind needs since `Text.tsx` builds its class via template literal). Edit `tokens.css`'s `:root` values or the TS modules — never `generated.css` directly.
 - `dist/theme.css` (generated from `tokens.css` at build time) is the consumable stylesheet for downstream apps (exported as `./theme`)
 - Components live in `src/components/`, each with a `.tsx` and a `.stories.tsx`
-- No hex values in component code — all colours reference semantic tokens (`chrome.*`, `canvas.*`, `editorial.*`, `accent.*`, `category.work.*`)
+- No hex values in component code — all colours reference semantic tokens (`chrome.*`, `canvas.*`, `editorial.*`, `accent.*`, `secondary.*`, `input.*`, `selection.*`)
 
 ### The `./styles` export (`dist/index.css`) does not ship stock Tailwind utilities
 

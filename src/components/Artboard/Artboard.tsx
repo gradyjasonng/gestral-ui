@@ -67,7 +67,7 @@ export interface ArtboardOwnProps {
   isAlwaysOutlined?: boolean;
   /**
    * Includes this Artboard as an entry in the page's table of contents
-   * (built by `gradaigh-astro`'s remark plugin from the MDX source — this
+   * (built by the consumer from the MDX source — this
    * prop does nothing at render time, it's a compile-time marker read
    * straight off the JSX attribute). Omit it (the default) to keep an
    * Artboard out of the TOC entirely — most Artboards, e.g. one wrapping a

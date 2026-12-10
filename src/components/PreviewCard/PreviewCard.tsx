@@ -35,7 +35,7 @@ export interface PreviewCardProps {
 }
 
 /**
- * The thumbnail + title/description grid card used for blog/work index
+ * The thumbnail + title/description grid card used for index
  * listings — a bordered `Card` with the thumbnail filling most of it, the
  * `date` and `categoryLabel`/`tags` pinned as chrome chips to its top-right
  * and bottom-right corners, and a title/description block below. Pass a
