@@ -20,7 +20,7 @@ export interface PageListProps {
   className?: string;
 }
 
-/** A list of sibling pages (e.g. every blog post, or a curated "recent" set), each a compact link that reveals `previewCard` on hover/focus. The `active` entry — the current page — is inert instead: a plain bolded label with no link, no hover/focus preview, since there's nowhere to navigate to. Paginated client-side once there are more than `pageSize` entries — opens to whichever page contains the `active` item, not always the first. The visible list is always padded out to `pageSize` rows tall with blank spacers, so the section keeps a fixed height between pages and when a section has fewer entries. Render inside a `RailSection label="Pages"`. */
+/** A list of sibling pages (e.g. every page in a section, or a curated "recent" set), each a compact link that reveals `previewCard` on hover/focus. The `active` entry — the current page — is inert instead: a plain bolded label with no link, no hover/focus preview, since there's nowhere to navigate to. Paginated client-side once there are more than `pageSize` entries — opens to whichever page contains the `active` item, not always the first. The visible list is always padded out to `pageSize` rows tall with blank spacers, so the section keeps a fixed height between pages and when a section has fewer entries. Render inside a `RailSection label="Pages"`. */
 export function PageList({ pages, pageSize = 6, className }: PageListProps) {
   const activeIndex = useMemo(() => pages.findIndex((p) => p.active), [pages]);
   const pageCount = Math.ceil(pages.length / pageSize);

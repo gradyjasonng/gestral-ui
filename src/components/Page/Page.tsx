@@ -8,7 +8,7 @@ export interface PageProps {
 
 const DEFAULT_WIDTH = 'w-3xl [&>*]:w-3xl';
 
-/** Layout surface for top-level index pages (Home/Blog/Work) — pairs with an expanded SiteRail, no CanvasRail. */
+/** Layout surface for top-level index pages — pairs with an expanded SiteRail, no CanvasRail. */
 export function Page({ children, className }: PageProps) {
   return (
     <div

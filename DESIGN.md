@@ -4,7 +4,7 @@
 
 Gestral's visual language is a **deconstructed design tool UI**. The reference point is Figma — specifically Figma Web, which has no top toolbar and instead puts everything into a left rail. Gestral is not a skin of Figma; it borrows Figma's structural vocabulary and scatters those motifs deliberately through an otherwise original layout.
 
-The result should feel like: *a personal site built by someone who lives in design tools — and can't quite help it showing.*
+The result should feel like: *an interface built by someone who lives in design tools — and can't quite help it showing.*
 
 ---
 
@@ -14,22 +14,22 @@ The global shell has two regions.
 
 ### Left rail (always present)
 
-- **Top:** site header block — site title with a small emerald dot, parent breadcrumb context above it when navigating deeper than Home
-- **Middle:** panel sections — "Pages" on Home/section views, "Layers" on individual post/case study views (the panel label changes; the tree becomes the article ToC)
-- **Bottom:** icon rail — GitHub, LinkedIn, theme toggle, search
+- **Top:** header block — title with a small emerald dot, parent breadcrumb context above it on nested pages
+- **Middle:** labelled panel sections — navigation, or a table of contents. The consumer supplies labels and items.
+- **Bottom:** icon rail for consumer-supplied links and actions
 
 ### Canvas (everything else)
 
-- Pure white background (stone-900 in dark mode)
+- Neutral-gray ground (`neutral-100`; `stone-950` in dark mode)
 - Content regions are introduced with a **frame label**: a small uppercase tag with an emerald square-outline prefix, like Figma's artboard labels
-- On post pages, embedded Figma iframes are wrapped in a styled artboard container (emerald border, frame label floating above)
+- Embedded Figma iframes are wrapped in a styled artboard container (emerald border, frame label floating above)
 
 There is no persistent right panel. No top toolbar. Navigation, context, and ToC all live in the left rail.
 
 ### Rail pairing convention
 
-- **Canvas + CanvasRail** (collapsed SiteRail) — post/case-study pages. Deconstructed, artboard-heavy: embedded content wrapped in `Artboard`, pannable/zoomable `Canvas`.
-- **Page** (expanded SiteRail, no CanvasRail) — top-level index pages (Home/Blog/Work): hero title and a `PreviewCard` grid on a plain content surface.
+- **Canvas + CanvasRail** (collapsed SiteRail) — leaf pages. Deconstructed, artboard-heavy: embedded content wrapped in `Artboard`, pannable/zoomable `Canvas`.
+- **Page** (expanded SiteRail, no CanvasRail) — top-level index pages: hero title and a `PreviewCard` grid on a plain content surface.
 
 `CanvasRail`'s panel section labels ("Layers", "Info") are presentation copy only — they don't imply a `Page` component is present.
 
@@ -37,11 +37,12 @@ There is no persistent right panel. No top toolbar. Navigation, context, and ToC
 
 ## 3. Navigation Behaviour
 
-| Context | Header title | Crumb above | Panel label | Panel content |
-|---------|-------------|-------------|-------------|---------------|
-| Home | "grady.ng" | — | Pages | Home / Blog / Work |
-| Blog or Work | "Blog" / "Work" | Home | Pages | Home / Blog / Work |
-| Post / case study | Post title (truncated) | Home › Blog or Home › Work | Layers | Article ToC |
+| Context | Header title | Crumb above | Panel content |
+|---------|-------------|-------------|---------------|
+| Index page | Section name | Parent, if any | Sibling pages |
+| Leaf page | Page title (truncated) | Path to the page | Table of contents |
+
+Page names, hierarchy and what each section means belong to the consumer.
 
 ---
 
@@ -51,9 +52,9 @@ Three typefaces, three semantic roles — never mixed within the same element.
 
 | Token | Face | Role | Usage |
 |-------|------|------|-------|
-| `font.display` | **Kombi** (custom, uppercase only) | Display | Major headings, frame labels, site header title |
+| `font.display` | **Kombi** (custom, uppercase only) | Display | Major headings, frame labels, header title |
 | `font.ui` | **Plus Jakarta Sans** | UI / Chrome | Nav labels, card metadata, body copy, captions |
-| `font.editorial` | **Lora** | Editorial | Longform prose inside posts and case studies only |
+| `font.editorial` | **Lora** | Editorial | Longform prose only |
 
 Type scale follows Tailwind v4's fluid scale. No bespoke sizes outside the scale.
 
@@ -86,33 +87,36 @@ Tailwind emerald palette. Primary interactive states use `emerald-500` on light 
 
 | Role | Value |
 |------|-------|
-| Canvas | `white` (#ffffff) |
-| Rail / chrome | `stone-50` (#fafaf9 — warm off-white, not grey) |
-| Hairline borders | `stone-200` |
+| Canvas | `neutral-100` |
+| Rail / chrome | `white` |
+| Editorial | `neutral-50` |
+| Hairline borders | `stone-200` (chrome), `neutral-200` (canvas) |
 | Emphasis borders | `stone-300` |
 
 ### Surfaces — dark mode
 
 | Role | Value |
 |------|-------|
-| Canvas | `stone-900` |
-| Rail / chrome | `stone-950` |
-| Hairline borders | `stone-800` |
-| Emphasis borders | `stone-700` |
+| Canvas | `stone-950` |
+| Rail / chrome | `stone-900` |
+| Editorial | `stone-900` |
+| Hairline borders | `stone-700` (chrome), `stone-800` (canvas) |
+| Emphasis borders | `stone-600` |
 
-### Categorical colours
+### Interaction colours
 
-| Category | Light | Dark |
-|----------|-------|------|
-| Blog content | emerald family | emerald family (shifted) |
-| Work/case study content | `violet-500` | `violet-400` |
-| General UI | stone neutrals | stone neutrals |
+| Palette | Light | Dark | Role |
+|---------|-------|------|------|
+| `accent` | `emerald-500` | `emerald-400` | Primary interactive states |
+| `secondary` | `violet-600` | `violet-400` | Secondary interactive states |
+| `input` | `blue-500` | `blue-400` | Default for form and input controls |
+| `selection` | blue, purple, emerald `500` | same families, `400` | Decorative selection affordances (e.g. `Artboard`) |
 
-No purple that visually references Figma's brand. Violet is distinct enough and used only for the Work category, not for interactive states.
+No purple that visually references Figma's brand. Violet is distinct enough to serve as the secondary palette.
 
 ### Mode
 
-System preference by default. Manual toggle available via the icon rail. Both modes are fully specified — no partial dark mode support.
+Follows the system preference (`prefers-color-scheme`); the library ships no manual toggle. Both modes are fully specified — no partial dark mode support.
 
 ---
 
@@ -129,7 +133,9 @@ These specific Figma UI elements appear as design motifs. Use them where they ea
 | **Icon rail** | Bottom of left panel. Compressed version of Figma's left icon strip. |
 | **PreviewCard thumbnails** | Cards on the home grid carry a layer name in small text above the thumbnail image |
 
-**Motifs intentionally not used:** toolbar, properties inspector (right panel), comment bubbles, cursor presence, component badges.
+`Comment` borrows the comment bubble as an inline annotation in prose.
+
+**Motifs intentionally not used:** toolbar, properties inspector (right panel), cursor presence, component badges.
 
 ---
 
@@ -143,17 +149,24 @@ Do not add `transition-*` utilities as a default habit on interactive elements. 
 
 ## 8. Token Naming Philosophy
 
-Tokens are organised in three semantic zones that map directly to the layout:
+Surface tokens are organised in three semantic zones that map directly to the layout:
 
 | Zone | Scope |
 |------|-------|
 | `chrome.*` | Left rail, borders, panel surfaces |
-| `canvas.*` | Page content area, prose surfaces |
-| `editorial.*` | Longform prose (Lora), post body |
+| `canvas.*` | Page content area |
+| `editorial.*` | Longform prose (Lora) |
 
-Each zone has its own surface, text, and border tokens, resolved from shared Tailwind primitives. Light and dark mode are separate token sets, not overrides — both are fully specified.
+Interaction palettes (`accent`, `secondary`, `input`, `selection`) cut across the zones.
 
-Primitive naming follows W3C DTCG format (`$value`, `$type`, `$description`). Semantic tokens reference Tailwind primitives via `com.figma.aliasData.targetVariableName`.
+The code is the source of truth:
+
+- Semantic colour, font and icon-size values are hand-authored as CSS custom properties in `src/styles/tokens.css`, pointing at Tailwind palette variables.
+- The text, radius and spacing scales live in `src/lib/{textScale,radiusScale,spacingScale}.ts`.
+- `generated.css` is built from both and is never edited by hand.
+- `scripts/export-figma-tokens.mjs` exports the result for Figma. Tokens flow from code to Figma, not back.
+
+Dark mode overrides the same token names inside a `prefers-color-scheme: dark` block.
 
 **No token references a visual metaphor from v1** (mat, paper, marking, graphite, ink, stencil). These are fully removed.
 
@@ -161,33 +174,51 @@ Primitive naming follows W3C DTCG format (`$value`, `$type`, `$description`). Se
 
 ## 9. Token Reference
 
-### Semantic tokens — light mode
+`src/styles/tokens.css` is canonical; this table is a map of it. Values are Tailwind palette steps.
 
-| Token | CSS property | Value |
-|-------|-------------|-------|
-| `color.chrome.surface` | `--color-chrome-surface` | stone-50 |
-| `color.chrome.border` | `--color-chrome-border` | stone-200 |
-| `color.chrome.borderEmphasis` | `--color-chrome-border-emphasis` | stone-300 |
-| `color.chrome.text.primary` | `--color-chrome-text-primary` | stone-900 |
-| `color.chrome.text.secondary` | `--color-chrome-text-secondary` | stone-500 |
-| `color.chrome.text.muted` | `--color-chrome-text-muted` | stone-400 |
-| `color.canvas.surface` | `--color-canvas-surface` | white |
-| `color.canvas.border` | `--color-canvas-border` | stone-200 |
-| `color.canvas.text.primary` | `--color-canvas-text-primary` | stone-900 |
-| `color.canvas.text.secondary` | `--color-canvas-text-secondary` | stone-600 |
-| `color.editorial.surface` | `--color-editorial-surface` | white |
-| `color.editorial.text.primary` | `--color-editorial-text-primary` | stone-800 |
-| `color.editorial.text.secondary` | `--color-editorial-text-secondary` | stone-500 |
-| `color.accent.default` | `--color-accent-default` | emerald-500 |
-| `color.accent.subtle` | `--color-accent-subtle` | emerald-50 |
-| `color.accent.border` | `--color-accent-border` | emerald-200 |
-| `color.accent.text` | `--color-accent-text` | emerald-700 |
-| `color.category.work.default` | `--color-category-work-default` | violet-500 |
-| `color.category.work.subtle` | `--color-category-work-subtle` | violet-50 |
-| `color.category.work.border` | `--color-category-work-border` | violet-200 |
-| `color.category.work.text` | `--color-category-work-text` | violet-700 |
+### Semantic colour tokens
 
-Dark mode mirrors the same token names with inverted surface values (stone-900/950) and shifted accent values (emerald-400/violet-400).
+| CSS property | Light | Dark |
+|-------------|-------|------|
+| `--color-chrome-surface` | white | stone-900 |
+| `--color-chrome-surface-hover` | stone-100 | stone-800 |
+| `--color-chrome-active` | stone-100 | stone-800 |
+| `--color-chrome-border` | stone-200 | stone-700 |
+| `--color-chrome-border-emphasis` | stone-300 | stone-600 |
+| `--color-chrome-muted` | stone-100 | stone-800 |
+| `--color-chrome-muted-hover` | stone-200 | stone-700 |
+| `--color-chrome-text-primary` | stone-900 | stone-50 |
+| `--color-chrome-text-secondary` | stone-600 | stone-200 |
+| `--color-chrome-text-muted` | stone-500 | stone-300 |
+| `--color-canvas-surface` | neutral-100 | stone-950 |
+| `--color-canvas-muted` | neutral-200 | stone-900 |
+| `--color-canvas-border` | neutral-200 | stone-800 |
+| `--color-canvas-text-primary` | neutral-900 | stone-100 |
+| `--color-canvas-text-secondary` | neutral-700 | stone-400 |
+| `--color-canvas-text-muted` | neutral-600 | stone-500 |
+| `--color-editorial-surface` | neutral-50 | stone-900 |
+| `--color-editorial-text-primary` | neutral-800 | stone-200 |
+| `--color-editorial-text-secondary` | neutral-600 | stone-400 |
+| `--color-accent-default` | emerald-500 | emerald-400 |
+| `--color-accent-active` | emerald-50 | emerald-950 |
+| `--color-accent-subtle` | emerald-100 | emerald-700 |
+| `--color-accent-border` | emerald-200 | emerald-800 |
+| `--color-accent-text` | emerald-700 | emerald-300 |
+| `--color-secondary-default` | violet-600 | violet-400 |
+| `--color-secondary-subtle` | violet-100 | violet-800 |
+| `--color-secondary-border` | violet-200 | violet-800 |
+| `--color-secondary-text` | violet-700 | violet-300 |
+| `--color-input-default` | blue-500 | blue-400 |
+| `--color-input-active` | blue-50 | blue-950 |
+| `--color-input-subtle` | blue-100 | blue-700 |
+| `--color-input-border` | blue-200 | blue-800 |
+| `--color-input-text` | blue-700 | blue-300 |
+| `--color-selection-blue` | blue-500 | blue-400 |
+| `--color-selection-purple` | purple-500 | purple-400 |
+| `--color-selection-emerald` | emerald-500 | emerald-400 |
+| `--color-selection-blue-text` | blue-700 | blue-300 |
+| `--color-selection-purple-text` | purple-700 | purple-300 |
+| `--color-selection-emerald-text` | emerald-700 | emerald-300 |
 
 ### Typography tokens
 
@@ -205,3 +236,7 @@ Dark mode mirrors the same token names with inverted surface values (stone-900/9
 | `radius.md` | `--radius-md` | 6px |
 | `radius.lg` | `--radius-lg` | 8px |
 | `radius.pill` | `--radius-pill` | 9999px |
+
+### Type and spacing scales
+
+See `src/lib/textScale.ts` and `src/lib/spacingScale.ts`.

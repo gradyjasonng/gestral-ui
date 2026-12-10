@@ -22,7 +22,7 @@ export interface AssetCardProps {
   /**
    * Color scheme applied to the thumbnail background — matches `PreviewCard`'s
    * `palette` so a `RailPageEntry`'s hover preview looks like the same card
-   * seen on the blog/work index. Omit for a card with no category (e.g. an
+   * seen in an index grid. Omit for a card with no category (e.g. an
    * external link), which falls back to a neutral bordered thumbnail.
    */
   palette?: PreviewCardPalette;

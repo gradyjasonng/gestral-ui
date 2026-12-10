@@ -38,7 +38,7 @@ export interface LayerListProps {
   className?: string;
 }
 
-/** Translates a page's table-of-contents (`TocItem[]`, nestable via `depth`) into a rail's "Layers" list — e.g. a blog post's headings/Artboards. Each row leads with a frame icon (per-item overridable via `TocItem.icon`) to echo the Figma layers metaphor. Render inside a `RailSection label="Layers"`. */
+/** Translates a page's table-of-contents (`TocItem[]`, nestable via `depth`) into a rail's "Layers" list — e.g. an article's headings/Artboards. Each row leads with a frame icon (per-item overridable via `TocItem.icon`) to echo the Figma layers metaphor. Render inside a `RailSection label="Layers"`. */
 export function LayerList({ items, className }: LayerListProps) {
   return (
     <Stack direction="col" gap="xs" className={className}>
