@@ -1,3 +1,10 @@
+## [0.10.1](https://github.com/gradyjasonng/gestral-ui/compare/v0.10.0...v0.10.1) (2026-12-10)
+
+
+### Bug Fixes
+
+* **MobileNav:** lock page scroll behind the drawer and surface its nav ([d6538d5](https://github.com/gradyjasonng/gestral-ui/commit/d6538d51be80c1203f3b6429ebd027f54d1c473d))
+
 # [0.10.0](https://github.com/gradyjasonng/gestral-ui/compare/v0.9.1...v0.10.0) (2026-12-10)
 
 
