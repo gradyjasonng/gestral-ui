@@ -3,6 +3,10 @@ import './preview-source.css';
 
 const preview: Preview = {
   parameters: {
+    options: {
+      storySort: { order: ['Readme', 'Introduction', '*'] },
+    },
+
     controls: {
       matchers: {
        color: /(background|color)$/i,
