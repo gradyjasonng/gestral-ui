@@ -66,7 +66,7 @@ export const ColorInheritance: Story = {
   name: 'Color Inheritance',
   render: () => (
     <div className="flex items-center gap-4">
-      <span className="text-accent-default flex items-center gap-1">
+      <span className="text-accent-text flex items-center gap-1">
         <Icon name="check" size="md" />
         <Text variant="caption" as="span">accent</Text>
       </span>

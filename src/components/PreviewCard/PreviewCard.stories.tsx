@@ -73,7 +73,7 @@ export const CustomThumbnail: Story = {
     href: '#',
     className: 'aspect-4/3',
     children: (
-      <div className="w-full h-full flex items-center justify-center bg-accent-default">
+      <div className="w-full h-full flex items-center justify-center bg-accent-text">
         <span className="text-4xl font-bold text-chrome-surface">GN</span>
       </div>
     ),

@@ -30,13 +30,13 @@
   --color-canvas-muted:            var(--color-neutral-200);
   --color-canvas-border:           var(--color-neutral-200);
   --color-canvas-text-primary:     var(--color-neutral-900);
-  --color-canvas-text-secondary:   var(--color-neutral-600);
-  --color-canvas-text-muted:       var(--color-neutral-500);
+  --color-canvas-text-secondary:   var(--color-neutral-700);
+  --color-canvas-text-muted:       var(--color-neutral-600);
 
   /* Editorial: longform prose */
   --color-editorial-surface:       var(--color-neutral-50);
   --color-editorial-text-primary:  var(--color-neutral-800);
-  --color-editorial-text-secondary: var(--color-neutral-500);
+  --color-editorial-text-secondary: var(--color-neutral-600);
 
   /* Accent: emerald interactive states */
   --color-accent-default:          var(--color-emerald-500);
@@ -46,7 +46,7 @@
   --color-accent-text:             var(--color-emerald-700);
 
   /* Secondary: violet interactive states */
-  --color-secondary-default:   var(--color-violet-500);
+  --color-secondary-default:   var(--color-violet-600);
   --color-secondary-subtle:    var(--color-violet-100);
   --color-secondary-border:    var(--color-violet-200);
   --color-secondary-text:      var(--color-violet-700);

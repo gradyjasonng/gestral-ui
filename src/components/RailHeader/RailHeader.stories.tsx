@@ -80,7 +80,7 @@ export const WithThumbnail: Story = {
     subtitle: 'Subtitle',
     className: 'pl-sp-md',
     above: (
-      <div className="w-full h-full flex items-center justify-center bg-accent-default">
+      <div className="w-full h-full flex items-center justify-center bg-accent-text">
         <span className="text-2xl font-bold text-chrome-surface">GN</span>
       </div>
     ),

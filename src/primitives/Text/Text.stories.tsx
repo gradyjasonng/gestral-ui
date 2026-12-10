@@ -55,7 +55,7 @@ export const AllVariants: Story = {
         <div key={variant} className="flex items-baseline gap-4">
           <div className="w-40 shrink-0">
             <span className="font-mono text-xs text-chrome-text-muted block">{label}</span>
-            <span className="font-mono text-[10px] text-chrome-text-muted/60 block">{description}</span>
+            <span className="font-mono text-[10px] text-chrome-text-muted block">{description}</span>
           </div>
           <Text variant={variant}>Gestral UI</Text>
         </div>
