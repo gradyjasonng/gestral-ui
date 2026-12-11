@@ -13,6 +13,16 @@ import './Artboard.css';
  */
 export type ArtboardTone = 'default' | 'interactive' | 'external';
 
+/**
+ * Which Figma layer type the Artboard evokes:
+ * - `frame` (default) — invisible at rest, outlined on hover/focus.
+ * - `section` — a Figma "section" grouping several frames: a filled, bordered
+ *   panel with its `label` in a chip (semibold, first letter capitalised),
+ *   visible at rest. Frames nested inside it
+ *   don't show their own names.
+ */
+export type ArtboardVariant = 'frame' | 'section';
+
 export interface ArtboardOwnProps {
   /**
    * Frame label shown above the content, evoking a Figma layer/artboard name.
@@ -30,6 +40,13 @@ export interface ArtboardOwnProps {
   icon?: IconName;
   /** Colour hint for the kind of content held. Defaults to `default`. */
   tone?: ArtboardTone;
+  /**
+   * `frame` (default) or `section`, see `ArtboardVariant`. A section shows its
+   * label chip without an icon unless `icon` is passed. `tone` still sets the
+   * section's own hover/focus colour, independently of the frames inside it.
+   * `frame={false}` removes the section's panel along with everything else.
+   */
+  variant?: ArtboardVariant;
   /**
    * Shows the label and hover/focus outline. Defaults to `true`.
    *
@@ -152,6 +169,7 @@ export function Artboard<C extends ElementType = 'div'>({
   label,
   icon,
   tone = 'default',
+  variant = 'frame',
   frame = true,
   withHandles = false,
   exemptFromFrameToggle = false,
@@ -163,6 +181,7 @@ export function Artboard<C extends ElementType = 'div'>({
   ...rest
 }: ArtboardProps<C>) {
   const Tag = (as ?? 'div') as ElementType;
+  const isSection = frame && variant === 'section';
   return (
     <Tag
       // Internal DOM plumbing (data-artboard-*, tabIndex, id) comes after
@@ -178,18 +197,29 @@ export function Artboard<C extends ElementType = 'div'>({
       tabIndex={0}
       data-artboard-border=""
       data-artboard-tone={frame ? tone : undefined}
+      data-artboard-variant={isSection ? 'section' : undefined}
       data-artboard-frame-exempt={exemptFromFrameToggle ? '' : undefined}
       data-artboard-always-outlined={frame && isAlwaysOutlined ? '' : undefined}
       id={label ? slugify(label) : undefined}
       className={cn(
         'relative outline-none bg-transparent overflow-visible w-full p-0',
         frame && label && 'mt-6',
+        isSection && 'p-sp-md rounded-xs',
+        isSection && label && 'mt-8',
         className,
       )}
     >
       {frame && label && (
-        <span data-artboard-label="" className="absolute -top-6 left-0 flex items-center gap-1 select-none">
-          <Icon name={icon ?? DEFAULT_ARTBOARD_ICON} size="xs" className="text-canvas-text-muted" />
+        <span
+          data-artboard-label=""
+          className={cn(
+            'absolute left-0 flex items-center gap-1 select-none',
+            isSection ? '-top-8 rounded-xs border px-sp-xs py-0.5' : '-top-6',
+          )}
+        >
+          {(!isSection || icon) && (
+            <Icon name={icon ?? DEFAULT_ARTBOARD_ICON} size="xs" className="text-canvas-text-muted" />
+          )}
           <Text variant="caption" as="span" className="text-canvas-text-muted">
             {label}
           </Text>
