@@ -25,12 +25,12 @@ export function CanvasRail({ title, subtitle, children, className }: CanvasRailP
       </div>
 
       {/* `[&>hr]:-mx-sp-sm` cancels this Stack's own `p-sp-sm` for any divider
-          a caller drops between sections, so it bleeds to the rail's edges. */}
-      <Stack direction="col" gap="sm" padding="sm" className="[&>hr]:-mx-sp-sm">
+          a caller drops between sections, so it bleeds to the rail's edges.
+          `flex-1` fills the rail's height, so a caller can pin something to
+          the bottom with `mt-auto`. */}
+      <Stack direction="col" gap="sm" padding="sm" className="flex-1 [&>hr]:-mx-sp-sm">
         {children}
       </Stack>
-
-      <div className="flex-1" />
     </Rail>
   );
 }

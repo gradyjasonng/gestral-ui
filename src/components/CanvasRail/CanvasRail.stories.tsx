@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { expect } from 'storybook/test';
 import { CanvasRail } from './CanvasRail';
 import { RailSection } from '@components/RailSection/RailSection';
 import { LayerList } from '@components/LayerList/LayerList';
@@ -59,5 +60,29 @@ export const Default: Story = {
         </RailSection>
       </>
     ),
+  },
+};
+
+/** The content area fills the rail's height, so `mt-auto` on a divider pins
+ * everything after it to the bottom, here a short activity feed. */
+export const PinnedToBottom: Story = {
+  args: {
+    title: 'Page Title',
+    children: (
+      <>
+        <RailSection label="Layers">
+          <LayerList items={[{ label: 'Introduction', href: '#intro', depth: 2, active: true }]} />
+        </RailSection>
+        <hr className="border-chrome-border mt-auto" />
+        <RailSection label="Activity">
+          <MetaList meta={[{ key: 'Updated', value: 'June 2026' }]} />
+        </RailSection>
+      </>
+    ),
+  },
+  play: async ({ canvasElement }) => {
+    const rail = canvasElement.querySelector<HTMLElement>('[aria-label="Section navigation"]')!;
+    const last = rail.querySelector('hr.mt-auto')!.nextElementSibling!;
+    await expect(rail.getBoundingClientRect().bottom - last.getBoundingClientRect().bottom).toBeLessThan(24);
   },
 };
