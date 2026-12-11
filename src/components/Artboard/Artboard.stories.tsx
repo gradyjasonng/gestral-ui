@@ -409,3 +409,65 @@ export const Focused: Story = {
     await expect(region).toHaveFocus();
   },
 };
+
+const sectionFrames = (
+  <div className="grid grid-cols-2 gap-sp-md">
+    <Artboard label="first-card" tone="interactive" className="p-0">
+      {placeholder}
+    </Artboard>
+    <Artboard tone="interactive" className="p-0">
+      {placeholder}
+    </Artboard>
+  </div>
+);
+
+/**
+ * `variant="section"` — a Figma section grouping several frames: a filled,
+ * bordered panel with its name in a chip, visible at rest. The frames inside
+ * lose their names (`first-card` here) but keep their anchors, and keep their
+ * own tone, so clickable ones can stay `interactive` blue inside a neutral
+ * section.
+ */
+export const Section: Story = {
+  args: {
+    label: 'selected work',
+    variant: 'section',
+    children: sectionFrames,
+  },
+  play: async ({ canvas, canvasElement }) => {
+    const section = canvasElement.querySelector<HTMLElement>('[data-artboard-variant="section"]')!;
+    await expect(getComputedStyle(section).borderTopWidth).toBe('1px');
+    await expect(canvas.getByText('selected work')).toBeVisible();
+    await expect(getComputedStyle(canvas.getByText('selected work')).fontWeight).toBe('600');
+    await expect(canvas.getByText('first-card')).not.toBeVisible();
+    await expect(canvasElement.querySelector('#first-card')).not.toBeNull();
+
+    // The chip darkens along with the section's own outline. `:hover` can't be
+    // driven from a test, so this goes through focus, which shares the rule.
+    const chip = section.querySelector<HTMLElement>(':scope > [data-artboard-label]')!;
+    const resting = getComputedStyle(chip).backgroundColor;
+    section.focus();
+    await expect(getComputedStyle(chip).backgroundColor).not.toBe(resting);
+    section.blur();
+  },
+};
+
+/** The site-wide frame toggle hides a section's panel and chip like any other frame. */
+export const SectionFrameHidden: Story = {
+  // Same reason as `FrameHiddenGlobally`: it writes to the shared <html>.
+  tags: ['!autodocs'],
+  args: {
+    label: 'selected work',
+    variant: 'section',
+    children: sectionFrames,
+  },
+  beforeEach: () => {
+    document.documentElement.setAttribute('data-artboard-frame', 'off');
+    return () => document.documentElement.removeAttribute('data-artboard-frame');
+  },
+  play: async ({ canvas, canvasElement }) => {
+    const section = canvasElement.querySelector<HTMLElement>('[data-artboard-variant="section"]')!;
+    await expect(getComputedStyle(section).backgroundColor).toBe('rgba(0, 0, 0, 0)');
+    await expect(canvas.getByText('selected work')).not.toBeVisible();
+  },
+};

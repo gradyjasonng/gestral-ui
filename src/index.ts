@@ -40,7 +40,7 @@ export type { CardProps, CardElevation, CardSurface } from './components/Card/Ca
 export { Quote } from './components/Quote/Quote';
 export type { QuoteProps } from './components/Quote/Quote';
 export { Artboard } from './components/Artboard/Artboard';
-export type { ArtboardProps, ArtboardOwnProps, ArtboardTone } from './components/Artboard/Artboard';
+export type { ArtboardProps, ArtboardOwnProps, ArtboardTone, ArtboardVariant } from './components/Artboard/Artboard';
 export { Canvas } from './components/Canvas/Canvas';
 export type { CanvasProps } from './components/Canvas/Canvas';
 export { Comment } from './components/Comment/Comment';

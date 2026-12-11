@@ -27,6 +27,65 @@ html[data-artboard-frame='off'] [data-artboard-border]:not([data-artboard-frame-
   [data-artboard-border]:not([data-artboard-frame-exempt]) [data-artboard-handle] { background-color: transparent !important; border-color: transparent !important; }
 }
 
+/* ─── Artboard section variant ──────────────────────────────────────────── */
+/* A Figma "section": the panel and name chip are visible at rest, and the
+ * frames grouped inside it go unnamed. The resting edge is a `border`, which
+ * never changes width, so the hover/focus `outline` below still can't reflow
+ * anything. Names are hidden in CSS (not by dropping `label`) so nested frames
+ * keep their `id` anchors; nested sections keep their own names. */
+[data-artboard-variant='section'] {
+  border: 1px solid var(--color-canvas-muted);
+  background-color: var(--color-editorial-surface);
+}
+
+[data-artboard-variant='section'] > [data-artboard-label] {
+  border-color: var(--color-canvas-muted);
+  background-color: var(--color-editorial-surface);
+}
+
+/* A section's name reads as a title: semibold, first letter capitalised
+ * however the `label` was typed (the `id` slug is unaffected). */
+[data-artboard-variant='section'] > [data-artboard-label] > span {
+  font-weight: 600;
+}
+
+[data-artboard-variant='section'] > [data-artboard-label] > span::first-letter {
+  text-transform: uppercase;
+}
+
+/* The chip darkens whenever the section's own hover/focus outline shows (same
+ * "genuinely hovered/focused" guard as the outline below, so pointing at a
+ * frame inside leaves it alone). Mixed from the text colour, so it also stands
+ * out in dark mode, where `canvas-muted` matches the panel. */
+[data-artboard-variant='section']:is(
+  :hover:not(:has([data-artboard-border]:hover)),
+  :focus-within:not(:has([data-artboard-border]:focus-within))
+) > [data-artboard-label] {
+  background-color: color-mix(in srgb, var(--color-editorial-surface), var(--color-editorial-text-primary) 10%);
+}
+
+[data-artboard-variant='section'] [data-artboard-border]:not([data-artboard-variant='section']) > [data-artboard-label] {
+  display: none;
+}
+
+[data-artboard-variant='section'] [data-artboard-border]:not([data-artboard-variant='section']):has(> [data-artboard-label]) {
+  margin-top: 0;
+}
+
+/* Hidden along with every other frame (the toggle and narrow-viewport rules
+ * above), keeping its padding so the layout doesn't move. */
+html[data-artboard-frame='off'] [data-artboard-variant='section']:not([data-artboard-frame-exempt]) {
+  border-color: transparent;
+  background-color: transparent;
+}
+
+@media (width < 48rem) {
+  [data-artboard-variant='section']:not([data-artboard-frame-exempt]) {
+    border-color: transparent;
+    background-color: transparent;
+  }
+}
+
 /* ─── Artboard hover/focus selection frame ──────────────────────────────── */
 /* Colouring is plain CSS, not Tailwind's group-hover:/group-focus-within:
  * utilities: those match *any* ancestor carrying a shared `.group` class, so
