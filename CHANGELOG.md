@@ -1,3 +1,17 @@
+# [0.12.0](https://github.com/gradyjasonng/gestral-ui/compare/v0.11.0...v0.12.0) (2026-12-11)
+
+
+### Bug Fixes
+
+* **MetaList:** show values as plain text ([3516433](https://github.com/gradyjasonng/gestral-ui/commit/3516433036f33c08a91adc9c1705d1f37723b6d5))
+* **PageList:** keep rows rounded on hover ([2faff0c](https://github.com/gradyjasonng/gestral-ui/commit/2faff0c64edf4e147299d7568b2fff4d1bb15b68))
+
+
+### Features
+
+* **Artboard:** add a section variant that groups frames ([8c7d316](https://github.com/gradyjasonng/gestral-ui/commit/8c7d31694888a01186197df1d3e494f9e6662d8d))
+* **CanvasRail:** let content fill the rail's height ([77de08e](https://github.com/gradyjasonng/gestral-ui/commit/77de08edfc3def422a5c96398d80d9c27a530809))
+
 # [0.11.0](https://github.com/gradyjasonng/gestral-ui/compare/v0.10.2...v0.11.0) (2026-12-10)
 
 
