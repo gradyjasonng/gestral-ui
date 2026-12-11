@@ -1,3 +1,10 @@
+## [0.13.1](https://github.com/gradyjasonng/gestral-ui/compare/v0.13.0...v0.13.1) (2026-12-11)
+
+
+### Bug Fixes
+
+* **LayerList:** keep nested rows inside the rail ([e25b957](https://github.com/gradyjasonng/gestral-ui/commit/e25b9578b9ef62ec5cd83dd7c390cdbd5116acde))
+
 # [0.13.0](https://github.com/gradyjasonng/gestral-ui/compare/v0.12.0...v0.13.0) (2026-12-11)
 
 
