@@ -1,0 +1,6 @@
+/*
+ * Collapsed state of a `collapsible` Rail, keyed off <html> (see
+ * lib/railCollapse.ts) so a stored preference applies before hydration.
+ * Scoped to collapsible rails, so every other Rail ignores it.
+ */
+html[data-rail-collapsed='true'] [data-rail-collapsible] > aside { display: none; }

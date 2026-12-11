@@ -1,5 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { expect, userEvent } from 'storybook/test';
 import { Rail } from './Rail';
+import { RAIL_COLLAPSED_STORAGE_KEY } from '@lib/railCollapse';
 import { Text } from '@primitives/Text/Text';
 
 const meta = {
@@ -111,4 +113,49 @@ export const Compound: Story = {
       </div>
     </div>
   ),
+};
+
+/**
+ * `collapsible` (off by default) adds a tab on the rail's right edge: hover the
+ * edge, then click to hide the rail or bring it back. The choice is saved in
+ * localStorage, so it carries across pages.
+ */
+export const Collapsible: Story = {
+  beforeEach: () => {
+    const reset = () => {
+      localStorage.removeItem(RAIL_COLLAPSED_STORAGE_KEY);
+      document.documentElement.removeAttribute('data-rail-collapsed');
+    };
+    reset();
+    return reset;
+  },
+  render: () => (
+    <div className="flex h-screen bg-canvas-surface">
+      <Rail width="w-12" aria-label="Primary rail">
+        <PlaceholderHeader />
+      </Rail>
+      <Rail width="w-[220px]" aria-label="Secondary rail" collapsible>
+        <PlaceholderHeader wide />
+        <div className="flex flex-col gap-1 py-2 px-2">
+          <PlaceholderItem wide />
+          <PlaceholderItem wide />
+          <PlaceholderItem wide />
+        </div>
+      </Rail>
+      <div className="p-12">
+        <Text variant="bodySmall" className="text-canvas-text-secondary">Canvas content area</Text>
+      </div>
+    </div>
+  ),
+  play: async ({ canvas }) => {
+    const rail = canvas.getByRole('complementary', { name: 'Secondary rail' });
+
+    await userEvent.click(canvas.getByRole('button', { name: 'Collapse rail' }));
+    await expect(rail).not.toBeVisible();
+    await expect(localStorage.getItem(RAIL_COLLAPSED_STORAGE_KEY)).toBe('true');
+
+    await userEvent.click(await canvas.findByRole('button', { name: 'Expand rail' }));
+    await expect(rail).toBeVisible();
+    await expect(localStorage.getItem(RAIL_COLLAPSED_STORAGE_KEY)).toBe('false');
+  },
 };
