@@ -4,14 +4,14 @@ import { DEFAULT_ARTBOARD_ICON } from '@lib/defaultArtboardIcon';
 
 export type NodeIndent = 0 | 1 | 2;
 
-// Additional left margin layered on top of the Button's own `p-sp-sm` inset
-// (not a `pl-*` override — that would replace the button's base padding
-// instead of adding to it, breaking alignment with RailSection's label and
-// PageList's items, which both rely on that same base inset for depth 0).
-const indentMargin: Record<NodeIndent, string> = {
+// Indent by padding a wrapper around the row, not by a margin on the `Button`
+// (the row is full width, so a margin pushes it past the rail) or a `pl-*` on
+// it (which would replace its base `p-sp-sm` inset, breaking alignment with
+// RailSection's label and PageList's items at depth 0).
+const indentPadding: Record<NodeIndent, string> = {
   0: '',
-  1: 'ml-4',
-  2: 'ml-8',
+  1: 'pl-4',
+  2: 'pl-8',
 };
 
 export interface TocItem {
@@ -43,17 +43,17 @@ export function LayerList({ items, className }: LayerListProps) {
   return (
     <Stack direction="col" gap="xs" className={className}>
       {items.map((item) => (
-        <Button
-          key={item.href}
-          variant="horizontal"
-          size="sm"
-          icon={item.icon ?? DEFAULT_ARTBOARD_ICON}
-          href={item.href}
-          active={item.active}
-          className={indentMargin[indentForDepth(item.depth)]}
-        >
-          {item.label}
-        </Button>
+        <div key={item.href} className={indentPadding[indentForDepth(item.depth)]}>
+          <Button
+            variant="horizontal"
+            size="sm"
+            icon={item.icon ?? DEFAULT_ARTBOARD_ICON}
+            href={item.href}
+            active={item.active}
+          >
+            {item.label}
+          </Button>
+        </div>
       ))}
     </Stack>
   );
