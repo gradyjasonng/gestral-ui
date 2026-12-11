@@ -112,3 +112,32 @@ export const NearViewportEdge: Story = {
     });
   },
 };
+
+/**
+ * The trigger is hidden when it mounts (as in a folded-away `Rail`) and shown
+ * later, with no scroll or resize in between. The preview must still open
+ * beside the trigger, not at the corner of the screen over it.
+ */
+export const RevealedAfterBeingHidden: Story = {
+  decorators: [
+    (Story) => (
+      <div data-testid="folded" style={{ display: 'none' }}>
+        <Story />
+      </div>
+    ),
+  ],
+  play: async ({ canvas, canvasElement }) => {
+    canvas.getByTestId('folded').style.display = '';
+    const link = canvasElement.querySelector<HTMLElement>('[data-button-with-preview-card] a')!;
+
+    link.focus();
+
+    await waitFor(() => {
+      const popover = document.querySelector<HTMLElement>('[data-button-with-preview-card-popover]')!;
+      expect(popover).toBeVisible();
+      expect(popover.getBoundingClientRect().left).toBeGreaterThanOrEqual(link.getBoundingClientRect().right);
+    });
+
+    link.blur();
+  },
+};

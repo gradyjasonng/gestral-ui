@@ -48,18 +48,25 @@ export function ButtonWithPreviewCard({ label, href, icon, customIcon, previewCa
   const [rect, setRect] = useState<DOMRect | null>(null);
   const [hovered, setHovered] = useState(false);
 
+  const measureTrigger = () => setRect(triggerRef.current?.getBoundingClientRect() ?? null);
+  const showPreview = () => {
+    // Measured again on every reveal: the trigger can move, or first appear (a
+    // folded `Rail` opening), without any scroll or resize to announce it.
+    measureTrigger();
+    setHovered(true);
+  };
+
   // Track the trigger's position continuously (not just on hover) so the
   // portaled preview can stay mounted at all times and just be toggled with
   // opacity/visibility — mounting it fresh on every hover would remount its
   // <img> tags and cause a visible reload flash each time.
   useEffect(() => {
-    const update = () => setRect(triggerRef.current?.getBoundingClientRect() ?? null);
-    update();
-    window.addEventListener('resize', update);
-    window.addEventListener('scroll', update, true);
+    measureTrigger();
+    window.addEventListener('resize', measureTrigger);
+    window.addEventListener('scroll', measureTrigger, true);
     return () => {
-      window.removeEventListener('resize', update);
-      window.removeEventListener('scroll', update, true);
+      window.removeEventListener('resize', measureTrigger);
+      window.removeEventListener('scroll', measureTrigger, true);
     };
   }, []);
 
@@ -85,9 +92,9 @@ export function ButtonWithPreviewCard({ label, href, icon, customIcon, previewCa
         ref={triggerRef}
         data-button-with-preview-card=""
         className="hidden [@media(hover:hover)]:block"
-        onMouseEnter={() => setHovered(true)}
+        onMouseEnter={showPreview}
         onMouseLeave={() => setHovered(false)}
-        onFocus={() => setHovered(true)}
+        onFocus={showPreview}
         onBlur={() => setHovered(false)}
       >
         {trigger}
