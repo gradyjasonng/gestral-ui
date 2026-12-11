@@ -1,3 +1,10 @@
+## [0.15.1](https://github.com/gradyjasonng/gestral-ui/compare/v0.15.0...v0.15.1) (2026-12-11)
+
+
+### Bug Fixes
+
+* open ButtonWithPreviewCard's preview beside its trigger ([f3c7c88](https://github.com/gradyjasonng/gestral-ui/commit/f3c7c881911d8e98062ee49ab542117e12382086))
+
 # [0.15.0](https://github.com/gradyjasonng/gestral-ui/compare/v0.14.0...v0.15.0) (2026-12-11)
 
 
