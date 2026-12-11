@@ -3,6 +3,10 @@ name: Chromatic
 on:
   pull_request:
     branches: [main]
+  # Merges are built too, so later pull requests have a current baseline and
+  # something on `main` to be compared against.
+  push:
+    branches: [main]
 
 permissions:
   contents: read
@@ -31,3 +35,5 @@ jobs:
         uses: chromaui/action@latest
         with:
           projectToken: ${{ vars.CHROMATIC_PROJECT_TOKEN }}
+          # What's merged becomes the baseline; review happens on the pull request.
+          autoAcceptChanges: main
