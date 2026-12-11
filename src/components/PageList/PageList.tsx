@@ -51,7 +51,6 @@ export function PageList({ pages, pageSize = 6, className }: PageListProps) {
               href={item.href}
               size="sm"
               active={false}
-              className="rounded-none"
               previewCard={item.previewCard}
               expanded
             />
