@@ -4,6 +4,7 @@ import "./styles/global.css";
 // Utilities
 export { cn } from './lib/cn';
 export { ARTBOARD_FRAME_STORAGE_KEY, getStoredFramePreference, setStoredFramePreference } from './lib/artboardFrame';
+export { RAIL_COLLAPSED_STORAGE_KEY, getStoredRailCollapsed, setStoredRailCollapsed } from './lib/railCollapse';
 export { slugify } from './lib/slugify';
 
 // Primitives
