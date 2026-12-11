@@ -93,7 +93,8 @@ export function IconFill({ icon, customIcon, size = 'md', iconSize, active = fal
       active={active}
       on={surface}
       border={false}
-      className={cn(base, interactiveCursor, 'aspect-square items-center justify-center', className)}
+      // `xs` is compact: wider than it is tall, so it stays easy to hit.
+      className={cn(base, interactiveCursor, 'items-center justify-center', size === 'xs' ? 'px-sp-sm' : 'aspect-square', className)}
       style={{ height: buttonHeightMap[size], ...style }}
       {...props}
     >
@@ -150,7 +151,8 @@ export function Button({
         className={cn(
           base,
           interactive && interactiveCursor,
-          'w-full items-center gap-sp-sm p-sp-sm',
+          'w-full items-center',
+          size === 'xs' ? 'gap-sp-xs p-sp-xs' : 'gap-sp-sm p-sp-sm',
           isVertical ? 'flex-col' : 'flex-row',
           disabled && disabledClass,
           className,

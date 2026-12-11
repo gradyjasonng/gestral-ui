@@ -59,9 +59,9 @@ export function SegmentedControl({
       ref={rootRef}
       data-segmented-control
       data-name={name}
-      className={cn('inline-flex p-1 rounded-lg bg-chrome-muted', className)}
+      className={cn('inline-flex rounded-lg bg-chrome-muted', size === 'xs' ? 'p-0.5' : 'p-1', className)}
     >
-      <Stack direction="row" gap="sm" className="flex-wrap">
+      <Stack direction="row" gap={size === 'xs' ? 'xs' : 'sm'} className="flex-wrap">
         {options.map((option) => (
           <Button
             key={option.value}

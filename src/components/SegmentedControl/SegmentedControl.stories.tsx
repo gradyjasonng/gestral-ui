@@ -61,11 +61,12 @@ export const Secondary: Story = {
 };
 
 /**
- * All three `size`s (forwarded to the underlying `Button`) side by side.
+ * Every common `size` (forwarded to the underlying `Button`) side by side.
  */
 export const Sizes: Story = {
   render: () => (
     <div className="flex flex-col gap-4 items-start">
+      <SegmentedControl options={options} defaultValue="spiral-cw" size="xs" />
       <SegmentedControl options={options} defaultValue="spiral-cw" size="sm" />
       <SegmentedControl options={options} defaultValue="spiral-cw" size="md" />
       <SegmentedControl options={options} defaultValue="spiral-cw" size="lg" />

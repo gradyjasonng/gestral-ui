@@ -144,7 +144,7 @@ export const Disabled: Story = {
 export const Sizes: Story = {
   render: () => (
     <div className="flex flex-col gap-6">
-      {(['sm', 'md', 'lg', 'xl'] as const).map((s) => (
+      {(['xs', 'sm', 'md', 'lg', 'xl'] as const).map((s) => (
         <div key={s} className="flex items-center gap-4">
           <Text variant="caption" as="span" className="font-mono text-chrome-text-muted w-6">{s}</Text>
           <Button variant="horizontal" size={s} icon="star" active>Horizontal</Button>
