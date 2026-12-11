@@ -1,3 +1,10 @@
+# [0.15.0](https://github.com/gradyjasonng/gestral-ui/compare/v0.14.0...v0.15.0) (2026-12-11)
+
+
+### Features
+
+* **rail:** add opt-in collapse tab ([c5215a9](https://github.com/gradyjasonng/gestral-ui/commit/c5215a90ed18161532f853d49bb87f7e264a5247))
+
 # [0.14.0](https://github.com/gradyjasonng/gestral-ui/compare/v0.13.1...v0.14.0) (2026-12-11)
 
 
