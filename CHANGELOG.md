@@ -1,3 +1,10 @@
+# [0.13.0](https://github.com/gradyjasonng/gestral-ui/compare/v0.12.0...v0.13.0) (2026-12-11)
+
+
+### Features
+
+* **icon:** add external-link icon ([3309885](https://github.com/gradyjasonng/gestral-ui/commit/33098857a09468b8f4acfbae40fd42c7fe1fec39))
+
 # [0.12.0](https://github.com/gradyjasonng/gestral-ui/compare/v0.11.0...v0.12.0) (2026-12-11)
 
 
