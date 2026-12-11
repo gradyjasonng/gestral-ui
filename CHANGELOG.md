@@ -1,3 +1,10 @@
+# [0.14.0](https://github.com/gradyjasonng/gestral-ui/compare/v0.13.1...v0.14.0) (2026-12-11)
+
+
+### Features
+
+* **button:** add a compact xs size ([1e0c0d5](https://github.com/gradyjasonng/gestral-ui/commit/1e0c0d55e7f0bb0fa9f60b0b1b107ffcee7e45ae))
+
 ## [0.13.1](https://github.com/gradyjasonng/gestral-ui/compare/v0.13.0...v0.13.1) (2026-12-11)
 
 
