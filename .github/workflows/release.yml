@@ -41,20 +41,20 @@ jobs:
       - name: Build
         run: pnpm build
 
+      # `continue-on-error` hands a failed release to the next step, which fails
+      # the job unless the version was tagged and only publishing it went wrong.
       - name: Release
+        id: release
         if: github.event_name == 'push'
+        continue-on-error: true
         run: pnpm semantic-release
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
-      # Manual escape hatch: publishes whatever version is already committed
-      # in package.json as-is, without semantic-release. Needed because
-      # semantic-release won't re-attempt a release it already tagged (it
-      # only looks at commits since the last version tag) — so if `npm
-      # publish` ever fails after the tag/changelog/version bump already
-      # landed (e.g. the EOTP failure that prompted adding npm Trusted
-      # Publishing), a plain re-push can't retry it. Trigger this manually
-      # via workflow_dispatch instead.
-      - name: Publish (manual retry)
-        if: github.event_name == 'workflow_dispatch'
-        run: npm publish --provenance --access public
+      # semantic-release won't re-attempt a release it already tagged (it only
+      # looks at commits since the last version tag), so a failed `npm publish`
+      # is retried here. Run the workflow by hand (workflow_dispatch) to publish
+      # the version already committed in package.json.
+      - name: Publish (retry)
+        if: github.event_name == 'workflow_dispatch' || steps.release.outcome == 'failure'
+        run: ./scripts/publish-if-missing.sh ${{ github.event_name == 'push' && '--require-tag' || '' }}
