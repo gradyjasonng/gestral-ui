@@ -4,6 +4,10 @@
 
 When a task involves a design decision whose right answer isn't immediately obvious from `DESIGN.md` or existing component conventions (e.g. new prop shapes/names, where styling ownership should live between a primitive and its composed components, sizing/aspect-ratio/spacing choices, elevation/interactivity semantics) — check in with the user before implementing rather than guessing. This applies even if the request already hints at an approach — surface the specific open questions and let them decide.
 
+## Merging
+
+Before merging a pull request, check its Chromatic review, including denied changes and discussion comments. Don't merge while any are unresolved.
+
 ## Design Philosophy
 
 See `DESIGN.md` for the canonical v2 design philosophy.
