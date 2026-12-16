@@ -97,7 +97,7 @@ export function Comment({ by, children, className }: CommentProps) {
           bg-chrome-surface text-chrome-text-primary cursor-pointer
           [transform:translate(var(--edge-collision-shift-x,0px),var(--edge-collision-shift-y,0px))]"
       >
-        <span className="flex m-1 h-6 w-6 rounded-full shrink-0 items-center bg-accent-default text-accent-on justify-center">
+        <span className="flex m-1 h-6 w-6 rounded-full shrink-0 items-center bg-accent-default text-accent-active justify-center">
           <Icon name="comment" size="sm" />
         </span>
         <Stack as="span" direction="col" gap="xs" padding="xs">

@@ -119,7 +119,7 @@ No purple that visually references Figma's brand. Violet is distinct enough to s
 
 Text needs 4.5:1 and marks that carry meaning need 3:1, in both modes.
 
-- `accent-default` is a fill, not text: it is about 2.5:1 on light surfaces. Use `accent-text` for coloured text and underlines, and `accent-on` for ink on an accent fill.
+- `accent-default` is a fill, not text: it is about 2.5:1 on light surfaces. Use `accent-text` for coloured text and underlines. The pale icons on an accent fill (`Comment`, `PreviewCard`) are a deliberate exception: they fall below 3:1, accepted for the look.
 - `chrome-border-emphasis` is decorative. Outlines and lines that carry meaning use `chrome-border-strong`.
 - `status` values are literal `oklch`, the one exception to palette steps: no stock step passes as both a fill and a mark.
 
@@ -214,7 +214,6 @@ Dark mode overrides the same token names inside a `prefers-color-scheme: dark` b
 | `--color-accent-subtle` | emerald-100 | emerald-700 |
 | `--color-accent-border` | emerald-200 | emerald-800 |
 | `--color-accent-text` | emerald-700 | emerald-300 |
-| `--color-accent-on` | emerald-950 | emerald-950 |
 | `--color-secondary-default` | violet-600 | violet-400 |
 | `--color-secondary-subtle` | violet-100 | violet-800 |
 | `--color-secondary-border` | violet-200 | violet-800 |
@@ -231,8 +230,8 @@ Dark mode overrides the same token names inside a `prefers-color-scheme: dark` b
 | `--color-selection-blue-text` | blue-700 | blue-300 |
 | `--color-selection-purple-text` | purple-700 | purple-300 |
 | `--color-selection-emerald-text` | emerald-700 | emerald-300 |
-| `--color-status-warning` | `oklch(0.64 0.14 65)` | `oklch(0.78 0.15 80)` |
-| `--color-status-warning-on` | `oklch(0.22 0.04 70)` | `oklch(0.22 0.04 70)` |
+| `--color-status-warning` | `oklch(0.55 0.13 60)` | `oklch(0.78 0.15 80)` |
+| `--color-status-warning-on` | white | `oklch(0.22 0.04 70)` |
 | `--color-status-danger` | `oklch(0.56 0.2 27)` | `oklch(0.68 0.19 25)` |
 | `--color-status-danger-on` | white | `oklch(0.2 0.04 25)` |
 

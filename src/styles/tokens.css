@@ -47,8 +47,6 @@
   --color-accent-subtle:           var(--color-emerald-100);
   --color-accent-border:           var(--color-emerald-200);
   --color-accent-text:             var(--color-emerald-700);
-  /* Ink for text and icons sitting on an accent-default fill */
-  --color-accent-on:               var(--color-emerald-950);
 
   /* Secondary: violet interactive states */
   --color-secondary-default:   var(--color-violet-600);
@@ -66,8 +64,8 @@
 
   /* Status: `-on` is the ink for text on the fill. Literal values because no
    * stock palette step passes contrast as both a fill and a mark. */
-  --color-status-warning:      oklch(0.64 0.14 65);
-  --color-status-warning-on:   oklch(0.22 0.04 70);
+  --color-status-warning:      oklch(0.55 0.13 60);
+  --color-status-warning-on:   var(--color-white);
   --color-status-danger:       oklch(0.56 0.2 27);
   --color-status-danger-on:    var(--color-white);
 
@@ -129,7 +127,6 @@
     --color-accent-subtle:           var(--color-emerald-700);
     --color-accent-border:           var(--color-emerald-800);
     --color-accent-text:             var(--color-emerald-300);
-    --color-accent-on:               var(--color-emerald-950);
 
     --color-secondary-default:   var(--color-violet-400);
     --color-secondary-subtle:    var(--color-violet-800);
