@@ -16,13 +16,17 @@
  * Artboard out of both rules below — its label, outline, and handles stay
  * visible regardless of the site-wide toggle or viewport width. Intended for
  * purely decorative Artboards (e.g. wrapping a page heading) that aren't a
- * togglable content frame. */
-html[data-artboard-frame='off'] [data-artboard-border]:not([data-artboard-frame-exempt]) [data-artboard-label] { display: none; }
+ * togglable content frame.
+ *
+ * `[data-artboard-keep-label]` (the `keepLabel` prop) opts only the label line
+ * out, here and inside a section; the outline and handles still hide. The label
+ * rules use `>` so each Artboard decides for its own label, not an ancestor's. */
+html[data-artboard-frame='off'] [data-artboard-border]:not([data-artboard-frame-exempt]):not([data-artboard-keep-label]) > [data-artboard-label] { display: none; }
 html[data-artboard-frame='off'] [data-artboard-border]:not([data-artboard-frame-exempt]) { outline-color: transparent !important; }
 html[data-artboard-frame='off'] [data-artboard-border]:not([data-artboard-frame-exempt]) [data-artboard-handle] { background-color: transparent !important; border-color: transparent !important; }
 
 @media (width < 48rem) {
-  [data-artboard-border]:not([data-artboard-frame-exempt]) [data-artboard-label] { display: none; }
+  [data-artboard-border]:not([data-artboard-frame-exempt]):not([data-artboard-keep-label]) > [data-artboard-label] { display: none; }
   [data-artboard-border]:not([data-artboard-frame-exempt]) { outline-color: transparent !important; }
   [data-artboard-border]:not([data-artboard-frame-exempt]) [data-artboard-handle] { background-color: transparent !important; border-color: transparent !important; }
 }
@@ -38,18 +42,18 @@ html[data-artboard-frame='off'] [data-artboard-border]:not([data-artboard-frame-
   background-color: var(--color-editorial-surface);
 }
 
-[data-artboard-variant='section'] > [data-artboard-label] {
+[data-artboard-variant='section'] > [data-artboard-label] > [data-artboard-name] {
   border-color: var(--color-canvas-muted);
   background-color: var(--color-editorial-surface);
 }
 
 /* A section's name reads as a title: semibold, first letter capitalised
  * however the `label` was typed (the `id` slug is unaffected). */
-[data-artboard-variant='section'] > [data-artboard-label] > span {
+[data-artboard-variant='section'] > [data-artboard-label] > [data-artboard-name] > span {
   font-weight: 600;
 }
 
-[data-artboard-variant='section'] > [data-artboard-label] > span::first-letter {
+[data-artboard-variant='section'] > [data-artboard-label] > [data-artboard-name] > span::first-letter {
   text-transform: uppercase;
 }
 
@@ -60,15 +64,15 @@ html[data-artboard-frame='off'] [data-artboard-border]:not([data-artboard-frame-
 [data-artboard-variant='section']:is(
   :hover:not(:has([data-artboard-border]:hover)),
   :focus-within:not(:has([data-artboard-border]:focus-within))
-) > [data-artboard-label] {
+) > [data-artboard-label] > [data-artboard-name] {
   background-color: color-mix(in srgb, var(--color-editorial-surface), var(--color-editorial-text-primary) 10%);
 }
 
-[data-artboard-variant='section'] [data-artboard-border]:not([data-artboard-variant='section']) > [data-artboard-label] {
+[data-artboard-variant='section'] [data-artboard-border]:not([data-artboard-variant='section']):not([data-artboard-keep-label]) > [data-artboard-label] {
   display: none;
 }
 
-[data-artboard-variant='section'] [data-artboard-border]:not([data-artboard-variant='section']):has(> [data-artboard-label]) {
+[data-artboard-variant='section'] [data-artboard-border]:not([data-artboard-variant='section']):not([data-artboard-keep-label]):has(> [data-artboard-label]) {
   margin-top: 0;
 }
 
@@ -147,10 +151,10 @@ html[data-artboard-frame='off'] [data-artboard-variant='section']:not([data-artb
 
 [data-artboard-border][data-artboard-tone='default']:is(
   :focus-within:not(:has([data-artboard-border]:focus-within))
-) > [data-artboard-label] > span,
+) > [data-artboard-label] > [data-artboard-name] > span,
 [data-artboard-border][data-artboard-tone='default']:is(
   :focus-within:not(:has([data-artboard-border]:focus-within))
-) > [data-artboard-label] > svg {
+) > [data-artboard-label] > [data-artboard-name] > svg {
   color: var(--color-selection-emerald-text);
 }
 [data-artboard-border][data-artboard-tone='default']:focus-within:not(:has([data-artboard-border]:focus-within)) {
@@ -164,10 +168,10 @@ html[data-artboard-frame='off'] [data-artboard-variant='section']:not([data-artb
 
 [data-artboard-border][data-artboard-tone='interactive']:is(
   :focus-within:not(:has([data-artboard-border]:focus-within))
-) > [data-artboard-label] > span,
+) > [data-artboard-label] > [data-artboard-name] > span,
 [data-artboard-border][data-artboard-tone='interactive']:is(
   :focus-within:not(:has([data-artboard-border]:focus-within))
-) > [data-artboard-label] > svg {
+) > [data-artboard-label] > [data-artboard-name] > svg {
   color: var(--color-selection-blue-text);
 }
 [data-artboard-border][data-artboard-tone='interactive']:focus-within:not(:has([data-artboard-border]:focus-within)) {
@@ -182,11 +186,11 @@ html[data-artboard-frame='off'] [data-artboard-variant='section']:not([data-artb
 [data-artboard-border][data-artboard-tone='external']:is(
   :hover:not(:has([data-artboard-border]:hover)),
   :focus-within:not(:has([data-artboard-border]:focus-within))
-) > [data-artboard-label] > span,
+) > [data-artboard-label] > [data-artboard-name] > span,
 [data-artboard-border][data-artboard-tone='external']:is(
   :hover:not(:has([data-artboard-border]:hover)),
   :focus-within:not(:has([data-artboard-border]:focus-within))
-) > [data-artboard-label] > svg {
+) > [data-artboard-label] > [data-artboard-name] > svg {
   color: var(--color-selection-purple-text);
 }
 [data-artboard-border][data-artboard-tone='external']:focus-within:not(:has([data-artboard-border]:focus-within)) {

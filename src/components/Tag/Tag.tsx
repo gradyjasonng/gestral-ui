@@ -4,8 +4,8 @@ import { cn } from '@lib/cn';
 
 export type TagVariant = 'floating' | 'inset' | 'solid';
 
-/** Colour scheme for the `solid` variant — the same "selection" palette `Artboard`/`Connector` hint their kind of content with, plus `chrome` for a neutral fill. Ignored by `floating`/`inset`, which are always chrome-toned. */
-export type TagPalette = 'chrome' | 'emerald' | 'blue' | 'purple';
+/** Colour scheme for the `solid` variant — the same "selection" palette `Artboard`/`Connector` hint their kind of content with, `chrome` for a neutral fill, or `warning`/`danger` for a status. Ignored by `floating`/`inset`, which are always chrome-toned. */
+export type TagPalette = 'chrome' | 'emerald' | 'blue' | 'purple' | 'warning' | 'danger';
 
 const variantClass: Record<Exclude<TagVariant, 'solid'>, string> = {
   floating: 'bg-chrome-surface shadow-sm text-chrome-text-secondary',
@@ -17,6 +17,8 @@ const solidPaletteClass: Record<TagPalette, string> = {
   emerald: '[background:var(--color-selection-emerald-text)] text-chrome-surface',
   blue: '[background:var(--color-selection-blue-text)] text-chrome-surface',
   purple: '[background:var(--color-selection-purple-text)] text-chrome-surface',
+  warning: '[background:var(--color-status-warning)] text-status-warning-on',
+  danger: '[background:var(--color-status-danger)] text-status-danger-on',
 };
 
 export interface TagProps extends HTMLAttributes<HTMLElement> {

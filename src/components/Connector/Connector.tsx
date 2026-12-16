@@ -218,7 +218,7 @@ const variantSpec: Record<ConnectorVariant, ConnectorVariantSpec> = {
   },
   neutral: {
     strokeClass:
-      '[stroke:var(--color-chrome-border-emphasis)] [color:var(--color-chrome-border-emphasis)]',
+      '[stroke:var(--color-chrome-border-strong)] [color:var(--color-chrome-border-strong)]',
     weightClass: '[stroke-width:1.5]',
     hoverWidth: 2,
     dashClass: '',

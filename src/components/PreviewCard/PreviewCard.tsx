@@ -7,8 +7,8 @@ import { ThumbnailChips } from './thumbnailChips';
 export type PreviewCardPalette = 'accent' | 'secondary';
 
 const paletteClasses: Record<PreviewCardPalette, string> = {
-  accent: 'bg-accent-default text-white',
-  secondary: 'bg-secondary-default text-white',
+  accent: 'bg-accent-default text-accent-on',
+  secondary: 'bg-secondary-default text-secondary-on',
 };
 
 const paletteThumbnailClasses: Record<PreviewCardPalette, string> = {

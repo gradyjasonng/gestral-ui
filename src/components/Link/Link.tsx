@@ -29,12 +29,11 @@ export function Link({ variant = 'underline', textVariant, className, children, 
         // Force all descendants to inherit the link's color, overriding Text's own color class.
         '**:text-inherit!',
         variant === 'underline' && [
-          'text-canvas-text-primary hover:text-accent-default active:text-accent-text',
-          'underline decoration-2 decoration-accent-default',
-          'hover:decoration-accent-default active:decoration-accent-text',
+          'text-canvas-text-primary hover:text-accent-text active:text-accent-text',
+          'underline decoration-2 decoration-accent-text',
         ],
         variant === 'subtle' && [
-          'text-canvas-text-secondary hover:text-accent-default active:text-accent-text',
+          'text-canvas-text-secondary hover:text-accent-text active:text-accent-text',
           'no-underline',
         ],
         className,
