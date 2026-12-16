@@ -1,3 +1,15 @@
+# [0.16.0](https://github.com/gradyjasonng/gestral-ui/compare/v0.15.1...v0.16.0) (2026-12-16)
+
+
+### Bug Fixes
+
+* address Chromatic review of the contrast changes ([2f9cb5f](https://github.com/gradyjasonng/gestral-ui/commit/2f9cb5f98c25433eac35431358e0201752c3047e))
+
+
+### Features
+
+* add status colours and artboard label slot, fix contrast ([bd4722b](https://github.com/gradyjasonng/gestral-ui/commit/bd4722b26d9ad4166530576e2886f35b89f01410))
+
 ## [0.15.1](https://github.com/gradyjasonng/gestral-ui/compare/v0.15.0...v0.15.1) (2026-12-11)
 
 
