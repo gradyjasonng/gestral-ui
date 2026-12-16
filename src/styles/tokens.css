@@ -19,11 +19,14 @@
   --color-chrome-active:           var(--color-stone-100);
   --color-chrome-border:           var(--color-stone-200);
   --color-chrome-border-emphasis:  var(--color-stone-300);
+  /* For outlines and lines that carry meaning (3:1); -emphasis is decorative. */
+  --color-chrome-border-strong:    var(--color-stone-500);
   --color-chrome-muted:            var(--color-stone-100);
   --color-chrome-muted-hover:      var(--color-stone-200);
   --color-chrome-text-primary:     var(--color-stone-900);
   --color-chrome-text-secondary:   var(--color-stone-600);
-  --color-chrome-text-muted:       var(--color-stone-500);
+  /* A touch darker than stone-500, which is 4.40:1 on canvas and hover fills. */
+  --color-chrome-text-muted:       oklch(0.54 0.013 58.071);
 
   /* Canvas: page content area — neutral gray ground */
   --color-canvas-surface:          var(--color-neutral-100);
@@ -44,12 +47,15 @@
   --color-accent-subtle:           var(--color-emerald-100);
   --color-accent-border:           var(--color-emerald-200);
   --color-accent-text:             var(--color-emerald-700);
+  /* Ink for text and icons sitting on an accent-default fill */
+  --color-accent-on:               var(--color-emerald-950);
 
   /* Secondary: violet interactive states */
   --color-secondary-default:   var(--color-violet-600);
   --color-secondary-subtle:    var(--color-violet-100);
   --color-secondary-border:    var(--color-violet-200);
   --color-secondary-text:      var(--color-violet-700);
+  --color-secondary-on:        var(--color-white);
 
   /* Input: blue interactive states — the default palette for form/input controls (SegmentedControl, etc.) */
   --color-input-default:       var(--color-blue-500);
@@ -57,6 +63,13 @@
   --color-input-subtle:        var(--color-blue-100);
   --color-input-border:        var(--color-blue-200);
   --color-input-text:          var(--color-blue-700);
+
+  /* Status: `-on` is the ink for text on the fill. Literal values because no
+   * stock palette step passes contrast as both a fill and a mark. */
+  --color-status-warning:      oklch(0.64 0.14 65);
+  --color-status-warning-on:   oklch(0.22 0.04 70);
+  --color-status-danger:       oklch(0.56 0.2 27);
+  --color-status-danger-on:    var(--color-white);
 
   /* Selection: decorative selection-affordance colours (e.g. Artboard) */
   --color-selection-blue:          var(--color-blue-500);
@@ -92,6 +105,7 @@
     --color-chrome-active:           var(--color-stone-800);
     --color-chrome-border:           var(--color-stone-700);
     --color-chrome-border-emphasis:  var(--color-stone-600);
+    --color-chrome-border-strong:    var(--color-stone-500);
     --color-chrome-muted:            var(--color-stone-800);
     --color-chrome-muted-hover:      var(--color-stone-700);
     --color-chrome-text-primary:     var(--color-stone-50);
@@ -115,11 +129,18 @@
     --color-accent-subtle:           var(--color-emerald-700);
     --color-accent-border:           var(--color-emerald-800);
     --color-accent-text:             var(--color-emerald-300);
+    --color-accent-on:               var(--color-emerald-950);
 
     --color-secondary-default:   var(--color-violet-400);
     --color-secondary-subtle:    var(--color-violet-800);
     --color-secondary-border:    var(--color-violet-800);
     --color-secondary-text:      var(--color-violet-300);
+    --color-secondary-on:        var(--color-violet-950);
+
+    --color-status-warning:      oklch(0.78 0.15 80);
+    --color-status-warning-on:   oklch(0.22 0.04 70);
+    --color-status-danger:       oklch(0.68 0.19 25);
+    --color-status-danger-on:    oklch(0.2 0.04 25);
 
     --color-input-default:       var(--color-blue-400);
     --color-input-active:        var(--color-blue-950);

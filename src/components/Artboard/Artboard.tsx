@@ -32,6 +32,20 @@ export interface ArtboardOwnProps {
    */
   label?: string;
   /**
+   * Content right-aligned on the label line, e.g. a status `Tag`. A long
+   * `label` truncates to make room. Shows and hides along with the label, so
+   * pass `keepLabel` if it carries information that must not disappear.
+   * Ignored with `frame={false}`.
+   */
+  labelEnd?: ReactNode;
+  /**
+   * Keeps the label and `labelEnd` visible where they would otherwise hide:
+   * below the `md` breakpoint, with the site-wide frame toggle off, and on a
+   * frame inside a `section`. The outline and handles still hide. Defaults to
+   * `false`.
+   */
+  keepLabel?: boolean;
+  /**
    * Leading icon shown before the label, echoing the Figma layers metaphor
    * `LayerList` already uses for the same Artboards mirrored into a rail
    * TOC. Defaults to `DEFAULT_ARTBOARD_ICON` (a frame) whenever `label` is
@@ -167,6 +181,8 @@ export type ArtboardProps<C extends ElementType = 'div'> = ArtboardOwnProps &
  */
 export function Artboard<C extends ElementType = 'div'>({
   label,
+  labelEnd,
+  keepLabel = false,
   icon,
   tone = 'default',
   variant = 'frame',
@@ -182,6 +198,7 @@ export function Artboard<C extends ElementType = 'div'>({
 }: ArtboardProps<C>) {
   const Tag = (as ?? 'div') as ElementType;
   const isSection = frame && variant === 'section';
+  const hasLabelLine = frame && Boolean(label || labelEnd);
   return (
     <Tag
       // Internal DOM plumbing (data-artboard-*, tabIndex, id) comes after
@@ -199,30 +216,49 @@ export function Artboard<C extends ElementType = 'div'>({
       data-artboard-tone={frame ? tone : undefined}
       data-artboard-variant={isSection ? 'section' : undefined}
       data-artboard-frame-exempt={exemptFromFrameToggle ? '' : undefined}
+      data-artboard-keep-label={frame && keepLabel ? '' : undefined}
       data-artboard-always-outlined={frame && isAlwaysOutlined ? '' : undefined}
       id={label ? slugify(label) : undefined}
       className={cn(
         'relative outline-none bg-transparent overflow-visible w-full p-0',
-        frame && label && 'mt-6',
+        hasLabelLine && 'mt-6',
         isSection && 'p-sp-md rounded-xs',
-        isSection && label && 'mt-8',
+        isSection && hasLabelLine && 'mt-8',
         className,
       )}
     >
-      {frame && label && (
+      {hasLabelLine && (
         <span
           data-artboard-label=""
           className={cn(
-            'absolute left-0 flex items-center gap-1 select-none',
-            isSection ? '-top-8 rounded-xs border px-sp-xs py-0.5' : '-top-6',
+            'absolute left-0 flex items-center select-none',
+            Boolean(labelEnd) && 'right-0 gap-2',
+            isSection ? '-top-8' : '-top-6',
           )}
         >
-          {(!isSection || icon) && (
-            <Icon name={icon ?? DEFAULT_ARTBOARD_ICON} size="xs" className="text-canvas-text-muted" />
+          {label && (
+            <span
+              data-artboard-name=""
+              className={cn(
+                'flex items-center gap-1 min-w-0',
+                isSection && 'rounded-xs border px-sp-xs py-0.5',
+              )}
+            >
+              {(!isSection || icon) && (
+                <Icon name={icon ?? DEFAULT_ARTBOARD_ICON} size="xs" className="shrink-0 text-canvas-text-muted" />
+              )}
+              <Text variant="caption" as="span" className={cn('text-canvas-text-muted', Boolean(labelEnd) && 'truncate')}>
+                {label}
+              </Text>
+            </span>
           )}
-          <Text variant="caption" as="span" className="text-canvas-text-muted">
-            {label}
-          </Text>
+          {labelEnd && (
+            // A fixed height, so taller content overflows evenly instead of
+            // pushing the label line out of place.
+            <span data-artboard-label-end="" className="ml-auto flex h-4 shrink-0 items-center">
+              {labelEnd}
+            </span>
+          )}
         </span>
       )}
       {frame && withHandles && (

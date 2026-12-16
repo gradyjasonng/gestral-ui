@@ -111,8 +111,17 @@ Tailwind emerald palette. Primary interactive states use `emerald-500` on light 
 | `secondary` | `violet-600` | `violet-400` | Secondary interactive states |
 | `input` | `blue-500` | `blue-400` | Default for form and input controls |
 | `selection` | blue, purple, emerald `500` | same families, `400` | Decorative selection affordances (e.g. `Artboard`) |
+| `status` | amber (`warning`), red (`danger`) | same, lighter | State of the thing shown. Always paired with words, never colour alone |
 
 No purple that visually references Figma's brand. Violet is distinct enough to serve as the secondary palette.
+
+### Contrast
+
+Text needs 4.5:1 and marks that carry meaning need 3:1, in both modes.
+
+- `accent-default` is a fill, not text: it is about 2.5:1 on light surfaces. Use `accent-text` for coloured text and underlines, and `accent-on` for ink on an accent fill.
+- `chrome-border-emphasis` is decorative. Outlines and lines that carry meaning use `chrome-border-strong`.
+- `status` values are literal `oklch`, the one exception to palette steps: no stock step passes as both a fill and a mark.
 
 ### Mode
 
@@ -185,11 +194,12 @@ Dark mode overrides the same token names inside a `prefers-color-scheme: dark` b
 | `--color-chrome-active` | stone-100 | stone-800 |
 | `--color-chrome-border` | stone-200 | stone-700 |
 | `--color-chrome-border-emphasis` | stone-300 | stone-600 |
+| `--color-chrome-border-strong` | stone-500 | stone-500 |
 | `--color-chrome-muted` | stone-100 | stone-800 |
 | `--color-chrome-muted-hover` | stone-200 | stone-700 |
 | `--color-chrome-text-primary` | stone-900 | stone-50 |
 | `--color-chrome-text-secondary` | stone-600 | stone-200 |
-| `--color-chrome-text-muted` | stone-500 | stone-300 |
+| `--color-chrome-text-muted` | `oklch(0.54 0.013 58.071)` | stone-300 |
 | `--color-canvas-surface` | neutral-100 | stone-950 |
 | `--color-canvas-muted` | neutral-200 | stone-900 |
 | `--color-canvas-border` | neutral-200 | stone-800 |
@@ -204,10 +214,12 @@ Dark mode overrides the same token names inside a `prefers-color-scheme: dark` b
 | `--color-accent-subtle` | emerald-100 | emerald-700 |
 | `--color-accent-border` | emerald-200 | emerald-800 |
 | `--color-accent-text` | emerald-700 | emerald-300 |
+| `--color-accent-on` | emerald-950 | emerald-950 |
 | `--color-secondary-default` | violet-600 | violet-400 |
 | `--color-secondary-subtle` | violet-100 | violet-800 |
 | `--color-secondary-border` | violet-200 | violet-800 |
 | `--color-secondary-text` | violet-700 | violet-300 |
+| `--color-secondary-on` | white | violet-950 |
 | `--color-input-default` | blue-500 | blue-400 |
 | `--color-input-active` | blue-50 | blue-950 |
 | `--color-input-subtle` | blue-100 | blue-700 |
@@ -219,6 +231,10 @@ Dark mode overrides the same token names inside a `prefers-color-scheme: dark` b
 | `--color-selection-blue-text` | blue-700 | blue-300 |
 | `--color-selection-purple-text` | purple-700 | purple-300 |
 | `--color-selection-emerald-text` | emerald-700 | emerald-300 |
+| `--color-status-warning` | `oklch(0.64 0.14 65)` | `oklch(0.78 0.15 80)` |
+| `--color-status-warning-on` | `oklch(0.22 0.04 70)` | `oklch(0.22 0.04 70)` |
+| `--color-status-danger` | `oklch(0.56 0.2 27)` | `oklch(0.68 0.19 25)` |
+| `--color-status-danger-on` | white | `oklch(0.2 0.04 25)` |
 
 ### Typography tokens
 

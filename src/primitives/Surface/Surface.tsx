@@ -27,7 +27,7 @@ export const paletteTextClass: Record<SurfaceActivePalette, string> = {
 /** Active fill per palette, on the default (unmuted) `on`. `secondary` reads as a solid fill; `accent`/`input` read as a subtle wash — matches each palette's existing usage (e.g. `SegmentedControl`). */
 const paletteActiveClass: Record<SurfaceActivePalette, string> = {
   accent:    'bg-accent-active text-accent-text',
-  secondary: 'bg-secondary-default text-white',
+  secondary: 'bg-secondary-default text-secondary-on',
   input:     'bg-input-active text-input-text',
 };
 

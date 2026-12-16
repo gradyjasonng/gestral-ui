@@ -2,6 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect } from 'storybook/test';
 import { Artboard } from './Artboard';
 import { Text } from '@primitives';
+import { Tag } from '@components/Tag/Tag';
 
 const meta = {
   title: 'Shell/Artboard',
@@ -444,7 +445,7 @@ export const Section: Story = {
 
     // The chip darkens along with the section's own outline. `:hover` can't be
     // driven from a test, so this goes through focus, which shares the rule.
-    const chip = section.querySelector<HTMLElement>(':scope > [data-artboard-label]')!;
+    const chip = section.querySelector<HTMLElement>(':scope > [data-artboard-label] > [data-artboard-name]')!;
     const resting = getComputedStyle(chip).backgroundColor;
     section.focus();
     await expect(getComputedStyle(chip).backgroundColor).not.toBe(resting);
@@ -469,5 +470,125 @@ export const SectionFrameHidden: Story = {
     const section = canvasElement.querySelector<HTMLElement>('[data-artboard-variant="section"]')!;
     await expect(getComputedStyle(section).backgroundColor).toBe('rgba(0, 0, 0, 0)');
     await expect(canvas.getByText('selected work')).not.toBeVisible();
+  },
+};
+
+const statusTag = (
+  <Tag variant="solid" palette="warning">
+    At risk
+  </Tag>
+);
+
+/**
+ * `labelEnd` puts content at the right of the label line. A long label
+ * truncates to make room, and the line keeps its height, so framed content
+ * stays aligned with neighbours that have no `labelEnd`.
+ */
+export const LabelEnd: Story = {
+  // `render` supplies the content; this satisfies the required prop.
+  args: { children: null },
+  render: () => (
+    <div className="flex flex-col gap-sp-md">
+      <Artboard label="quarterly-roadmap" labelEnd={statusTag}>
+        {placeholder}
+      </Artboard>
+      <div className="w-48">
+        <Artboard
+          label="a-very-long-frame-name-that-cannot-fit"
+          labelEnd={
+            <Tag variant="solid" palette="danger">
+              Behind
+            </Tag>
+          }
+        >
+          {placeholder}
+        </Artboard>
+      </div>
+      <Artboard variant="section" label="selected work" labelEnd={statusTag}>
+        {placeholder}
+      </Artboard>
+    </div>
+  ),
+  play: async ({ canvas }) => {
+    const long = canvas.getByText('a-very-long-frame-name-that-cannot-fit');
+    await expect(long.scrollWidth).toBeGreaterThan(long.clientWidth);
+
+    const tag = canvas.getByText('Behind');
+    const root = tag.closest<HTMLElement>('[data-artboard-border]')!;
+    await expect(tag).toBeVisible();
+    await expect(tag.getBoundingClientRect().right).toBeCloseTo(root.getBoundingClientRect().right, 0);
+    await expect(long.getBoundingClientRect().right).toBeLessThan(tag.getBoundingClientRect().left);
+  },
+};
+
+const keepLabelFrames = (
+  <Artboard variant="section" label="selected work">
+    <div className="grid grid-cols-2 gap-sp-md">
+      <Artboard label="kept-card" labelEnd={statusTag} keepLabel>
+        {placeholder}
+      </Artboard>
+      <Artboard label="plain-card">{placeholder}</Artboard>
+    </div>
+  </Artboard>
+);
+
+/**
+ * `keepLabel` keeps the label and `labelEnd` on a frame inside a `section`,
+ * where frames otherwise go unnamed.
+ */
+export const KeepLabelInSection: Story = {
+  // `render` supplies the content; this satisfies the required prop.
+  args: { children: null },
+  render: () => keepLabelFrames,
+  play: async ({ canvas }) => {
+    await expect(canvas.getByText('kept-card')).toBeVisible();
+    await expect(canvas.getByText('At risk')).toBeVisible();
+    await expect(canvas.getByText('plain-card')).not.toBeVisible();
+  },
+};
+
+/** `keepLabel` also survives the site-wide frame toggle; the outline still hides. */
+export const KeepLabelFrameHidden: Story = {
+  // `render` supplies the content; this satisfies the required prop.
+  args: { children: null },
+  // Same reason as `FrameHiddenGlobally`: it writes to the shared <html>.
+  tags: ['!autodocs'],
+  render: () => keepLabelFrames,
+  beforeEach: () => {
+    document.documentElement.setAttribute('data-artboard-frame', 'off');
+    return () => document.documentElement.removeAttribute('data-artboard-frame');
+  },
+  play: async ({ canvas, canvasElement }) => {
+    await expect(canvas.getByText('kept-card')).toBeVisible();
+    await expect(canvas.getByText('At risk')).toBeVisible();
+    await expect(canvas.getByText('selected work')).not.toBeVisible();
+
+    const kept = canvasElement.querySelector<HTMLElement>('#kept-card')!;
+    kept.focus();
+    await expect(getComputedStyle(kept).outlineColor).toBe('rgba(0, 0, 0, 0)');
+    kept.blur();
+  },
+};
+
+/** Below `md`, only frames with `keepLabel` stay named. */
+export const KeepLabelNarrow: Story = {
+  // `render` supplies the content; this satisfies the required prop.
+  args: { children: null },
+  // The Docs page renders at full width, where this story shows nothing new.
+  tags: ['!autodocs'],
+  globals: { viewport: { value: 'mobile1' } },
+  render: () => (
+    <div className="flex flex-col gap-sp-md">
+      <Artboard label="kept-card" labelEnd={statusTag} keepLabel>
+        {placeholder}
+      </Artboard>
+      <Artboard label="plain-card">{placeholder}</Artboard>
+    </div>
+  ),
+  play: async ({ canvas }) => {
+    await expect(window.innerWidth).toBeLessThan(768);
+    await expect(canvas.getByText('kept-card')).toBeVisible();
+    await expect(canvas.getByText('At risk')).toBeVisible();
+    await expect(canvas.getByText('plain-card')).not.toBeVisible();
   },
 };

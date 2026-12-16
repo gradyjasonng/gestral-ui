@@ -61,12 +61,14 @@ export const BothVariants: Story = {
  * annotation rather than metadata (e.g. `Connector`'s on-line label).
  * `palette` picks the fill: `chrome` (default, a neutral emphasis fill) or
  * the `emerald`/`blue`/`purple` "selection" colours `Artboard`/`Connector`
- * use to hint at a kind of content.
+ * use to hint at a kind of content, or `warning`/`danger` for a status (say,
+ * "at risk" and "behind" on a dashboard). Spell the status out in the text:
+ * colour alone doesn't reach everyone.
  */
 export const Solid: Story = {
   render: () => (
     <div className="flex flex-wrap gap-3">
-      {(['chrome', 'emerald', 'blue', 'purple'] as const).map((palette) => (
+      {(['chrome', 'emerald', 'blue', 'purple', 'warning', 'danger'] as const).map((palette) => (
         <Tag key={palette} variant="solid" palette={palette}>
           {palette}
         </Tag>

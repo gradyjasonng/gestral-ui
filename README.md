@@ -32,10 +32,6 @@ I'm still a front-end developer at my core, so I can read the code, justify the 
 
 Sometimes a component gets hand-rolled despite Claude's best efforts, or a bunch of cruft gets built up from iterations and design pivots, which detracts from what a design system should be: clear opinions and uncomplicated usage. So part of my work here is also refining the workflows I use to build, maintain, and use this library, adding checks and writing skills so I don't have to repeat the same criticism to Claude every time I design something new.
 
-### What it isn't for
-
-Probably don't use it for business interfaces, and definitely not to build a design tool. It's a thought experiment and a design exercise in what unique interfaces can look like with AI.
-
 ### Why "Gestral?"
 
 I was *really* into *Clair Obscur: Expedition 33* when I first started this project, so I just picked the first cute name that popped into my head. It's also a pun on the word "gestural", which serendipitously is also a little nod to my background in UX and HCI. 
