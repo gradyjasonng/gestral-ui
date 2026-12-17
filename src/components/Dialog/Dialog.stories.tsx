@@ -64,3 +64,46 @@ export const Default: Story = {
     await waitFor(() => expect(dialog.open).toBe(false));
   },
 };
+
+function OutsideClickDemo() {
+  const [open, setOpen] = useState(false);
+  return (
+    <>
+      <Button size="sm" onClick={() => setOpen(true)}>
+        Open dialog
+      </Button>
+      <Dialog
+        open={open}
+        onClose={() => setOpen(false)}
+        title="Close on outside click"
+        dismissOnOutsideClick
+      >
+        <Text variant="bodySmall" className="text-chrome-text-secondary">
+          A click on the backdrop closes this, as on a desktop modal.
+        </Text>
+      </Dialog>
+    </>
+  );
+}
+
+/**
+ * With `dismissOnOutsideClick`, a click on the backdrop asks to close. A click inside the
+ * dialog does not. Off by default, so the mobile menu keeps ignoring stray taps.
+ */
+export const DismissOnOutsideClick: Story = {
+  render: () => <OutsideClickDemo />,
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const dialog = canvasElement.querySelector('dialog')!;
+
+    await userEvent.click(canvas.getByRole('button', { name: 'Open dialog' }));
+    await expect(dialog.open).toBe(true);
+
+    await userEvent.click(canvas.getByRole('heading', { name: 'Close on outside click' }));
+    await expect(dialog.open).toBe(true);
+
+    // A click whose target is the <dialog> at (0, 0) lies outside its box, as a backdrop click does.
+    dialog.click();
+    await waitFor(() => expect(dialog.open).toBe(false));
+  },
+};
