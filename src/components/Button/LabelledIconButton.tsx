@@ -9,6 +9,7 @@ import {
   activeFillClass,
   activeSecondaryClass,
   paletteTextClass,
+  dangerClass,
 } from './shared';
 
 export type LabelledIconButtonDirection = 'horizontal' | 'vertical';
@@ -46,13 +47,18 @@ export function LabelledIconButton({
   const effectiveIconSize = iconSize ?? size;
   const isVertical = direction === 'vertical';
 
-  const fillClass = active === 'secondary'
+  const isDanger = palette === 'danger';
+  const fillClass = isDanger
+    ? dangerClass(active, 'group-hover')
+    : active === 'secondary'
     ? activeSecondaryClass(palette)
     : active
       ? activeFillClass(palette, 'default')
       : 'text-chrome-text-secondary group-hover:bg-chrome-surface-hover group-hover:text-chrome-text-primary';
 
-  const labelColorClass = active
+  const labelColorClass = isDanger
+    ? 'text-status-danger'
+    : active
     ? paletteTextClass[palette]
     : 'text-chrome-text-secondary group-hover:text-chrome-text-primary';
 

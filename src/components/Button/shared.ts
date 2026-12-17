@@ -2,7 +2,33 @@ import type { TextVariant } from '@primitives/Text/Text';
 import type { StackPadding } from '@primitives/Stack/Stack';
 import type { SurfaceActivePalette, SurfaceOn } from '@primitives/Surface/Surface';
 
-export type { SurfaceActivePalette as ButtonPalette, SurfaceOn as ButtonSurface };
+export type { SurfaceOn as ButtonSurface };
+
+/**
+ * Colour scheme for a button. `accent`, `input` and `secondary` apply only while `active`. `danger`
+ * is for a destructive action: it shows its colour at rest too, so the button reads as destructive
+ * before it is touched. Its hue is fixed, not derived from `--brand`.
+ */
+export type ButtonPalette = SurfaceActivePalette | 'danger';
+
+/** The `Surface` palette a button hands down: `danger` is styled by `dangerClass`, so it borrows `accent`'s structure. */
+export function surfacePalette(palette: ButtonPalette): SurfaceActivePalette {
+  return palette === 'danger' ? 'accent' : palette;
+}
+
+/**
+ * Classes for the `danger` palette, applied after `Surface`'s own so they win the merge. Idle: danger
+ * text with a faint danger wash on hover. `active`: a solid danger fill. `active="secondary"`: the
+ * muted nav fill, still with danger text. `hover` is `'group-hover'` when the hover target is a
+ * parent group (`LabelledIconButton`).
+ */
+export function dangerClass(active: boolean | 'secondary', hover: 'hover' | 'group-hover' = 'hover'): string {
+  if (active === 'secondary') return 'bg-chrome-active text-status-danger';
+  if (active) return 'bg-status-danger text-status-danger-on';
+  return hover === 'hover'
+    ? 'text-status-danger hover:bg-status-danger/10 hover:text-status-danger'
+    : 'text-status-danger group-hover:bg-status-danger/10 group-hover:text-status-danger';
+}
 export {
   paletteTextClass,
   activeFillClass,
