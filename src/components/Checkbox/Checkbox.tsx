@@ -3,6 +3,7 @@ import { Checkbox as BaseCheckbox } from '@base-ui/react/checkbox';
 import { Field as BaseField } from '@base-ui/react/field';
 import { Icon } from '@primitives';
 import { cn } from '@lib/cn';
+import { choiceBoxStates } from '@lib/choiceBox';
 
 export interface CheckboxProps {
   /** The checkbox's visible name. Clicking it toggles the checkbox. */
@@ -43,7 +44,7 @@ export function Checkbox({
 }: CheckboxProps) {
   return (
     <BaseField.Root disabled={disabled} className={cn('flex flex-col gap-sp-xs', className)}>
-      <BaseField.Label className="flex cursor-pointer items-start gap-sp-sm font-ui text-caption text-chrome-text-primary data-disabled:cursor-not-allowed data-disabled:opacity-40">
+      <BaseField.Label className="group flex cursor-pointer items-start gap-sp-sm font-ui text-caption text-chrome-text-primary data-disabled:cursor-not-allowed data-disabled:opacity-40">
         <BaseCheckbox.Root
           {...rest}
           indeterminate={indeterminate}
@@ -51,6 +52,7 @@ export function Checkbox({
           className={cn(
             'flex size-5 shrink-0 items-center justify-center rounded-sm border border-chrome-border-strong bg-chrome-surface',
             'data-checked:border-accent-text data-checked:bg-accent-subtle data-indeterminate:border-accent-text data-indeterminate:bg-accent-subtle',
+            choiceBoxStates,
             'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-selection-input',
           )}
         >
