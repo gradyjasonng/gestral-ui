@@ -12,14 +12,29 @@ export interface DialogProps
   children: ReactNode;
   /** Buttons along the bottom, aligned right. */
   actions?: ReactNode;
+  /**
+   * When true, a click on the backdrop outside the dialog also asks to close it, as on a desktop
+   * modal. Off by default: the mobile menu uses the same component and must not close on a stray tap.
+   */
+  dismissOnOutsideClick?: boolean;
   className?: string;
 }
 
 /**
  * A modal dialog built on the native `<dialog>`, so the focus trap, the inert page behind it and
- * Escape come from the browser. Clicking outside it does nothing.
+ * Escape come from the browser. Clicking outside it does nothing unless `dismissOnOutsideClick` is set.
  */
-export function Dialog({ open, onClose, title, children, actions, className, ...rest }: DialogProps) {
+export function Dialog({
+  open,
+  onClose,
+  title,
+  children,
+  actions,
+  dismissOnOutsideClick = false,
+  className,
+  onClick,
+  ...rest
+}: DialogProps) {
   const ref = useRef<HTMLDialogElement>(null);
   const titleId = useId();
   /** What `open` was last, so closing it ourselves isn't reported back as a dismissal. */
@@ -46,6 +61,19 @@ export function Dialog({ open, onClose, title, children, actions, className, ...
       // Browsers may close it anyway, e.g. on a second Escape or a `<form method="dialog">`.
       onClose={() => {
         if (wanted.current && !ref.current?.open) onClose();
+      }}
+      // A click on the backdrop targets the <dialog> itself. Padding is also the <dialog>, so
+      // check the pointer against its box before asking to close.
+      onClick={(event) => {
+        onClick?.(event);
+        if (!dismissOnOutsideClick || event.target !== ref.current) return;
+        const box = event.currentTarget.getBoundingClientRect();
+        const inside =
+          event.clientX >= box.left &&
+          event.clientX <= box.right &&
+          event.clientY >= box.top &&
+          event.clientY <= box.bottom;
+        if (!inside) onClose();
       }}
       className={cn(
         'm-auto w-[min(26rem,calc(100%-2rem))] rounded-lg border border-chrome-border bg-chrome-surface',
