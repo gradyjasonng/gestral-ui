@@ -81,7 +81,7 @@ export const IconPosition: Story = {
 
 /**
  * `palette` controls the color scheme applied when `active` — `accent`
- * (default, emerald), `secondary` (violet, solid fill), or `input` (blue).
+ * (default, the brand colour), `secondary` (solid fill), or `input`.
  * Also shown on a `muted` surface, where the active fill lifts back to
  * `chrome-surface` instead of the palette's usual fill, keeping only the
  * palette's text color (see `SegmentedControl`, which sits on a muted well).

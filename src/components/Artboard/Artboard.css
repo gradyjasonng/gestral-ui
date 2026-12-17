@@ -149,57 +149,57 @@ html[data-artboard-frame='off'] [data-artboard-variant='section']:not([data-artb
   text-transform: none;
 }
 
-[data-artboard-border][data-artboard-tone='default']:is(
+[data-artboard-border][data-artboard-tone='accent']:is(
   :focus-within:not(:has([data-artboard-border]:focus-within))
 ) > [data-artboard-label] > [data-artboard-name] > span,
-[data-artboard-border][data-artboard-tone='default']:is(
+[data-artboard-border][data-artboard-tone='accent']:is(
   :focus-within:not(:has([data-artboard-border]:focus-within))
 ) > [data-artboard-label] > [data-artboard-name] > svg {
-  color: var(--color-selection-emerald-text);
+  color: var(--color-selection-accent-text);
 }
-[data-artboard-border][data-artboard-tone='default']:focus-within:not(:has([data-artboard-border]:focus-within)) {
+[data-artboard-border][data-artboard-tone='accent']:focus-within:not(:has([data-artboard-border]:focus-within)) {
   outline-width: 1px;
-  outline-color: var(--color-selection-emerald);
+  outline-color: var(--color-selection-accent);
 }
-[data-artboard-border][data-artboard-tone='default']:hover:not(:has([data-artboard-border]:hover)) {
+[data-artboard-border][data-artboard-tone='accent']:hover:not(:has([data-artboard-border]:hover)) {
   outline-width: 2px;
-  outline-color: var(--color-selection-emerald);
+  outline-color: var(--color-selection-accent);
 }
 
-[data-artboard-border][data-artboard-tone='interactive']:is(
+[data-artboard-border][data-artboard-tone='input']:is(
   :focus-within:not(:has([data-artboard-border]:focus-within))
 ) > [data-artboard-label] > [data-artboard-name] > span,
-[data-artboard-border][data-artboard-tone='interactive']:is(
+[data-artboard-border][data-artboard-tone='input']:is(
   :focus-within:not(:has([data-artboard-border]:focus-within))
 ) > [data-artboard-label] > [data-artboard-name] > svg {
-  color: var(--color-selection-blue-text);
+  color: var(--color-selection-input-text);
 }
-[data-artboard-border][data-artboard-tone='interactive']:focus-within:not(:has([data-artboard-border]:focus-within)) {
+[data-artboard-border][data-artboard-tone='input']:focus-within:not(:has([data-artboard-border]:focus-within)) {
   outline-width: 1px;
-  outline-color: var(--color-selection-blue);
+  outline-color: var(--color-selection-input);
 }
-[data-artboard-border][data-artboard-tone='interactive']:hover:not(:has([data-artboard-border]:hover)) {
+[data-artboard-border][data-artboard-tone='input']:hover:not(:has([data-artboard-border]:hover)) {
   outline-width: 2px;
-  outline-color: var(--color-selection-blue);
+  outline-color: var(--color-selection-input);
 }
 
-[data-artboard-border][data-artboard-tone='external']:is(
+[data-artboard-border][data-artboard-tone='secondary']:is(
   :hover:not(:has([data-artboard-border]:hover)),
   :focus-within:not(:has([data-artboard-border]:focus-within))
 ) > [data-artboard-label] > [data-artboard-name] > span,
-[data-artboard-border][data-artboard-tone='external']:is(
+[data-artboard-border][data-artboard-tone='secondary']:is(
   :hover:not(:has([data-artboard-border]:hover)),
   :focus-within:not(:has([data-artboard-border]:focus-within))
 ) > [data-artboard-label] > [data-artboard-name] > svg {
-  color: var(--color-selection-purple-text);
+  color: var(--color-selection-secondary-text);
 }
-[data-artboard-border][data-artboard-tone='external']:focus-within:not(:has([data-artboard-border]:focus-within)) {
+[data-artboard-border][data-artboard-tone='secondary']:focus-within:not(:has([data-artboard-border]:focus-within)) {
   outline-width: 1px;
-  outline-color: var(--color-selection-purple);
+  outline-color: var(--color-selection-secondary);
 }
-[data-artboard-border][data-artboard-tone='external']:hover:not(:has([data-artboard-border]:hover)) {
+[data-artboard-border][data-artboard-tone='secondary']:hover:not(:has([data-artboard-border]:hover)) {
   outline-width: 2px;
-  outline-color: var(--color-selection-purple);
+  outline-color: var(--color-selection-secondary);
 }
 
 /* ─── Artboard text-frame underline (Text as an immediate child) ─────────── */
@@ -215,31 +215,31 @@ html[data-artboard-frame='off'] [data-artboard-variant='section']:not([data-artb
  * noticeably thicker underline than a small caption, when this is meant to
  * read as one consistent-weight selection mark regardless of what it's
  * underlining. */
-[data-artboard-border][data-artboard-tone='default']:is(
+[data-artboard-border][data-artboard-tone='accent']:is(
   :hover:not(:has([data-artboard-border]:hover)),
   :focus-within:not(:has([data-artboard-border]:focus-within))
 ) > [data-text] {
   text-decoration-line: underline;
   text-decoration-thickness: 2px;
-  text-decoration-color: var(--color-selection-emerald);
+  text-decoration-color: var(--color-selection-accent);
 }
 
-[data-artboard-border][data-artboard-tone='interactive']:is(
+[data-artboard-border][data-artboard-tone='input']:is(
   :hover:not(:has([data-artboard-border]:hover)),
   :focus-within:not(:has([data-artboard-border]:focus-within))
 ) > [data-text] {
   text-decoration-line: underline;
   text-decoration-thickness: 2px;
-  text-decoration-color: var(--color-selection-blue);
+  text-decoration-color: var(--color-selection-input);
 }
 
-[data-artboard-border][data-artboard-tone='external']:is(
+[data-artboard-border][data-artboard-tone='secondary']:is(
   :hover:not(:has([data-artboard-border]:hover)),
   :focus-within:not(:has([data-artboard-border]:focus-within))
 ) > [data-text] {
   text-decoration-line: underline;
   text-decoration-thickness: 2px;
-  text-decoration-color: var(--color-selection-purple);
+  text-decoration-color: var(--color-selection-secondary);
 }
 
 /* ─── Artboard nesting hints: hover-dashed descendants, focus breadcrumb ─── */
@@ -291,40 +291,40 @@ html[data-artboard-frame='off'] [data-artboard-variant='section']:not([data-artb
  *    itself contains no nested focused Artboard at all, so the first
  *    condition excludes it. Both conditions use one `:has()` each — never
  *    nested inside the other — so this stays valid. */
-[data-artboard-border]:hover:not(:has([data-artboard-border]:hover)) [data-artboard-border][data-artboard-tone='default']:not(:focus) {
+[data-artboard-border]:hover:not(:has([data-artboard-border]:hover)) [data-artboard-border][data-artboard-tone='accent']:not(:focus) {
   outline-style: dashed;
   outline-width: 1px;
-  outline-color: var(--color-selection-emerald);
+  outline-color: var(--color-selection-accent);
 }
-[data-artboard-border]:hover:not(:has([data-artboard-border]:hover)) [data-artboard-border][data-artboard-tone='interactive']:not(:focus) {
+[data-artboard-border]:hover:not(:has([data-artboard-border]:hover)) [data-artboard-border][data-artboard-tone='input']:not(:focus) {
   outline-style: dashed;
   outline-width: 1px;
-  outline-color: var(--color-selection-blue);
+  outline-color: var(--color-selection-input);
 }
-[data-artboard-border]:hover:not(:has([data-artboard-border]:hover)) [data-artboard-border][data-artboard-tone='external']:not(:focus) {
+[data-artboard-border]:hover:not(:has([data-artboard-border]:hover)) [data-artboard-border][data-artboard-tone='secondary']:not(:focus) {
   outline-style: dashed;
   outline-width: 1px;
-  outline-color: var(--color-selection-purple);
+  outline-color: var(--color-selection-secondary);
 }
 
 [data-artboard-border]:focus-within:not(:has([data-artboard-border]:focus-within)) [data-artboard-border] {
   outline-color: transparent !important;
 }
 
-[data-artboard-border][data-artboard-tone='default']:has([data-artboard-border]:focus-within):not(:has([data-artboard-border] [data-artboard-border]:focus-within)) {
+[data-artboard-border][data-artboard-tone='accent']:has([data-artboard-border]:focus-within):not(:has([data-artboard-border] [data-artboard-border]:focus-within)) {
   outline-style: dashed !important;
   outline-width: 1px !important;
-  outline-color: var(--color-selection-emerald) !important;
+  outline-color: var(--color-selection-accent) !important;
 }
-[data-artboard-border][data-artboard-tone='interactive']:has([data-artboard-border]:focus-within):not(:has([data-artboard-border] [data-artboard-border]:focus-within)) {
+[data-artboard-border][data-artboard-tone='input']:has([data-artboard-border]:focus-within):not(:has([data-artboard-border] [data-artboard-border]:focus-within)) {
   outline-style: dashed !important;
   outline-width: 1px !important;
-  outline-color: var(--color-selection-blue) !important;
+  outline-color: var(--color-selection-input) !important;
 }
-[data-artboard-border][data-artboard-tone='external']:has([data-artboard-border]:focus-within):not(:has([data-artboard-border] [data-artboard-border]:focus-within)) {
+[data-artboard-border][data-artboard-tone='secondary']:has([data-artboard-border]:focus-within):not(:has([data-artboard-border] [data-artboard-border]:focus-within)) {
   outline-style: dashed !important;
   outline-width: 1px !important;
-  outline-color: var(--color-selection-purple) !important;
+  outline-color: var(--color-selection-secondary) !important;
 }
 
 /* ─── Card selection frame delegated to a wrapping Artboard ─────────────── */
@@ -332,7 +332,7 @@ html[data-artboard-frame='off'] [data-artboard-variant='section']:not([data-artb
  * hover/focus outline — the Artboard around it is the selection frame now,
  * and the nested-Artboard hover/focus system above handles the "you're
  * inside this frame" hint. Standalone Cards (e.g. the mobile nav drawer's
- * page list) are unaffected and keep their own `selection-blue` outline.
+ * page list) are unaffected and keep their own `selection-input` outline.
  * Higher specificity than Card's own `hover:`/`focus:` outline utilities, so
  * no `!important` needed. */
 [data-artboard-border] [data-card]:hover,
@@ -383,22 +383,22 @@ html[data-artboard-frame='off'] [data-artboard-variant='section']:not([data-artb
   border: 1px solid transparent;
 }
 
-[data-artboard-border][data-artboard-tone='default']:focus > [data-artboard-handle] {
+[data-artboard-border][data-artboard-tone='accent']:focus > [data-artboard-handle] {
   background-color: var(--color-canvas-surface);
   border-width: 1px;
-  border-color: var(--color-selection-emerald);
+  border-color: var(--color-selection-accent);
 }
 
-[data-artboard-border][data-artboard-tone='interactive']:focus > [data-artboard-handle] {
+[data-artboard-border][data-artboard-tone='input']:focus > [data-artboard-handle] {
   background-color: var(--color-canvas-surface);
   border-width: 1px;
-  border-color: var(--color-selection-blue);
+  border-color: var(--color-selection-input);
 }
 
-[data-artboard-border][data-artboard-tone='external']:focus > [data-artboard-handle] {
+[data-artboard-border][data-artboard-tone='secondary']:focus > [data-artboard-handle] {
   background-color: var(--color-canvas-surface);
   border-width: 1px;
-  border-color: var(--color-selection-purple);
+  border-color: var(--color-selection-secondary);
 }
 
 /* ─── Artboard always-visible outline (isAlwaysOutlined) ─────────────────── */
@@ -408,26 +408,26 @@ html[data-artboard-frame='off'] [data-artboard-variant='section']:not([data-artb
  * colour; the hover/focus rules above still apply on top and take over the
  * outline-width thickening, since they're more specific (they additionally
  * match `:hover`/`:focus-within`). */
-[data-artboard-border][data-artboard-always-outlined][data-artboard-tone='default'] {
-  outline-color: var(--color-selection-emerald);
+[data-artboard-border][data-artboard-always-outlined][data-artboard-tone='accent'] {
+  outline-color: var(--color-selection-accent);
 }
-[data-artboard-border][data-artboard-always-outlined][data-artboard-tone='default'] > [data-artboard-handle] {
+[data-artboard-border][data-artboard-always-outlined][data-artboard-tone='accent'] > [data-artboard-handle] {
   background-color: var(--color-canvas-surface);
-  border-color: var(--color-selection-emerald);
+  border-color: var(--color-selection-accent);
 }
 
-[data-artboard-border][data-artboard-always-outlined][data-artboard-tone='interactive'] {
-  outline-color: var(--color-selection-blue);
+[data-artboard-border][data-artboard-always-outlined][data-artboard-tone='input'] {
+  outline-color: var(--color-selection-input);
 }
-[data-artboard-border][data-artboard-always-outlined][data-artboard-tone='interactive'] > [data-artboard-handle] {
+[data-artboard-border][data-artboard-always-outlined][data-artboard-tone='input'] > [data-artboard-handle] {
   background-color: var(--color-canvas-surface);
-  border-color: var(--color-selection-blue);
+  border-color: var(--color-selection-input);
 }
 
-[data-artboard-border][data-artboard-always-outlined][data-artboard-tone='external'] {
-  outline-color: var(--color-selection-purple);
+[data-artboard-border][data-artboard-always-outlined][data-artboard-tone='secondary'] {
+  outline-color: var(--color-selection-secondary);
 }
-[data-artboard-border][data-artboard-always-outlined][data-artboard-tone='external'] > [data-artboard-handle] {
+[data-artboard-border][data-artboard-always-outlined][data-artboard-tone='secondary'] > [data-artboard-handle] {
   background-color: var(--color-canvas-surface);
-  border-color: var(--color-selection-purple);
+  border-color: var(--color-selection-secondary);
 }

@@ -27,7 +27,7 @@ const placeholder = (
 );
 
 /**
- * `default` tone (emerald accent on hover/focus) — use for static content:
+ * `accent` tone (the brand colour on hover/focus) — use for static content:
  * prose blocks, images, layout sections. This is the fallback tone, and
  * the one to reach for whenever the wrapped content isn't interactive or a
  * third-party embed.
@@ -35,33 +35,33 @@ const placeholder = (
 export const Default: Story = {
   args: {
     label: 'case-study-alpha',
-    tone: 'default',
+    tone: 'accent',
     children: placeholder,
   },
 };
 
 /**
- * `interactive` tone (blue accent) — use when the Artboard wraps an
+ * `input` tone (second-hue accent) — use when the Artboard wraps an
  * embedded mini-app, prototype, or other live/interactive content, so it
  * reads visually distinct from static prose.
  */
 export const Interactive: Story = {
   args: {
     label: 'prototype-v2',
-    tone: 'interactive',
+    tone: 'input',
     children: placeholder,
   },
 };
 
 /**
- * `external` tone (purple accent) — use when the Artboard wraps embedded
+ * `secondary` tone (third-hue accent) — use when the Artboard wraps embedded
  * third-party content, e.g. a Figma iframe or other externally-hosted embed,
  * so viewers can tell at a glance that the content isn't authored inline.
  */
 export const External: Story = {
   args: {
     label: 'case-study-hero',
-    tone: 'external',
+    tone: 'secondary',
     children: placeholder,
   },
 };
@@ -76,7 +76,7 @@ export const External: Story = {
 export const NoFrame: Story = {
   args: {
     label: 'case-study-alpha',
-    tone: 'default',
+    tone: 'accent',
     frame: false,
     children: placeholder,
   },
@@ -93,7 +93,7 @@ export const NoFrame: Story = {
 export const AsListItem: Story = {
   render: () => (
     <ul className="flex gap-4 list-none p-0 m-0">
-      <Artboard as="li" label="item-one" tone="default">
+      <Artboard as="li" label="item-one" tone="accent">
         {placeholder}
       </Artboard>
     </ul>
@@ -127,7 +127,7 @@ export const FrameHiddenGlobally: Story = {
   tags: ['!autodocs'],
   args: {
     label: 'case-study-alpha',
-    tone: 'default',
+    tone: 'accent',
     children: placeholder,
   },
   beforeEach: () => {
@@ -165,9 +165,9 @@ export const FrameHiddenGlobally: Story = {
  */
 export const Nested: Story = {
   render: () => (
-    <Artboard label="Outer" tone="default">
+    <Artboard label="Outer" tone="accent">
       <div className="p-6">
-        <Artboard label="Inner" tone="interactive">
+        <Artboard label="Inner" tone="input">
           {placeholder}
         </Artboard>
       </div>
@@ -219,11 +219,11 @@ export const Nested: Story = {
  */
 export const FocusBreadcrumb: Story = {
   render: () => (
-    <Artboard label="Outer" tone="default">
+    <Artboard label="Outer" tone="accent">
       <div className="p-6">
-        <Artboard label="Middle" tone="interactive">
+        <Artboard label="Middle" tone="input">
           <div className="p-6">
-            <Artboard label="Inner" tone="external">
+            <Artboard label="Inner" tone="secondary">
               {placeholder}
             </Artboard>
           </div>
@@ -269,7 +269,7 @@ export const FocusBreadcrumb: Story = {
  */
 export const TextFrame: Story = {
   render: () => (
-    <Artboard label="case-study-alpha" tone="default">
+    <Artboard label="case-study-alpha" tone="accent">
       <Text variant="h3">Sample headline</Text>
     </Artboard>
   ),
@@ -316,7 +316,7 @@ export const TextFrame: Story = {
 export const WithHandles: Story = {
   args: {
     label: 'case-study-alpha',
-    tone: 'interactive',
+    tone: 'input',
     withHandles: true,
     children: placeholder,
   },
@@ -340,7 +340,7 @@ export const WithHandles: Story = {
  */
 export const AlwaysOutlined: Story = {
   args: {
-    tone: 'interactive',
+    tone: 'input',
     withHandles: true,
     isAlwaysOutlined: true,
     children: placeholder,
@@ -369,7 +369,7 @@ export const ExemptFromFrameToggle: Story = {
   tags: ['!autodocs'],
   args: {
     label: 'case-study-alpha',
-    tone: 'default',
+    tone: 'accent',
     withHandles: true,
     exemptFromFrameToggle: true,
     children: placeholder,
@@ -400,7 +400,7 @@ export const ExemptFromFrameToggle: Story = {
 export const Focused: Story = {
   args: {
     label: 'case-study-alpha',
-    tone: 'default',
+    tone: 'accent',
     children: placeholder,
   },
   play: async ({ canvas }) => {
@@ -413,10 +413,10 @@ export const Focused: Story = {
 
 const sectionFrames = (
   <div className="grid grid-cols-2 gap-sp-md">
-    <Artboard label="first-card" tone="interactive" className="p-0">
+    <Artboard label="first-card" tone="input" className="p-0">
       {placeholder}
     </Artboard>
-    <Artboard tone="interactive" className="p-0">
+    <Artboard tone="input" className="p-0">
       {placeholder}
     </Artboard>
   </div>
@@ -426,7 +426,7 @@ const sectionFrames = (
  * `variant="section"` — a Figma section grouping several frames: a filled,
  * bordered panel with its name in a chip, visible at rest. The frames inside
  * lose their names (`first-card` here) but keep their anchors, and keep their
- * own tone, so clickable ones can stay `interactive` blue inside a neutral
+ * own tone, so clickable ones can stay `input` coloured inside a neutral
  * section.
  */
 export const Section: Story = {

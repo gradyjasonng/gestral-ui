@@ -81,7 +81,9 @@ The `font-display` token resolves to `Kombi` with `system-ui` as the system fall
 
 ### Accent
 
-Tailwind emerald palette. Primary interactive states use `emerald-500` on light surfaces, `emerald-400` on dark surfaces.
+The brand colour, emerald by default (`oklch(69.6% 0.17 162.48)`). Primary interactive states use it as-is on light surfaces and a lighter step on dark ones.
+
+Every step (`accent-default`, `-active`, `-subtle`, `-border`, `-text`) is derived from the single `--brand` custom property with CSS relative colour: a fixed lightness per step and a chroma ratio, so changing `--brand` re-themes the whole system. See **Theming** below.
 
 ### Surfaces — light mode
 
@@ -107,13 +109,24 @@ Tailwind emerald palette. Primary interactive states use `emerald-500` on light 
 
 | Palette | Light | Dark | Role |
 |---------|-------|------|------|
-| `accent` | `emerald-500` | `emerald-400` | Primary interactive states |
-| `secondary` | `violet-600` | `violet-400` | Secondary interactive states |
-| `input` | `blue-500` | `blue-400` | Default for form and input controls |
-| `selection` | blue, purple, emerald `500` | same families, `400` | Decorative selection affordances (e.g. `Artboard`) |
+| `accent` | `--brand` (emerald) | lighter step of the brand | Primary interactive states |
+| `secondary` | `--brand-secondary` (brand hue +160°) | lighter step | Secondary interactive states |
+| `input` | `--brand-input` (brand hue +100°) | lighter step | Default for form and input controls |
+| `selection` | aliases of `accent`, `input`, `secondary` | same | Decorative selection affordances (e.g. `Artboard`, `Connector`) |
 | `status` | amber (`warning`), red (`danger`) | same, lighter | State of the thing shown. Always paired with words, never colour alone |
 
-No purple that visually references Figma's brand. Violet is distinct enough to serve as the secondary palette.
+### Theming
+
+`tokens.css` takes three inputs, all set on `:root` after the theme is imported:
+
+| Property | Default | What it does |
+|----------|---------|--------------|
+| `--brand` | `oklch(69.6% 0.17 162.48)` (emerald) | The accent colour. Every `accent-*` step derives from it. |
+| `--brand-input` | brand hue +100° | Seed for the `input` slot. Set it directly to pick another hue. |
+| `--brand-secondary` | brand hue +160° | Seed for the `secondary` slot. The two rotations keep the three slots at least 60° apart. |
+| `--brand-text` | unset | Replaces the light-mode `accent-text` step, for a brand too light to pass text contrast. |
+
+Lightness per step is fixed, so contrast holds for any hue, but a very light brand (yellow) can still miss it for text. That is what `--brand-text` is for. A nested override of `--brand` does not re-derive tokens that `:root` already resolved. Everything else in `tokens.css` is internal and may change.
 
 ### Contrast
 
@@ -183,7 +196,7 @@ Dark mode overrides the same token names inside a `prefers-color-scheme: dark` b
 
 ## 9. Token Reference
 
-`src/styles/tokens.css` is canonical; this table is a map of it. Values are Tailwind palette steps.
+`src/styles/tokens.css` is canonical; this table is a map of it. Values are Tailwind palette steps, except the brand-derived colours, which show the step's lightness (`L`) and take their hue from the named input.
 
 ### Semantic colour tokens
 
@@ -209,27 +222,27 @@ Dark mode overrides the same token names inside a `prefers-color-scheme: dark` b
 | `--color-editorial-surface` | neutral-50 | stone-900 |
 | `--color-editorial-text-primary` | neutral-800 | stone-200 |
 | `--color-editorial-text-secondary` | neutral-600 | stone-400 |
-| `--color-accent-default` | emerald-500 | emerald-400 |
-| `--color-accent-active` | emerald-50 | emerald-950 |
-| `--color-accent-subtle` | emerald-100 | emerald-700 |
-| `--color-accent-border` | emerald-200 | emerald-800 |
-| `--color-accent-text` | emerald-700 | emerald-300 |
-| `--color-secondary-default` | violet-600 | violet-400 |
-| `--color-secondary-subtle` | violet-100 | violet-800 |
-| `--color-secondary-border` | violet-200 | violet-800 |
-| `--color-secondary-text` | violet-700 | violet-300 |
-| `--color-secondary-on` | white | violet-950 |
-| `--color-input-default` | blue-500 | blue-400 |
-| `--color-input-active` | blue-50 | blue-950 |
-| `--color-input-subtle` | blue-100 | blue-700 |
-| `--color-input-border` | blue-200 | blue-800 |
-| `--color-input-text` | blue-700 | blue-300 |
-| `--color-selection-blue` | blue-500 | blue-400 |
-| `--color-selection-purple` | purple-500 | purple-400 |
-| `--color-selection-emerald` | emerald-500 | emerald-400 |
-| `--color-selection-blue-text` | blue-700 | blue-300 |
-| `--color-selection-purple-text` | purple-700 | purple-300 |
-| `--color-selection-emerald-text` | emerald-700 | emerald-300 |
+| `--color-accent-default` | `--brand` | brand, L 0.765 |
+| `--color-accent-active` | brand, L 0.979 | brand, L 0.262 |
+| `--color-accent-subtle` | brand, L 0.95 | brand, L 0.508 |
+| `--color-accent-border` | brand, L 0.905 | brand, L 0.432 |
+| `--color-accent-text` | brand, L 0.508 (or `--brand-text`) | brand, L 0.845 |
+| `--color-secondary-default` | `--brand-secondary`, L 0.541 | L 0.702 |
+| `--color-secondary-subtle` | L 0.943 | L 0.432 |
+| `--color-secondary-border` | L 0.894 | L 0.432 |
+| `--color-secondary-text` | L 0.491 | L 0.811 |
+| `--color-secondary-on` | white | L 0.283 |
+| `--color-input-default` | `--brand-input`, L 0.623 | L 0.707 |
+| `--color-input-active` | L 0.97 | L 0.282 |
+| `--color-input-subtle` | L 0.932 | L 0.488 |
+| `--color-input-border` | L 0.882 | L 0.424 |
+| `--color-input-text` | L 0.488 | L 0.809 |
+| `--color-selection-input` | `input-default` | same |
+| `--color-selection-secondary` | `secondary-default` | same |
+| `--color-selection-accent` | `accent-default` | same |
+| `--color-selection-input-text` | `input-text` | same |
+| `--color-selection-secondary-text` | `secondary-text` | same |
+| `--color-selection-accent-text` | `accent-text` | same |
 | `--color-status-warning` | `oklch(0.55 0.13 60)` | `oklch(0.78 0.15 80)` |
 | `--color-status-warning-on` | white | `oklch(0.22 0.04 70)` |
 | `--color-status-danger` | `oklch(0.56 0.2 27)` | `oklch(0.68 0.19 25)` |

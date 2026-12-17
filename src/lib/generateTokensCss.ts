@@ -4,10 +4,13 @@ import { SPACING_SCALE } from './spacingScale';
 
 const CUSTOM_PROPERTY_DECLARATION = /(--[a-zA-Z0-9-]+)\s*:/g;
 
+/** The consumer-facing brand inputs (`--brand`, `--brand-input`, ...). They are plain custom properties, not Tailwind theme tokens, so they are not mirrored into `@theme inline`. */
+const BRAND_INPUT = /^--brand(-|$)/;
+
 function extractCustomPropertyNames(css: string): string[] {
   const names = new Set<string>();
   for (const match of css.matchAll(CUSTOM_PROPERTY_DECLARATION)) {
-    names.add(match[1]);
+    if (!BRAND_INPUT.test(match[1])) names.add(match[1]);
   }
   return Array.from(names);
 }

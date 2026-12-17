@@ -19,10 +19,10 @@ export const Frames: Story = {
     <div className="bg-canvas-surface p-8">
       <Artboard label="outer-frame" withHandles>
         <div className="grid gap-6 p-6 sm:grid-cols-2">
-          <Artboard label="live-content" tone="interactive">
+          <Artboard label="live-content" tone="input">
             <Text variant="body" className="bg-chrome-surface p-4">A mini-app or prototype</Text>
           </Artboard>
-          <Artboard label="embedded-content" tone="external">
+          <Artboard label="embedded-content" tone="secondary">
             <Text variant="body" className="bg-chrome-surface p-4">A third-party embed</Text>
           </Artboard>
         </div>

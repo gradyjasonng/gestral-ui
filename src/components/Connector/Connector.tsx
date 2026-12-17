@@ -121,10 +121,10 @@ export interface ConnectorProps {
   /**
    * The closed visual style set. Each bundles a stroke colour token, weight,
    * dash pattern and default start/end caps. Default `neutral`.
-   * - `flow` — emerald, 2px, solid, →arrow. Sequential steps / before-after.
+   * - `flow` — accent, 2px, solid, →arrow. Sequential steps / before-after.
    * - `prototype` — blue, 1.5px, solid, dot→triangle. A navigation link, à la
    *   Figma prototype connections.
-   * - `reference` — purple, 1.5px, dashed, →arrow. A loose cross-reference.
+   * - `reference` — secondary, 1.5px, dashed, →arrow. A loose cross-reference.
    * - `neutral` — chrome hairline, 1px, solid, →arrow.
    *
    * Colour is folded entirely into `variant` — there is no `palette` prop. For
@@ -190,29 +190,29 @@ interface ConnectorVariantSpec {
 
 const variantSpec: Record<ConnectorVariant, ConnectorVariantSpec> = {
   flow: {
-    strokeClass: '[stroke:var(--color-selection-emerald)] [color:var(--color-selection-emerald)]',
+    strokeClass: '[stroke:var(--color-selection-accent)] [color:var(--color-selection-accent)]',
     weightClass: '[stroke-width:2]',
     hoverWidth: 3,
     dashClass: '',
-    labelPalette: 'emerald',
+    labelPalette: 'accent',
     defaultStartCap: 'none',
     defaultEndCap: 'arrow',
   },
   prototype: {
-    strokeClass: '[stroke:var(--color-selection-blue)] [color:var(--color-selection-blue)]',
+    strokeClass: '[stroke:var(--color-selection-input)] [color:var(--color-selection-input)]',
     weightClass: '[stroke-width:2]',
     hoverWidth: 2.5,
     dashClass: '',
-    labelPalette: 'blue',
+    labelPalette: 'input',
     defaultStartCap: 'dot',
     defaultEndCap: 'triangle',
   },
   reference: {
-    strokeClass: '[stroke:var(--color-selection-purple)] [color:var(--color-selection-purple)]',
+    strokeClass: '[stroke:var(--color-selection-secondary)] [color:var(--color-selection-secondary)]',
     weightClass: '[stroke-width:2]',
     hoverWidth: 2.5,
     dashClass: '[stroke-dasharray:4_4]',
-    labelPalette: 'purple',
+    labelPalette: 'secondary',
     defaultStartCap: 'none',
     defaultEndCap: 'arrow',
   },

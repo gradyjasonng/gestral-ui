@@ -6,12 +6,18 @@ import { Text, Icon, type IconName } from '@primitives';
 import './Artboard.css';
 
 /**
- * Hints at the kind of content the Artboard holds, via its hover/focus colour:
- * - `default` (emerald) — static content: prose, images, layout sections.
- * - `interactive` (blue) — embedded mini-apps or other live/interactive content.
- * - `external` (purple) — embedded third-party content, e.g. a Figma iframe.
+ * The palette slot that colours the Artboard's hover/focus outline, label and handles. The slots
+ * are the same ones `Button`, `Tag` and `Connector` use, and each follows the theme's `--brand`
+ * (see `tokens.css`):
+ * - `accent` (default) — the brand colour.
+ * - `input` — a second hue, rotated from the brand.
+ * - `secondary` — a third hue, rotated further.
+ *
+ * Which slot suits which content is a suggestion, not a rule: accent for static content (prose,
+ * images, layout), input for live or interactive content, secondary for embedded third-party
+ * content such as an iframe. Use the colours to tell kinds of frame apart if that helps.
  */
-export type ArtboardTone = 'default' | 'interactive' | 'external';
+export type ArtboardTone = 'accent' | 'input' | 'secondary';
 
 /**
  * Which Figma layer type the Artboard evokes:
@@ -184,7 +190,7 @@ export function Artboard<C extends ElementType = 'div'>({
   labelEnd,
   keepLabel = false,
   icon,
-  tone = 'default',
+  tone = 'accent',
   variant = 'frame',
   frame = true,
   withHandles = false,

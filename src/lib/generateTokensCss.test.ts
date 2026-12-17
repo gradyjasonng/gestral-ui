@@ -8,6 +8,8 @@ const FIXTURE_TOKENS_CSS = `
   --color-chrome-surface: var(--color-white);
   --font-display: Kombi, system-ui;
   --icon-size-xs: calc(var(--spacing) * 3);
+  --brand: oklch(69.6% 0.17 162.48);
+  --brand-input: oklch(from var(--brand) l c calc(h + 100));
 }
 `;
 
@@ -29,6 +31,12 @@ describe('generateTokensCss', () => {
     expect(css).toContain('--color-chrome-surface: var(--color-chrome-surface);');
     expect(css).toContain('--font-display: var(--font-display);');
     expect(css).toContain('--icon-size-xs: var(--icon-size-xs);');
+  });
+
+  it('leaves the consumer-facing --brand inputs out of the Tailwind theme', () => {
+    const css = generateTokensCss(FIXTURE_TOKENS_CSS);
+    expect(css).not.toContain('--brand: var(--brand);');
+    expect(css).not.toContain('--brand-input: var(--brand-input);');
   });
 });
 

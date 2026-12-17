@@ -13,6 +13,17 @@
 
 /* ─── Light mode (default) ───────────────────────────────────────────────── */
 :root {
+  /* Brand — the public theming contract. Set `--brand` (any colour) after importing
+   * the theme and every accent step below follows it. `--brand-input` and
+   * `--brand-secondary` are the other two palette slots: by default the brand's hue
+   * rotated 100deg and 160deg (always >= 60deg apart), and each can be set directly.
+   * `--brand-text` optionally replaces the light-mode `accent-text` step for a brand
+   * too light to pass text contrast. Set these on :root; a nested override does not
+   * re-derive tokens that :root already resolved. Everything else is internal. */
+  --brand:           oklch(69.6% 0.17 162.48);
+  --brand-input:     oklch(from var(--brand) l c calc(h + 100));
+  --brand-secondary: oklch(from var(--brand) l c calc(h + 160));
+
   /* Chrome: left rail, panel surfaces — lighter than canvas */
   --color-chrome-surface:          var(--color-white);
   --color-chrome-surface-hover:    var(--color-stone-100);
@@ -41,26 +52,27 @@
   --color-editorial-text-primary:  var(--color-neutral-800);
   --color-editorial-text-secondary: var(--color-neutral-600);
 
-  /* Accent: emerald interactive states */
-  --color-accent-default:          var(--color-emerald-500);
-  --color-accent-active:           var(--color-emerald-50);
-  --color-accent-subtle:           var(--color-emerald-100);
-  --color-accent-border:           var(--color-emerald-200);
-  --color-accent-text:             var(--color-emerald-700);
+  /* Accent: the brand. Each step is the brand's hue with a fixed lightness and a chroma
+   * ratio, tuned so the default brand reproduces the emerald steps it replaced. */
+  --color-accent-default:      var(--brand);
+  --color-accent-active:       oklch(from var(--brand) 0.979 calc(c * 0.124) h);
+  --color-accent-subtle:       oklch(from var(--brand) 0.95 calc(c * 0.306) h);
+  --color-accent-border:       oklch(from var(--brand) 0.905 calc(c * 0.547) h);
+  --color-accent-text:         var(--brand-text, oklch(from var(--brand) 0.508 calc(c * 0.694) h));
 
-  /* Secondary: violet interactive states */
-  --color-secondary-default:   var(--color-violet-600);
-  --color-secondary-subtle:    var(--color-violet-100);
-  --color-secondary-border:    var(--color-violet-200);
-  --color-secondary-text:      var(--color-violet-700);
+  /* Secondary: solid-fill interactive states, from `--brand-secondary` */
+  --color-secondary-default:   oklch(from var(--brand-secondary) 0.541 calc(c * 1.653) h);
+  --color-secondary-subtle:    oklch(from var(--brand-secondary) 0.943 calc(c * 0.171) h);
+  --color-secondary-border:    oklch(from var(--brand-secondary) 0.894 calc(c * 0.335) h);
+  --color-secondary-text:      oklch(from var(--brand-secondary) 0.491 calc(c * 1.588) h);
   --color-secondary-on:        var(--color-white);
 
-  /* Input: blue interactive states — the default palette for form/input controls (SegmentedControl, etc.) */
-  --color-input-default:       var(--color-blue-500);
-  --color-input-active:        var(--color-blue-50);
-  --color-input-subtle:        var(--color-blue-100);
-  --color-input-border:        var(--color-blue-200);
-  --color-input-text:          var(--color-blue-700);
+  /* Input: the default palette for form/input controls (SegmentedControl, etc.), from `--brand-input` */
+  --color-input-default:       oklch(from var(--brand-input) 0.623 calc(c * 1.259) h);
+  --color-input-active:        oklch(from var(--brand-input) 0.97 calc(c * 0.082) h);
+  --color-input-subtle:        oklch(from var(--brand-input) 0.932 calc(c * 0.188) h);
+  --color-input-border:        oklch(from var(--brand-input) 0.882 calc(c * 0.347) h);
+  --color-input-text:          oklch(from var(--brand-input) 0.488 calc(c * 1.429) h);
 
   /* Status: `-on` is the ink for text on the fill. Literal values because no
    * stock palette step passes contrast as both a fill and a mark. */
@@ -69,13 +81,14 @@
   --color-status-danger:       oklch(0.56 0.2 27);
   --color-status-danger-on:    var(--color-white);
 
-  /* Selection: decorative selection-affordance colours (e.g. Artboard) */
-  --color-selection-blue:          var(--color-blue-500);
-  --color-selection-purple:        var(--color-purple-500);
-  --color-selection-emerald:       var(--color-emerald-500);
-  --color-selection-blue-text:     var(--color-blue-700);
-  --color-selection-purple-text:   var(--color-purple-700);
-  --color-selection-emerald-text:  var(--color-emerald-700);
+  /* Selection: decorative selection-affordance colours (e.g. Artboard, Connector). Aliases of
+   * the palette slots, declared once: they follow the slots into dark mode. */
+  --color-selection-accent:          var(--color-accent-default);
+  --color-selection-secondary:       var(--color-secondary-default);
+  --color-selection-input:           var(--color-input-default);
+  --color-selection-accent-text:     var(--color-accent-text);
+  --color-selection-secondary-text:  var(--color-secondary-text);
+  --color-selection-input-text:      var(--color-input-text);
 
   /* Typography */
   --font-display:    Kombi, system-ui;
@@ -122,35 +135,28 @@
     --color-editorial-text-primary:  var(--color-stone-200);
     --color-editorial-text-secondary: var(--color-stone-400);
 
-    --color-accent-default:          var(--color-emerald-400);
-    --color-accent-active:           var(--color-emerald-950);
-    --color-accent-subtle:           var(--color-emerald-700);
-    --color-accent-border:           var(--color-emerald-800);
-    --color-accent-text:             var(--color-emerald-300);
+    --color-accent-default:      oklch(from var(--brand) 0.765 calc(c * 1.041) h);
+    --color-accent-active:       oklch(from var(--brand) 0.262 calc(c * 0.3) h);
+    --color-accent-subtle:       oklch(from var(--brand) 0.508 calc(c * 0.694) h);
+    --color-accent-border:       oklch(from var(--brand) 0.432 calc(c * 0.559) h);
+    --color-accent-text:         oklch(from var(--brand) 0.845 calc(c * 0.841) h);
 
-    --color-secondary-default:   var(--color-violet-400);
-    --color-secondary-subtle:    var(--color-violet-800);
-    --color-secondary-border:    var(--color-violet-800);
-    --color-secondary-text:      var(--color-violet-300);
-    --color-secondary-on:        var(--color-violet-950);
+    --color-secondary-default:   oklch(from var(--brand-secondary) 0.702 calc(c * 1.076) h);
+    --color-secondary-subtle:    oklch(from var(--brand-secondary) 0.432 calc(c * 1.365) h);
+    --color-secondary-border:    oklch(from var(--brand-secondary) 0.432 calc(c * 1.365) h);
+    --color-secondary-text:      oklch(from var(--brand-secondary) 0.811 calc(c * 0.653) h);
+    --color-secondary-on:        oklch(from var(--brand-secondary) 0.283 calc(c * 0.829) h);
 
     --color-status-warning:      oklch(0.78 0.15 80);
     --color-status-warning-on:   oklch(0.22 0.04 70);
     --color-status-danger:       oklch(0.68 0.19 25);
     --color-status-danger-on:    oklch(0.2 0.04 25);
 
-    --color-input-default:       var(--color-blue-400);
-    --color-input-active:        var(--color-blue-950);
-    --color-input-subtle:        var(--color-blue-700);
-    --color-input-border:        var(--color-blue-800);
-    --color-input-text:          var(--color-blue-300);
-
-    --color-selection-blue:          var(--color-blue-400);
-    --color-selection-purple:        var(--color-purple-400);
-    --color-selection-emerald:       var(--color-emerald-400);
-    --color-selection-blue-text:     var(--color-blue-300);
-    --color-selection-purple-text:   var(--color-purple-300);
-    --color-selection-emerald-text:  var(--color-emerald-300);
+    --color-input-default:       oklch(from var(--brand-input) 0.707 calc(c * 0.971) h);
+    --color-input-active:        oklch(from var(--brand-input) 0.282 calc(c * 0.535) h);
+    --color-input-subtle:        oklch(from var(--brand-input) 0.488 calc(c * 1.429) h);
+    --color-input-border:        oklch(from var(--brand-input) 0.424 calc(c * 1.171) h);
+    --color-input-text:          oklch(from var(--brand-input) 0.809 calc(c * 0.618) h);
   }
 }
 

@@ -4,8 +4,8 @@ import { cn } from '@lib/cn';
 
 export type TagVariant = 'floating' | 'inset' | 'solid';
 
-/** Colour scheme for the `solid` variant — the same "selection" palette `Artboard`/`Connector` hint their kind of content with, `chrome` for a neutral fill, or `warning`/`danger` for a status. Ignored by `floating`/`inset`, which are always chrome-toned. */
-export type TagPalette = 'chrome' | 'emerald' | 'blue' | 'purple' | 'warning' | 'danger';
+/** Colour scheme for the `solid` variant — the same palette slots (`accent`, `input`, `secondary`) `Artboard`/`Connector` colour themselves with, `chrome` for a neutral fill, or `warning`/`danger` for a status. Ignored by `floating`/`inset`, which are always chrome-toned. */
+export type TagPalette = 'chrome' | 'accent' | 'input' | 'secondary' | 'warning' | 'danger';
 
 const variantClass: Record<Exclude<TagVariant, 'solid'>, string> = {
   floating: 'bg-chrome-surface shadow-sm text-chrome-text-secondary',
@@ -14,9 +14,9 @@ const variantClass: Record<Exclude<TagVariant, 'solid'>, string> = {
 
 const solidPaletteClass: Record<TagPalette, string> = {
   chrome: '[background:var(--color-chrome-border-emphasis)] text-chrome-text-primary',
-  emerald: '[background:var(--color-selection-emerald-text)] text-chrome-surface',
-  blue: '[background:var(--color-selection-blue-text)] text-chrome-surface',
-  purple: '[background:var(--color-selection-purple-text)] text-chrome-surface',
+  accent: '[background:var(--color-selection-accent-text)] text-chrome-surface',
+  input: '[background:var(--color-selection-input-text)] text-chrome-surface',
+  secondary: '[background:var(--color-selection-secondary-text)] text-chrome-surface',
   warning: '[background:var(--color-status-warning)] text-status-warning-on',
   danger: '[background:var(--color-status-danger)] text-status-danger-on',
 };

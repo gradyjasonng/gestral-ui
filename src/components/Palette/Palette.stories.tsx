@@ -105,12 +105,12 @@ export const Palette: Story = {
       </Section>
 
       <Section title="Selection">
-        <Swatch name="selection-blue"          className="bg-selection-blue" />
-        <Swatch name="selection-purple"        className="bg-selection-purple" />
-        <Swatch name="selection-emerald"       className="bg-selection-emerald" />
-        <Swatch name="selection-blue-text"     className="bg-selection-blue-text" />
-        <Swatch name="selection-purple-text"   className="bg-selection-purple-text" />
-        <Swatch name="selection-emerald-text"  className="bg-selection-emerald-text" />
+        <Swatch name="selection-input"          className="bg-selection-input" />
+        <Swatch name="selection-secondary"        className="bg-selection-secondary" />
+        <Swatch name="selection-accent"       className="bg-selection-accent" />
+        <Swatch name="selection-input-text"     className="bg-selection-input-text" />
+        <Swatch name="selection-secondary-text"   className="bg-selection-secondary-text" />
+        <Swatch name="selection-accent-text"  className="bg-selection-accent-text" />
       </Section>
 
       <Section title="Typography — Font Families">
