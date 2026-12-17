@@ -115,7 +115,8 @@ export default defineConfig({
     },
     cssCodeSplit: false,
     rollupOptions: {
-      external: ['react', 'react-dom', 'react/jsx-runtime'],
+      // Base UI is a regular dependency: left external so a consumer gets one copy, imported per component.
+      external: ['react', 'react-dom', 'react/jsx-runtime', /^@base-ui\/react(\/|$)/],
       // Every component uses hooks. Next.js needs this directive to accept them in its Server
       // Components, and a linked (non-node_modules) copy is checked for it.
       output: { banner: "'use client';" }
