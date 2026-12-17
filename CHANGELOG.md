@@ -1,3 +1,10 @@
+# [0.23.0](https://github.com/gradyjasonng/gestral-ui/compare/v0.22.0...v0.23.0) (2026-12-17)
+
+
+### Features
+
+* **Button:** add a danger palette ([65b92cd](https://github.com/gradyjasonng/gestral-ui/commit/65b92cdebaf8a1d347730912ea97c4cf3ea618b2))
+
 # [0.22.0](https://github.com/gradyjasonng/gestral-ui/compare/v0.21.0...v0.22.0) (2026-12-17)
 
 
