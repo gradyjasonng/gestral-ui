@@ -1,3 +1,10 @@
+# [0.22.0](https://github.com/gradyjasonng/gestral-ui/compare/v0.21.0...v0.22.0) (2026-12-17)
+
+
+### Features
+
+* add GestralProvider with a linkComponent for client-side routing ([#19](https://github.com/gradyjasonng/gestral-ui/issues/19)) ([d4449f2](https://github.com/gradyjasonng/gestral-ui/commit/d4449f23e351523ba7bf516d9993b548177a0361))
+
 # [0.21.0](https://github.com/gradyjasonng/gestral-ui/compare/v0.20.0...v0.21.0) (2026-12-17)
 
 
