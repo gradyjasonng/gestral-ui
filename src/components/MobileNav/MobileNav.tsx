@@ -5,6 +5,7 @@ import { RailHeader } from '@components/RailHeader/RailHeader';
 import { Button } from '@components/Button/Button';
 import { LabelledIconButton } from '@components/Button/LabelledIconButton';
 import { cn } from '@lib/cn';
+import { LinkAnchor } from '@lib/linkComponent';
 
 export interface MobileNavProps {
   /**
@@ -147,13 +148,13 @@ export function MobileNav({
       <div className="fixed inset-x-0 top-0 z-40 flex items-stretch bg-chrome-surface border-b border-chrome-border">
         <RailHeader
           left={
-            <a
+            <LinkAnchor
               href={logoHref}
               aria-label={siteName ?? 'Home'}
               className="flex items-center justify-center w-full h-full"
             >
               {logo}
-            </a>
+            </LinkAnchor>
           }
           title={siteName}
           subtitle={subtitle}

@@ -42,6 +42,8 @@ export { NumberField } from './components/NumberField/NumberField';
 export type { NumberFieldProps } from './components/NumberField/NumberField';
 export { DateField } from './components/DateField/DateField';
 export type { DateFieldProps } from './components/DateField/DateField';
+export { GestralProvider } from './components/GestralProvider/GestralProvider';
+export type { GestralProviderProps } from './components/GestralProvider/GestralProvider';
 export { Dialog } from './components/Dialog/Dialog';
 export type { DialogProps } from './components/Dialog/Dialog';
 export { Tag } from './components/Tag/Tag';

@@ -1,5 +1,6 @@
 import { type ElementType, type ReactNode } from 'react';
 import { cn } from '@lib/cn';
+import { useLinkTag } from '@lib/linkComponent';
 import { Stack } from '@primitives/Stack/Stack';
 import { Text, type TextVariant } from '@primitives/Text/Text';
 import { type IconName } from '@primitives/Icon/Icon';
@@ -42,7 +43,8 @@ export function LabelledIconButton({
   children,
   ...props
 }: LabelledIconButtonProps) {
-  const Tag = (href ? 'a' : 'button') as ElementType;
+  const linkTag = useLinkTag(href, (props as { target?: string }).target);
+  const Tag = (href ? linkTag : 'button') as ElementType;
   const effectiveIconSize = iconSize ?? size;
   const isVertical = direction === 'vertical';
 

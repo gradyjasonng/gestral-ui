@@ -6,6 +6,7 @@ import { LabelledIconButton } from '@components/Button/LabelledIconButton';
 import { RailHeader } from '@components/RailHeader/RailHeader';
 import { ButtonWithPreviewCard } from '@components/ButtonWithPreviewCard/ButtonWithPreviewCard';
 import { cn } from '@lib/cn';
+import { LinkAnchor } from '@lib/linkComponent';
 
 export const LogoPlaceholder = () => (
   <span className="w-6 h-6 rounded-sm bg-accent-default shrink-0" aria-hidden="true" />
@@ -82,14 +83,14 @@ export function SiteRail({
     >
       <RailHeader
         left={
-          <a
+          <LinkAnchor
             href={logoHref}
             aria-label={siteName ?? 'Home'}
             title={!expanded ? (siteName ?? 'Home') : undefined}
             className="flex items-center justify-center w-full h-full"
           >
             {logo}
-          </a>
+          </LinkAnchor>
         }
         title={expanded ? siteName : undefined}
       />
