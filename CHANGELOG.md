@@ -1,3 +1,10 @@
+# [0.19.0](https://github.com/gradyjasonng/gestral-ui/compare/v0.18.0...v0.19.0) (2026-12-17)
+
+
+### Features
+
+* tier the design rules and ship them as a package digest ([5d0ddce](https://github.com/gradyjasonng/gestral-ui/commit/5d0ddce91b302137fc8a2676373b6ca11fe02889))
+
 # [0.18.0](https://github.com/gradyjasonng/gestral-ui/compare/v0.17.0...v0.18.0) (2026-12-17)
 
 
