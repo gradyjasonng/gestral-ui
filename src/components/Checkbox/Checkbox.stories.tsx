@@ -41,6 +41,25 @@ export const Checked: Story = {
   args: { defaultChecked: true },
 };
 
+/**
+ * Hover and pressed styles live on the label, so the box reacts when you point at or press the
+ * text too, and a disabled checkbox does not. The test checks the rules are in the stylesheet,
+ * because a synthetic pointer event cannot trigger `:hover`.
+ */
+export const HoverAndPressed: Story = {
+  play: async () => {
+    const selectors = [...document.styleSheets].flatMap((sheet) =>
+      [...sheet.cssRules].flatMap(function collect(rule: CSSRule): string[] {
+        const inner = 'cssRules' in rule ? [...(rule as CSSGroupingRule).cssRules].flatMap(collect) : [];
+        return 'selectorText' in rule ? [(rule as CSSStyleRule).selectorText, ...inner] : inner;
+      }),
+    );
+    for (const name of ['group-not-data-disabled', 'group-hover', 'group-active']) {
+      await expect(selectors.some((selector) => selector.includes(name))).toBe(true);
+    }
+  },
+};
+
 /** `indeterminate` — a parent that summarises a set: some, but not all, are chosen. */
 export const Indeterminate: Story = {
   args: { label: 'Select all pages', indeterminate: true },
@@ -55,6 +74,7 @@ export const WithDescription: Story = {
 export const Disabled: Story = {
   args: { disabled: true, defaultChecked: true },
   play: async ({ canvasElement }) => {
-    await expect(within(canvasElement).getByRole('checkbox')).toHaveAttribute('aria-disabled', 'true');
+    const box = within(canvasElement).getByRole('checkbox');
+    await expect(box).toHaveAttribute('aria-disabled', 'true');
   },
 };
