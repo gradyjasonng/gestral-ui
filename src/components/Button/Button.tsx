@@ -7,6 +7,8 @@ import { Surface } from '@primitives/Surface/Surface';
 import {
   type ButtonSize,
   type ButtonPalette,
+  surfacePalette,
+  dangerClass,
   type ButtonSurface,
   buttonToIconSizeMap,
   textVariantMap,
@@ -24,7 +26,7 @@ export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   iconSize?: ButtonSize;
   /** Forwarded to the nested `Surface`'s `active` prop. */
   active?: boolean | 'secondary';
-  /** Color scheme applied when `active`. Defaults to `'accent'`. Forwarded to the nested `Surface`'s `palette` prop. */
+  /** Color scheme applied when `active`. Defaults to `'accent'`. `'danger'` is for a destructive action and shows its colour at rest as well. */
   palette?: ButtonPalette;
   /** Background the button is rendered on, e.g. `'muted'` for a `chrome-muted` well. Defaults to `'default'`. Forwarded to the nested `Surface`'s `on` prop. */
   surface?: ButtonSurface;
@@ -71,7 +73,7 @@ export interface IconFillProps extends HTMLAttributes<HTMLDivElement> {
   iconSize?: ButtonSize;
   /** Forwarded to the nested `Surface`'s `active` prop. */
   active?: boolean | 'secondary';
-  /** Color scheme applied when `active`. Defaults to `'accent'`. Forwarded to the nested `Surface`'s `palette` prop. */
+  /** Color scheme applied when `active`. Defaults to `'accent'`. `'danger'` is for a destructive action and shows its colour at rest as well. */
   palette?: ButtonPalette;
   /** Background the icon fill is rendered on. Defaults to `'default'`. Forwarded to the nested `Surface`'s `on` prop. */
   surface?: ButtonSurface;
@@ -90,12 +92,12 @@ export function IconFill({ icon, customIcon, size = 'md', iconSize, active = fal
 
   return (
     <Surface
-      palette={palette}
+      palette={surfacePalette(palette)}
       active={active}
       on={surface}
       border={false}
       // `xs` is compact: wider than it is tall, so it stays easy to hit.
-      className={cn(base, interactiveCursor, 'items-center justify-center', size === 'xs' ? 'px-sp-sm' : 'aspect-square', className)}
+      className={cn(base, interactiveCursor, 'items-center justify-center', size === 'xs' ? 'px-sp-sm' : 'aspect-square', palette === 'danger' && dangerClass(active), className)}
       style={{ height: buttonHeightMap[size], ...style }}
       {...props}
     >
@@ -146,13 +148,14 @@ export function Button({
   return (
     <Tag {...tagProps} {...props}>
       <Surface
-        palette={palette}
+        palette={surfacePalette(palette)}
         active={active}
         on={surface}
         border={false}
         className={cn(
           base,
           interactive && interactiveCursor,
+          palette === 'danger' && dangerClass(active),
           'w-full items-center',
           size === 'xs' ? 'gap-sp-xs p-sp-xs' : 'gap-sp-sm p-sp-sm',
           isVertical ? 'flex-col' : 'flex-row',

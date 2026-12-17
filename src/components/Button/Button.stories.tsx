@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { expect, within } from 'storybook/test';
 import { Button } from './Button';
 import { Text } from '@primitives/Text/Text';
 
@@ -101,6 +102,40 @@ export const Palette: Story = {
       </div>
     </div>
   ),
+};
+
+/**
+ * `palette="danger"` marks a destructive action. Unlike the other palettes it shows its colour at
+ * rest, so the button reads as destructive before it is touched: danger text at rest, a faint
+ * danger wash on hover, and a solid danger fill when `active`. The hue is fixed, not derived from
+ * `--brand`, so a destructive action keeps the same meaning in every theme. `Tag` has a `danger`
+ * palette too, for a destructive status.
+ */
+export const Danger: Story = {
+  render: () => (
+    <div className="flex flex-col gap-6">
+      <div className="flex items-center gap-2">
+        <Button variant="horizontal" icon="x" palette="danger">Delete page</Button>
+        <Button variant="horizontal" icon="x" palette="danger" active>Delete page</Button>
+        <Button variant="iconOnly" icon="x" palette="danger" aria-label="Delete" />
+        <Button variant="iconOnly" icon="x" palette="danger" active aria-label="Delete (active)" />
+      </div>
+      <div className="flex items-center gap-2 p-2 rounded-lg bg-chrome-muted">
+        <Button variant="horizontal" icon="x" palette="danger" surface="muted">Delete page</Button>
+        <Button variant="horizontal" icon="x" palette="danger" surface="muted" disabled>Delete page</Button>
+      </div>
+    </div>
+  ),
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const idle = canvas.getAllByRole('button', { name: 'Delete page' })[0];
+    const reference = document.createElement('span');
+    reference.className = 'text-status-danger';
+    canvasElement.appendChild(reference);
+    // At rest the label already carries the danger colour, with no `active` needed.
+    await expect(getComputedStyle(idle.firstElementChild as Element).color).toBe(getComputedStyle(reference).color);
+    reference.remove();
+  },
 };
 
 /**

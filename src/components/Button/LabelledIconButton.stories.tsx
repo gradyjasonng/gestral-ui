@@ -84,3 +84,8 @@ export const Sizes: Story = {
     </div>
   ),
 };
+
+/** `palette="danger"` — the icon and label show the danger colour at rest, for a destructive action. */
+export const Danger: Story = {
+  args: { icon: 'x', children: 'Delete', palette: 'danger' },
+};
