@@ -5,7 +5,7 @@ The language of a component library that borrows its visual vocabulary from desi
 ## Language
 
 **Status**:
-The state of the thing being shown, graded by severity and always put into words as well as colour. What a status stands for in a given product belongs to the consumer.
+The state of the thing being shown, graded by severity. It is always put into words as well as colour (DESIGN.md, Law 2). What a status stands for in a given product belongs to the consumer.
 _Avoid_: Health, state
 
 **Warning**:

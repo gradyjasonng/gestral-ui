@@ -76,7 +76,7 @@ Dark mode follows the system preference. There is no manual toggle.
 The design opinions live where an agent will read them:
 
 - [`CLAUDE.md`](https://github.com/gradyjasonng/gestral-ui/blob/main/CLAUDE.md) holds the rules: check in before non-obvious design decisions, and never guess a prop.
-- [`DESIGN.md`](https://github.com/gradyjasonng/gestral-ui/blob/main/DESIGN.md) holds the visual language.
+- [`DESIGN.md`](https://github.com/gradyjasonng/gestral-ui/blob/main/DESIGN.md) holds the visual language. Its rules come in three tiers: laws, defaults and suggestions. A generated digest ships in the package, so a consuming project can include it instead of copying the rules: `@node_modules/@gradyjasonng/gestral-ui/dist/rules.md`.
 - Typed, commented props are the component documentation.
 - Storybook's MCP addon serves that documentation to the agent. Run `pnpm storybook` and connect to `http://localhost:6006/mcp` (already set in `.mcp.json`).
 

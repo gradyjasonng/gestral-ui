@@ -8,7 +8,45 @@ The result should feel like: *an interface built by someone who lives in design 
 
 ---
 
-## 2. Layout Structure
+## 2. Rules
+
+Every design rule lives here, once. Each is one of three kinds, and the kind says how firmly to hold it. Other docs link to a rule instead of repeating it.
+
+<!-- digest:start -->
+### Laws
+
+Always true. A law is checked by a tool or is too basic to bend, and consumers and agents do not override one.
+
+1. **Tokens, not literals.** Component code never contains a hex, `rgb()`, `hsl()` or `oklch()` colour. Every colour is a semantic token (`chrome`, `canvas`, `editorial`, `accent`, `secondary`, `input`, `selection`, `status`). *Checked:* a unit test in CI.
+2. **Status is written, not only coloured.** `warning` and `danger` always come with words, never as colour alone. *Checked:* by review.
+3. **Contrast holds in both modes.** Text needs 4.5:1 and marks that carry meaning need 3:1. *Checked:* Storybook's accessibility tests.
+4. **Both modes are fully specified.** Every colour token has a light and a dark value. There is no partial dark mode.
+
+### Defaults
+
+What you get unless you change it. Each default is changed by a token or a documented prop, never by overriding a component's styles.
+
+1. **Brand.** Emerald, set by `--brand`. The `accent`, `input` and `secondary` slots are all derived from it (see Theming below).
+2. **Typefaces.** `font.display` (Kombi) for headings and frame labels, `font.ui` (Plus Jakarta Sans) for interface text, `font.editorial` (Lora) for longform prose. Never mixed within one element.
+3. **Scales.** Type, radius and spacing come from their scales. No bespoke sizes outside them.
+4. **Mode.** Follows the system (`prefers-color-scheme`). The library ships no toggle.
+5. **Motion.** None: states change instantly, like a design tool. Motion that gives direct feedback to something the user is doing (dragging, resizing, panning) is allowed. Anything decorative needs a stated reason.
+6. **Frames.** An `Artboard` is invisible at rest and outlines on hover or focus. `isAlwaysOutlined` turns the outline on permanently.
+7. **Sections.** An `Artboard` with `variant="section"` takes its colour only from the global tokens, never from a per-instance override. To change it, change the brand.
+
+### Suggestions
+
+Guidance for choosing, not requirements.
+
+1. **Slots by content.** `accent` for static content (prose, images, layout), `input` for live or interactive content, `secondary` for embedded third-party content such as an iframe. Use the colours to tell kinds of frame apart if that helps.
+2. **Design-tool motifs.** Use a motif (layer tree, frame label, artboard container) where it earns its place. See "Figma Motifs" in `DESIGN.md`.
+3. **Nested frames.** Dashed outlines on frames inside the one you hover make the layers readable.
+4. **Rail pairing.** `Canvas` with `CanvasRail` for leaf pages, `Page` with an expanded `SiteRail` for index pages. See "Layout Structure" in `DESIGN.md`.
+<!-- digest:end -->
+
+---
+
+## 3. Layout Structure
 
 The global shell has two regions.
 
@@ -35,7 +73,7 @@ There is no persistent right panel. No top toolbar. Navigation, context, and ToC
 
 ---
 
-## 3. Navigation Behaviour
+## 4. Navigation Behaviour
 
 | Context | Header title | Crumb above | Panel content |
 |---------|-------------|-------------|---------------|
@@ -46,9 +84,9 @@ Page names, hierarchy and what each section means belong to the consumer.
 
 ---
 
-## 4. Typography
+## 5. Typography
 
-Three typefaces, three semantic roles — never mixed within the same element.
+Three typefaces, three semantic roles (Default 2).
 
 | Token | Face | Role | Usage |
 |-------|------|------|-------|
@@ -56,7 +94,7 @@ Three typefaces, three semantic roles — never mixed within the same element.
 | `font.ui` | **Plus Jakarta Sans** | UI / Chrome | Nav labels, card metadata, body copy, captions |
 | `font.editorial` | **Lora** | Editorial | Longform prose only |
 
-Type scale follows Tailwind v4's fluid scale. No bespoke sizes outside the scale.
+Type scale follows Tailwind v4's fluid scale (Default 3).
 
 ### Kombi font-face declaration
 
@@ -77,7 +115,7 @@ The `font-display` token resolves to `Kombi` with `system-ui` as the system fall
 
 ---
 
-## 5. Colour
+## 6. Colour
 
 ### Accent
 
@@ -113,8 +151,9 @@ Every step (`accent-default`, `-active`, `-subtle`, `-border`, `-text`) is deriv
 | `secondary` | `--brand-secondary` (brand hue +160°) | lighter step | Secondary interactive states |
 | `input` | `--brand-input` (brand hue +100°) | lighter step | Default for form and input controls |
 | `selection` | aliases of `accent`, `input`, `secondary` | same | Decorative selection affordances (e.g. `Artboard`, `Connector`) |
-| `status` | amber (`warning`), red (`danger`) | same, lighter | State of the thing shown. Always paired with words, never colour alone |
+| `status` | amber (`warning`), red (`danger`) | same, lighter | State of the thing shown. See Law 2 |
 
+<!-- digest:start -->
 ### Theming
 
 `tokens.css` takes three inputs, all set on `:root` after the theme is imported:
@@ -127,10 +166,11 @@ Every step (`accent-default`, `-active`, `-subtle`, `-border`, `-text`) is deriv
 | `--brand-text` | unset | Replaces the light-mode `accent-text` step, for a brand too light to pass text contrast. |
 
 Lightness per step is fixed, so contrast holds for any hue, but a very light brand (yellow) can still miss it for text. That is what `--brand-text` is for. A nested override of `--brand` does not re-derive tokens that `:root` already resolved. Everything else in `tokens.css` is internal and may change.
+<!-- digest:end -->
 
 ### Contrast
 
-Text needs 4.5:1 and marks that carry meaning need 3:1, in both modes.
+Law 3 sets the thresholds. Known cases:
 
 - `accent-default` is a fill, not text: it is about 2.5:1 on light surfaces. Use `accent-text` for coloured text and underlines. The pale icons on an accent fill (`Comment`, `PreviewCard`) are a deliberate exception: they fall below 3:1, accepted for the look.
 - `chrome-border-emphasis` is decorative. Outlines and lines that carry meaning use `chrome-border-strong`.
@@ -138,11 +178,11 @@ Text needs 4.5:1 and marks that carry meaning need 3:1, in both modes.
 
 ### Mode
 
-Follows the system preference (`prefers-color-scheme`); the library ships no manual toggle. Both modes are fully specified — no partial dark mode support.
+See Defaults 4 and Law 4.
 
 ---
 
-## 6. Figma Motifs
+## 7. Figma Motifs
 
 These specific Figma UI elements appear as design motifs. Use them where they earn their place; don't force them everywhere.
 
@@ -161,15 +201,13 @@ These specific Figma UI elements appear as design motifs. Use them where they ea
 
 ---
 
-## 7. Motion
+## 8. Motion
 
-Transitions should be used **extremely sparingly**. Gestral should feel snappy, like a design tool — state changes (hover, focus, selection) register instantly. Default to no transition at all; states just change.
-
-Do not add `transition-*` utilities as a default habit on interactive elements. If a transition is genuinely warranted, justify it against this principle first.
+See Default 5.
 
 ---
 
-## 8. Token Naming Philosophy
+## 9. Token Naming Philosophy
 
 Surface tokens are organised in three semantic zones that map directly to the layout:
 
@@ -181,12 +219,7 @@ Surface tokens are organised in three semantic zones that map directly to the la
 
 Interaction palettes (`accent`, `secondary`, `input`, `selection`) cut across the zones.
 
-The code is the source of truth:
-
-- Semantic colour, font and icon-size values are hand-authored as CSS custom properties in `src/styles/tokens.css`, pointing at Tailwind palette variables.
-- The text, radius and spacing scales live in `src/lib/{textScale,radiusScale,spacingScale}.ts`.
-- `generated.css` is built from both and is never edited by hand.
-- `scripts/export-figma-tokens.mjs` exports the result for Figma. Tokens flow from code to Figma, not back.
+The code is the source of truth. How the tokens are authored and generated is in `CLAUDE.md` (Architecture).
 
 Dark mode overrides the same token names inside a `prefers-color-scheme: dark` block.
 
@@ -194,7 +227,7 @@ Dark mode overrides the same token names inside a `prefers-color-scheme: dark` b
 
 ---
 
-## 9. Token Reference
+## 10. Token Reference
 
 `src/styles/tokens.css` is canonical; this table is a map of it. Values are Tailwind palette steps, except the brand-derived colours, which show the step's lightness (`L`) and take their hue from the named input.
 
