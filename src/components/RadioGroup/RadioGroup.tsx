@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 import { Radio as BaseRadio } from '@base-ui/react/radio';
 import { RadioGroup as BaseRadioGroup } from '@base-ui/react/radio-group';
 import { cn } from '@lib/cn';
+import { choiceBoxStates } from '@lib/choiceBox';
 
 export interface RadioGroupProps<Value = string> {
   /** Controlled value. Pair with `onValueChange`. */
@@ -52,7 +53,7 @@ export function Radio<Value = string>({ value, label, description, disabled, cla
     <div className={cn('flex flex-col gap-sp-xs', className)}>
       <label
         data-disabled={disabled ? '' : undefined}
-        className="flex cursor-pointer items-start gap-sp-sm font-ui text-caption text-chrome-text-primary data-disabled:cursor-not-allowed data-disabled:opacity-40"
+        className="group flex cursor-pointer items-start gap-sp-sm font-ui text-caption text-chrome-text-primary data-disabled:cursor-not-allowed data-disabled:opacity-40"
       >
         <BaseRadio.Root
           value={value}
@@ -60,6 +61,7 @@ export function Radio<Value = string>({ value, label, description, disabled, cla
           className={cn(
             'flex size-5 shrink-0 items-center justify-center rounded-pill border border-chrome-border-strong bg-chrome-surface',
             'data-checked:border-accent-text data-checked:bg-accent-subtle',
+            choiceBoxStates,
             'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-selection-input',
           )}
         >
