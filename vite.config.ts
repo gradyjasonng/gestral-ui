@@ -11,6 +11,7 @@ import { storybookTest } from '@storybook/addon-vitest/vitest-plugin';
 import { playwright } from '@vitest/browser-playwright';
 import { generateTokensCss } from './src/lib/generateTokensCss';
 import { generateTextSourceCss } from './src/lib/generateTextSourceCss';
+import { extractDigest } from './src/lib/extractDigest';
 const dirname = typeof __dirname !== 'undefined' ? __dirname : path.dirname(fileURLToPath(import.meta.url));
 
 const GENERATED_CSS_PATH = resolve(dirname, 'src/styles/generated.css');
@@ -87,6 +88,11 @@ export default defineConfig({
       // tailwind.css is the one-line consumer entry (exported as `./tailwind`).
       // @source resolves relative to the file it's written in, so consumers
       // don't need their own path into node_modules.
+      // rules.md is the consumer-facing digest of DESIGN.md's marked regions (exported as `./rules`).
+      writeFileSync(
+        resolve(dirname, 'dist/rules.md'),
+        extractDigest(readFileSync(resolve(dirname, 'DESIGN.md'), 'utf-8')),
+      );
       writeFileSync(
         resolve(dirname, 'dist/tailwind.css'),
         "@source './index.mjs';\n@import './index.css';\n@import './theme.css';\n",

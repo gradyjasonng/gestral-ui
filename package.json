@@ -16,7 +16,8 @@
     },
     "./styles": "./dist/index.css",
     "./theme": "./dist/theme.css",
-    "./tailwind": "./dist/tailwind.css"
+    "./tailwind": "./dist/tailwind.css",
+    "./rules": "./dist/rules.md"
   },
   "files": [
     "dist",
