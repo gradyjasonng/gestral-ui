@@ -109,7 +109,10 @@ export default defineConfig({
     },
     cssCodeSplit: false,
     rollupOptions: {
-      external: ['react', 'react-dom', 'react/jsx-runtime']
+      external: ['react', 'react-dom', 'react/jsx-runtime'],
+      // Every component uses hooks. Next.js needs this directive to accept them in its Server
+      // Components, and a linked (non-node_modules) copy is checked for it.
+      output: { banner: "'use client';" }
     }
   },
   test: {
