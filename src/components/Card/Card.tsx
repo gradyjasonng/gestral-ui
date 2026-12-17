@@ -1,5 +1,6 @@
 import type { AnchorHTMLAttributes, ButtonHTMLAttributes, ElementType, HTMLAttributes, ReactNode } from 'react';
 import { cn } from '@lib/cn';
+import { useLinkTag } from '@lib/linkComponent';
 import { Surface, type SurfaceElevation, type SurfacePalette } from '@primitives/Surface/Surface';
 
 /** Shadow depth. `flat` sits on the page (border only); `raised` and `floating` add progressively deeper shadows for cards that sit above other content (e.g. a menu or a dragged item). */
@@ -42,8 +43,9 @@ export type CardProps = CardOwnProps &
  * `as` (e.g. `as="li"` for a Card that's an item in a `Stack as="ul"`).
  */
 export function Card({ elevation = 'flat', surface = 'chrome', as = 'div', children, className, ...rest }: CardProps) {
+  const linkTag = useLinkTag('href' in rest ? rest.href : undefined, 'target' in rest ? rest.target : undefined);
   const interactive = 'href' in rest && rest.href != null ? true : 'onClick' in rest && rest.onClick != null;
-  const Tag = ('href' in rest && rest.href != null ? 'a' : 'onClick' in rest && rest.onClick != null ? 'button' : as) as ElementType;
+  const Tag = ('href' in rest && rest.href != null ? linkTag : 'onClick' in rest && rest.onClick != null ? 'button' : as) as ElementType;
 
   return (
     <Surface

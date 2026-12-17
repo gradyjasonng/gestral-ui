@@ -28,6 +28,8 @@ export { InputText } from './components/InputText/InputText';
 export type { InputTextProps } from './components/InputText/InputText';
 export { TextArea } from './components/TextArea/TextArea';
 export type { TextAreaProps } from './components/TextArea/TextArea';
+export { GestralProvider } from './components/GestralProvider/GestralProvider';
+export type { GestralProviderProps } from './components/GestralProvider/GestralProvider';
 export { Dialog } from './components/Dialog/Dialog';
 export type { DialogProps } from './components/Dialog/Dialog';
 export { Tag } from './components/Tag/Tag';

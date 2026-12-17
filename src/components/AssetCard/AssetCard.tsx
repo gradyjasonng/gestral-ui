@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import { cn } from '@lib/cn';
+import { useLinkTag } from '@lib/linkComponent';
 import { Text, Icon, type IconName, Stack } from '@primitives';
 import type { PreviewCardPalette } from '@components/PreviewCard/PreviewCard';
 import { ThumbnailChips } from '@components/PreviewCard/thumbnailChips';
@@ -41,8 +42,9 @@ export interface AssetCardProps {
  * Assets panel rather than a bordered `PreviewCard` grid tile.
  */
 export function AssetCard({ title, date, icon, description, tags, palette, children, href, className }: AssetCardProps) {
+  const LinkTag = useLinkTag(href);
   return (
-    <a
+    <LinkTag
       href={href}
       className={cn(
         'group block rounded-lg p-2 -m-2 no-underline hover:bg-chrome-surface-hover transition-colors',
@@ -73,6 +75,6 @@ export function AssetCard({ title, date, icon, description, tags, palette, child
           </Text>
         )}
       </Stack>
-    </a>
+    </LinkTag>
   );
 }

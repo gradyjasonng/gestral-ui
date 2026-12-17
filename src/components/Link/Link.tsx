@@ -1,5 +1,6 @@
 import type { AnchorHTMLAttributes } from 'react';
 import { cn } from '@lib/cn';
+import { useLinkTag } from '@lib/linkComponent';
 import { Text, type TextVariant } from '@primitives';
 
 export type LinkVariant = 'underline' | 'subtle';
@@ -22,8 +23,9 @@ export function Link({ variant = 'underline', textVariant, className, children, 
     </Text>
   ) : children;
 
+  const LinkTag = useLinkTag(props.href, props.target);
   return (
-    <a
+    <LinkTag
       className={cn(
         'cursor-pointer',
         // Force all descendants to inherit the link's color, overriding Text's own color class.
@@ -41,6 +43,6 @@ export function Link({ variant = 'underline', textVariant, className, children, 
       {...props}
     >
       {content}
-    </a>
+    </LinkTag>
   );
 }
