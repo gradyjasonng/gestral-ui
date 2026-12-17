@@ -1,3 +1,10 @@
+# [0.18.0](https://github.com/gradyjasonng/gestral-ui/compare/v0.17.0...v0.18.0) (2026-12-17)
+
+
+### Features
+
+* derive the palette from a single brand colour ([5c6a33e](https://github.com/gradyjasonng/gestral-ui/commit/5c6a33ea125562873e65e68d622f4e78088f5245))
+
 # [0.17.0](https://github.com/gradyjasonng/gestral-ui/compare/v0.16.0...v0.17.0) (2026-12-17)
 
 
