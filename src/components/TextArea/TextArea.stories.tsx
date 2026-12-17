@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { expect, fn, userEvent, within } from 'storybook/test';
 import { TextArea } from './TextArea';
+import { Field } from '../Field/Field';
 
 const meta = {
   title: 'Forms/TextArea',
@@ -57,4 +58,20 @@ export const SubmitOnEnter: Story = {
 /** `disabled` — dimmed and non-interactive. */
 export const Disabled: Story = {
   args: { disabled: true, value: 'Closed for comments.' },
+};
+
+/** Inside a `Field`, the label names the text area and the error is read out with it. */
+export const InField: Story = {
+  args: { 'aria-label': undefined },
+  render: (args) => (
+    <Field label="Notes" description="Only you can see these." error="Notes can't be empty.">
+      <TextArea {...args} />
+    </Field>
+  ),
+  play: async ({ canvasElement }) => {
+    const field = within(canvasElement).getByRole('textbox', { name: 'Notes' });
+    await expect(field.tagName).toBe('TEXTAREA');
+    await expect(field).toBeInvalid();
+    await expect(field).toHaveAccessibleDescription(/Only you can see these\.\s*Notes can't be empty\./);
+  },
 };
