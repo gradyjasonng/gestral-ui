@@ -1,3 +1,10 @@
+## [0.19.1](https://github.com/gradyjasonng/gestral-ui/compare/v0.19.0...v0.19.1) (2026-12-17)
+
+
+### Bug Fixes
+
+* declare react and react-dom as peer dependencies ([8905409](https://github.com/gradyjasonng/gestral-ui/commit/8905409dffb40dfec90b635690273bb3b7e87bcd))
+
 # [0.19.0](https://github.com/gradyjasonng/gestral-ui/compare/v0.18.0...v0.19.0) (2026-12-17)
 
 
