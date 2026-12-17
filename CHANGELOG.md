@@ -1,3 +1,15 @@
+# [0.17.0](https://github.com/gradyjasonng/gestral-ui/compare/v0.16.0...v0.17.0) (2026-12-17)
+
+
+### Bug Fixes
+
+* **build:** add the use client directive to the library bundle ([0adaf25](https://github.com/gradyjasonng/gestral-ui/commit/0adaf258eb3be703e024ccf2928047c1fe5def46))
+
+
+### Features
+
+* **Dialog:** add dismissOnOutsideClick for desktop modals ([594ad75](https://github.com/gradyjasonng/gestral-ui/commit/594ad75e099c5226edbcc87145550e30d13dfcc6))
+
 # [0.16.0](https://github.com/gradyjasonng/gestral-ui/compare/v0.15.1...v0.16.0) (2026-12-16)
 
 
