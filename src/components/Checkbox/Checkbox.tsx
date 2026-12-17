@@ -49,7 +49,7 @@ export function Checkbox({
           indeterminate={indeterminate}
           onCheckedChange={onCheckedChange ? (checked) => onCheckedChange(checked) : undefined}
           className={cn(
-            'mt-px flex size-5 shrink-0 items-center justify-center rounded-sm border border-chrome-border-strong bg-chrome-surface',
+            'flex size-5 shrink-0 items-center justify-center rounded-sm border border-chrome-border-strong bg-chrome-surface',
             'data-checked:border-accent-text data-checked:bg-accent-subtle data-indeterminate:border-accent-text data-indeterminate:bg-accent-subtle',
             'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-selection-input',
           )}
@@ -58,7 +58,7 @@ export function Checkbox({
             {indeterminate ? <span className="h-0.5 w-2.5 rounded-pill bg-current" /> : <Icon name="check" size="xs" />}
           </BaseCheckbox.Indicator>
         </BaseCheckbox.Root>
-        <span>{label}</span>
+        <span className="leading-5">{label}</span>
       </BaseField.Label>
       {description != null && (
         <BaseField.Description className="pl-7 font-ui text-caption text-chrome-text-secondary">
