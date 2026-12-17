@@ -58,14 +58,14 @@ export function Radio<Value = string>({ value, label, description, disabled, cla
           value={value}
           disabled={disabled}
           className={cn(
-            'mt-px flex size-5 shrink-0 items-center justify-center rounded-pill border border-chrome-border-strong bg-chrome-surface',
+            'flex size-5 shrink-0 items-center justify-center rounded-pill border border-chrome-border-strong bg-chrome-surface',
             'data-checked:border-accent-text data-checked:bg-accent-subtle',
             'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-selection-input',
           )}
         >
           <BaseRadio.Indicator className="size-2.5 rounded-pill bg-accent-text" />
         </BaseRadio.Root>
-        <span>{label}</span>
+        <span className="leading-5">{label}</span>
       </label>
       {description != null && (
         <p className="pl-7 font-ui text-caption text-chrome-text-secondary">
