@@ -1,5 +1,6 @@
 import { type ButtonHTMLAttributes, type CSSProperties, type ElementType, type HTMLAttributes, type ReactNode } from 'react';
 import { cn } from '@lib/cn';
+import { useLinkTag } from '@lib/linkComponent';
 import { Text } from '@primitives/Text/Text';
 import { Icon, type IconName } from '@primitives/Icon/Icon';
 import { Surface } from '@primitives/Surface/Surface';
@@ -126,7 +127,8 @@ export function Button({
   disabled,
   ...props
 }: ButtonProps) {
-  const Tag = (interactive ? (href ? 'a' : 'button') : 'span') as ElementType;
+  const linkTag = useLinkTag(href, (props as { target?: string }).target);
+  const Tag = (interactive ? (href ? linkTag : 'button') : 'span') as ElementType;
   const tagProps = interactive ? { href, disabled } : {};
   const effectiveIconSize = iconSize ?? size;
   const iconEl = renderIcon(icon, customIcon, effectiveIconSize);

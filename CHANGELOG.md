@@ -1,3 +1,10 @@
+# [0.21.0](https://github.com/gradyjasonng/gestral-ui/compare/v0.20.0...v0.21.0) (2026-12-17)
+
+
+### Features
+
+* add Select, NumberField and DateField ([#18](https://github.com/gradyjasonng/gestral-ui/issues/18)) ([f30a5d4](https://github.com/gradyjasonng/gestral-ui/commit/f30a5d4d7ee723c5025ea3c1b4c5c0682217b42c))
+
 # [0.20.0](https://github.com/gradyjasonng/gestral-ui/compare/v0.19.1...v0.20.0) (2026-12-17)
 
 
