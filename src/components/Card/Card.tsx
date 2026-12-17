@@ -36,7 +36,7 @@ export type CardProps = CardOwnProps &
  * `href`-or-`onClick` pattern `Button` uses — so it can't drift out of sync
  * with whether the card is actually clickable: passing `href` renders an
  * `<a>`, `onClick` a `<button>`, and neither a plain `<div>`. Only the
- * interactive forms get the `selection-blue` hover border and pointer
+ * interactive forms get the `selection-input` hover border and pointer
  * cursor; a plain `<div>` Card is presentational only and shouldn't imply
  * it's clickable. A non-interactive Card can still override its tag via
  * `as` (e.g. `as="li"` for a Card that's an item in a `Stack as="ul"`).
@@ -53,7 +53,7 @@ export function Card({ elevation = 'flat', surface = 'chrome', as = 'div', child
       elevation={elevation}
       className={cn(
         'rounded-lg outline-2 -outline-offset-1 outline-transparent',
-        interactive && 'cursor-pointer hover:outline-selection-blue focus:outline-selection-blue',
+        interactive && 'cursor-pointer hover:outline-selection-input focus:outline-selection-input',
         className,
       )}
       {...rest}

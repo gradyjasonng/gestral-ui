@@ -13,7 +13,7 @@ export interface CommentProps {
 }
 
 /**
- * An inline comment icon whose emerald bubble itself grows to reveal its
+ * An inline comment icon whose accent bubble itself grows to reveal its
  * text, on hover (desktop) or tap (touch/keyboard) — a checkbox toggle plus
  * a `(hover: hover)` media query drive the visual expand/collapse itself, no
  * JS involved there. `<details>`/`<summary>` would be the more obvious

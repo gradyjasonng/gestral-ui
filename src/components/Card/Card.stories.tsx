@@ -30,7 +30,7 @@ export const Elevation: Story = {
 
 /**
  * Interactivity is inferred from `href`/`onClick`, not an explicit prop —
- * only these two get the `selection-blue` hover border and pointer cursor.
+ * only these two get the `selection-input` hover border and pointer cursor.
  * A plain Card (no `href`/`onClick`) renders as a `<div>` with neither.
  */
 export const Interactive: Story = {

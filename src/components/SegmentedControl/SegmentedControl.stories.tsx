@@ -37,7 +37,7 @@ export const Input: Story = {
 };
 
 /**
- * `accent` palette — the selected option uses the emerald `accent` color
+ * `accent` palette — the selected option uses the brand `accent` color
  * scheme instead of `input`.
  */
 export const Accent: Story = {
@@ -49,7 +49,7 @@ export const Accent: Story = {
 };
 
 /**
- * `secondary` palette — the selected option uses the violet `secondary`
+ * `secondary` palette — the selected option uses the `secondary`
  * color scheme instead of `input`.
  */
 export const Secondary: Story = {

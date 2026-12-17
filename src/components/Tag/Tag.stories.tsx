@@ -60,7 +60,7 @@ export const BothVariants: Story = {
  * `solid` — an opaque colour fill with contrasting text, for a called-out
  * annotation rather than metadata (e.g. `Connector`'s on-line label).
  * `palette` picks the fill: `chrome` (default, a neutral emphasis fill) or
- * the `emerald`/`blue`/`purple` "selection" colours `Artboard`/`Connector`
+ * the `accent`/`input`/`secondary` palette slots `Artboard`/`Connector`
  * use to hint at a kind of content, or `warning`/`danger` for a status (say,
  * "at risk" and "behind" on a dashboard). Spell the status out in the text:
  * colour alone doesn't reach everyone.
@@ -68,7 +68,7 @@ export const BothVariants: Story = {
 export const Solid: Story = {
   render: () => (
     <div className="flex flex-wrap gap-3">
-      {(['chrome', 'emerald', 'blue', 'purple', 'warning', 'danger'] as const).map((palette) => (
+      {(['chrome', 'accent', 'input', 'secondary', 'warning', 'danger'] as const).map((palette) => (
         <Tag key={palette} variant="solid" palette={palette}>
           {palette}
         </Tag>
