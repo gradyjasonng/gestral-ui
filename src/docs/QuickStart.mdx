@@ -1,0 +1,121 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Quick start" />
+
+# Quick start
+
+From an empty React and Tailwind project to a themed page in about five minutes. You need React 19 and Tailwind CSS v4.
+
+## 1. Install
+
+```bash
+pnpm add @gradyjasonng/gestral-ui tailwindcss
+```
+
+`react` and `react-dom` (^19) are peer dependencies, so your app supplies them. The form controls use [Base UI](https://base-ui.com), which installs with the package.
+
+## 2. Add the styles
+
+In your global CSS, after Tailwind:
+
+```css
+@import 'tailwindcss';
+@import '@gradyjasonng/gestral-ui/tailwind';
+```
+
+That one import brings in the theme, the fonts and the component styles, and tells your Tailwind build to scan the library's components for the utility classes they use. The library deliberately does not ship stock Tailwind utilities, so its CSS can never override your own responsive variants. Nothing else to configure: the three fonts are bundled.
+
+## 3. Set your brand (optional)
+
+Gestral's accent colour is emerald by default. To use your own, set one property after the import:
+
+```css
+:root {
+  --brand: oklch(0.72 0.17 50);
+}
+```
+
+The input and secondary colours, and dark mode, follow. See the **Theming guide** for the rest.
+
+## 4. Use a component
+
+```tsx
+import { Artboard, Text } from '@gradyjasonng/gestral-ui';
+
+export function Hello() {
+  return (
+    <Artboard label="hello" tone="accent">
+      <Text variant="body">Anything can sit in a frame.</Text>
+    </Artboard>
+  );
+}
+```
+
+An `Artboard` is invisible at rest and outlines on hover or focus, like a frame in a design tool. Its `label` floats above it. Dark mode follows the system setting; there is no toggle.
+
+## 5. Build a form
+
+The form controls are controlled: they take a value and report a change, never an event. Wrap one in a `Field` and its label, description and error are wired to it for you.
+
+```tsx
+import { useState } from 'react';
+import { Field, InputText, NumberField, Button } from '@gradyjasonng/gestral-ui';
+
+export function Size() {
+  const [name, setName] = useState('Cover');
+  const [width, setWidth] = useState<number | null>(320);
+
+  return (
+    <>
+      <Field label="Name">
+        <InputText value={name} onChange={(event) => setName(event.target.value)} />
+      </Field>
+      <Field label="Width" error={width == null ? 'Enter a width.' : undefined}>
+        <NumberField value={width} onValueChange={setWidth} min={40} max={640} unit="px" />
+      </Field>
+      <Button palette="danger" onClick={() => setWidth(null)}>
+        Clear width
+      </Button>
+    </>
+  );
+}
+```
+
+Errors are written, not only coloured. `Select`, `Checkbox`, `RadioGroup`, `DateField` and `TextArea` work the same way.
+
+## 6. Route links through your router
+
+Components that render links (`Button`, `Card`, `Link` and the rest) use a plain `<a>` unless you tell them otherwise. Wrap your app once with your router's link component:
+
+```tsx
+import Link from 'next/link';
+import { GestralProvider } from '@gradyjasonng/gestral-ui';
+
+export default function Layout({ children }: { children: React.ReactNode }) {
+  return <GestralProvider linkComponent={Link}>{children}</GestralProvider>;
+}
+```
+
+Internal links then navigate client-side. External URLs, `mailto:`, `tel:` and `target="_blank"` links stay plain anchors. The component must render an anchor and forward its ref, as Next's `Link` does.
+
+## 7. A page layout
+
+`Shell` gives you the page grid: rails on the left, a scrolling canvas, and an optional `aside` on the right. See **Shell** and **Playground → Inspector** in the sidebar for a small design tool built from these pieces.
+
+## Next.js and React Server Components
+
+The bundle begins with `'use client'`, so you can import Gestral components from a Server Component and they render as client components without a wrapper. Props you pass from a Server Component must be serialisable, as usual, so pass `linkComponent` from a file that already runs on the client if your router's link is not.
+
+## If something looks unstyled
+
+- **No colours or spacing at all.** The `@import '@gradyjasonng/gestral-ui/tailwind'` line is missing, or it comes before `@import 'tailwindcss'`.
+- **Some components are unstyled, others fine.** Your Tailwind build is not scanning the library. The `tailwind` entry does this for you, so check you imported that and not `styles` or `theme`, which skip it.
+- **Wrong accent colour.** Your `:root { --brand }` rule must come after the Gestral import.
+- **A type error on a `tone` or `palette` value.** They take `accent`, `input` and `secondary`. See the **Migration guide** if you are upgrading.
+
+## Where next
+
+- **Theming guide** for the brand, seeds and what is fixed.
+- **Migration guide** if you are moving from an earlier version.
+- **Primitives** for the building blocks. Check here before building anything new.
+- The design rules ship with the package, so an agent or a teammate can read them: `@gradyjasonng/gestral-ui/rules`.
