@@ -1,0 +1,90 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Theming guide" />
+
+# Theming guide
+
+Gestral has one colour you are expected to change: the brand. Set it once and the accent, input and secondary colours, in light and dark mode, follow. This page covers how to set it, what it changes, and what it deliberately does not. The design rules behind it live in `DESIGN.md` and ship as `@gradyjasonng/gestral-ui/rules`; this page does not repeat them.
+
+## Set your brand
+
+After importing the theme, set `--brand` on `:root`:
+
+```css
+@import 'tailwindcss';
+@import '@gradyjasonng/gestral-ui/tailwind';
+
+:root {
+  --brand: oklch(0.72 0.17 50); /* any CSS colour */
+}
+```
+
+That is the whole job for most apps. Every `accent-*` step, and the `input` and `secondary` slots, are computed from it with CSS relative colour, so there is no palette to generate and nothing to rebuild.
+
+Set it **on `:root`, after the import**. The derived tokens resolve where `--brand` is defined, so a nested override such as `.dark-section { --brand: … }` does not re-derive tokens that `:root` has already resolved.
+
+## What the brand drives
+
+Three palette slots carry colour. Each is a set of steps (`default`, `active`, `subtle`, `border`, `text`) with a fixed lightness per step and a chroma ratio, so contrast holds whatever hue you choose.
+
+| Slot | Comes from | Used for |
+| --- | --- | --- |
+| `accent` | `--brand` | Primary interactive states, active buttons, the default `Artboard` tone |
+| `input` | `--brand-input` | Form and input controls: `SegmentedControl`, `Select`, the `input` `Artboard` tone |
+| `secondary` | `--brand-secondary` | Solid fills, embedded third-party content, the `secondary` `Artboard` tone |
+
+`input` and `secondary` start as the brand hue rotated by 100° and 160°. That keeps all three at least 60° apart, so a frame's tone stays easy to tell from another's. At the default emerald brand they land on blue and a magenta-leaning purple. At the orange brand above, `input` is hue 150 and `secondary` is hue 210.
+
+The `selection-*` colours used by `Artboard` and `Connector` are aliases of these three slots and follow them. Which slot suits which content is guidance, not a rule: a slot is a colour you can use to tell kinds of frame apart.
+
+## Choose your own `input` and `secondary` hues
+
+The rotations are defaults. If you want a specific hue, set the seed directly:
+
+```css
+:root {
+  --brand: oklch(0.72 0.17 50);
+  --brand-input: oklch(0.72 0.17 250);
+  --brand-secondary: oklch(0.72 0.17 320);
+}
+```
+
+Only the seed's hue and chroma matter. Its lightness is replaced by each step's fixed lightness. Keep the three hues at least 60° apart if you want them to stay distinguishable.
+
+## A light brand and text contrast
+
+Because lightness is fixed per step, a brand's hue cannot make a step unreadable. A very light *brand colour* is still a risk: `accent-text` is computed from your chroma, and a yellow or pale green can leave text on a light surface below 4.5:1. Set `--brand-text` to replace that step in light mode:
+
+```css
+:root {
+  --brand: oklch(0.88 0.17 95);    /* a yellow */
+  --brand-text: oklch(0.45 0.1 95); /* darker, for coloured text and links */
+}
+```
+
+`accent-default` is a fill, not text: it is only about 2.5:1 on light surfaces, so use `accent-text` for coloured text and underlines. After changing the brand, open Storybook's accessibility panel (or run your own axe check) on a page with links, active buttons and a `Tag`, in both modes.
+
+## Dark mode
+
+Dark values are derived from the same brand, with their own lightness per step, so you set nothing extra. Mode follows the system's `prefers-color-scheme`; the library ships no toggle. Check your brand in both, since a hue that looks right in light mode can read differently on the dark ground.
+
+## What you cannot theme
+
+These are fixed on purpose.
+
+- **Status colours.** `status-warning` and `status-danger`, and `Button`'s and `Tag`'s `danger` palette, keep a fixed hue so a destructive action means the same thing in every theme. Status is always written in words as well as colour.
+- **Neutrals.** The `chrome`, `canvas` and `editorial` surfaces, borders and text are fixed neutrals. They are the quiet frame the brand colour sits in.
+- **`Artboard` sections.** `variant="section"` takes its colour from the global tokens only, never per instance. To change one, change the brand.
+- **Everything not listed above.** `--brand`, `--brand-input`, `--brand-secondary` and `--brand-text` are the public theming contract. Every other custom property in the theme is internal and may change in a minor release, so do not override them.
+
+## Browser support
+
+The derivation uses CSS relative colour syntax (`oklch(from var(--brand) …)`), available in Chrome 119, Safari 16.4 and Firefox 128 and later. In an older browser the accent steps do not resolve.
+
+## Troubleshooting
+
+- **Nothing changed.** Check that your `:root` rule comes *after* the Gestral import, and that the value is a valid CSS colour. An invalid `--brand` falls back to unset, not to the default.
+- **Only some colours changed.** The ones that did not are neutrals or status colours, which are fixed (see above).
+- **A frame is the wrong tone colour.** `tone` on `Artboard` is `accent`, `input` or `secondary`. Set the seed for that slot, not the brand, to move one slot independently.
+- **Links or active text are hard to read.** The brand is probably light. Set `--brand-text`.
+- **It works in light mode but not dark.** Dark steps derive from the same `--brand`. If you set `--brand` inside a `@media (prefers-color-scheme: …)` block, set it on `:root` for both modes instead.
