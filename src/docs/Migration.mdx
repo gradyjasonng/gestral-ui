@@ -74,6 +74,18 @@ If you wrote CSS against the `data-artboard-tone` attribute, its values changed 
 @import '@gradyjasonng/gestral-ui/tailwind';
 ```
 
+### 5. Stop importing the helpers that are no longer exported
+
+The package entry no longer exports `slugify`, `DEFAULT_ARTBOARD_ICON`, the artboard frame storage helpers (`ARTBOARD_FRAME_STORAGE_KEY`, `getStoredFramePreference`, `setStoredFramePreference`) or the rail collapse helpers (`RAIL_COLLAPSED_STORAGE_KEY`, `getStoredRailCollapsed`, `setStoredRailCollapsed`). They were internal. `cn` is still exported and is now documented.
+
+The two deprecated Connector types are gone too: `ConnectorCoordinate` is now `ConnectorLength`, and `ConnectorCoordinatePoint` is now `ConnectorPoint`.
+
+```bash
+grep -rnE "slugify|DEFAULT_ARTBOARD_ICON|STORAGE_KEY|getStored|setStored|ConnectorCoordinate" src
+```
+
+If you used one of the helpers, copy it into your own code. `slugify` is a few lines, and the storage helpers only read and write one `localStorage` key each.
+
 ## Changes that need no edit, but are worth knowing
 
 ### The palette is derived from one colour
