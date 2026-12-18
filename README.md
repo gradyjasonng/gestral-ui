@@ -57,7 +57,7 @@ That one import brings in the styles and theme, and tells your Tailwind build to
 
 ### Use
 
-```tsx
+```tsx check
 import { Artboard, Text } from '@gradyjasonng/gestral-ui';
 
 export function Figure() {
