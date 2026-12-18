@@ -5,9 +5,13 @@ import { Button, type ButtonSize, type ButtonPalette } from '@components/Button/
 import { cn } from '@lib/cn';
 import { useEdgeCollision } from '@lib/useEdgeCollision';
 
+/** Props for `ButtonWithPreviewCard`. */
 export interface ButtonWithPreviewCardProps {
+  /** The button's visible label, which also names it when only the icon shows. */
   label: string;
+  /** Where the button links to. */
   href: string;
+  /** Leading icon, by name. */
   icon?: IconName;
   /** Site-specific icon rendered on the trigger — see `Button`'s `customIcon`. */
   customIcon?: ReactNode;

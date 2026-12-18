@@ -16,9 +16,13 @@ import './Connector.css';
 /** `useLayoutEffect` on the client, `useEffect` on the server — avoids React's SSR warning. */
 const useIsomorphicLayoutEffect = typeof window !== 'undefined' ? useLayoutEffect : useEffect;
 
+/** How a connector's path is routed: a `straight` line, an orthogonal `elbow`, or a `curved` Bézier. */
 export type ConnectorShape = 'straight' | 'elbow' | 'curved';
+/** A connector's visual style, bundling its colour, weight, dash pattern and default caps: `flow`, `prototype`, `reference` or `neutral`. */
 export type ConnectorVariant = 'flow' | 'prototype' | 'reference' | 'neutral';
+/** The end treatment of a connector's line. */
 export type ConnectorCap = 'none' | 'arrow' | 'triangle' | 'dot' | 'ring';
+/** Which edge of an element a connector leaves or enters. */
 export type ConnectorSide = 'top' | 'right' | 'bottom' | 'left';
 /** `'start'` / `'center'` / `'end'` (0 / 0.5 / 1), or a `0`–`1` fraction along the edge. */
 export type ConnectorAlign = 'start' | 'center' | 'end' | number;
@@ -32,9 +36,6 @@ export type ConnectorAlign = 'start' | 'center' | 'end' | number;
  */
 export type ConnectorLength = number | string;
 
-/** @deprecated renamed to {@link ConnectorLength}. */
-export type ConnectorCoordinate = ConnectorLength;
-
 /** Which part of an anchored element's box to read along one axis — `'start'`
  *  (left / top), `'end'` (right / bottom), `'center'` (default), or a `0`–`1`
  *  fraction. */
@@ -44,6 +45,7 @@ export type ConnectorEdge = 'start' | 'end' | 'center' | number;
  *  off an element, or a value copied from the opposite endpoint's same axis. */
 export type ConnectorAxis = ConnectorLength | ConnectorAxisAnchor | ConnectorAxisMatch;
 
+/** Reads one axis of a connector point off an element's box. */
 export interface ConnectorAxisAnchor {
   /** `id` of the element to read this axis from — survives the `.astro` / MDX / React-island boundary. */
   id?: string;
@@ -55,6 +57,7 @@ export interface ConnectorAxisAnchor {
   offset?: ConnectorLength;
 }
 
+/** Copies one axis of a connector point from the other endpoint. */
 export interface ConnectorAxisMatch {
   /** Copy this axis's resolved value from the other endpoint… */
   match: 'from' | 'to';
@@ -62,6 +65,7 @@ export interface ConnectorAxisMatch {
   offset?: ConnectorLength;
 }
 
+/** A connector endpoint given per axis, with an optional `side` for how the path leaves it. */
 export interface ConnectorPoint {
   /** Horizontal position — a length, `{ id/ref, edge?, offset? }`, or `{ match, offset? }`. */
   x: ConnectorAxis;
@@ -70,9 +74,8 @@ export interface ConnectorPoint {
   /** Direction the path leaves/enters this point for `curved` & `elbow`; ignored by `straight`. */
   side?: ConnectorSide;
 }
-/** @deprecated renamed to {@link ConnectorPoint} (now per-axis flexible). */
-export type ConnectorCoordinatePoint = ConnectorPoint;
 
+/** A connector endpoint that attaches to an element, found by `id`, at one of its edges. */
 export interface ConnectorAnchorPoint {
   /** `id` of the element to attach to — survives the `.astro` / MDX / React-island boundary. */
   id: string;
@@ -80,6 +83,7 @@ export interface ConnectorAnchorPoint {
   /** Where along that edge to attach — `'start'`/`'center'`/`'end'` or a `0`–`1` fraction. Default `'center'`. */
   align?: ConnectorAlign;
 }
+/** A connector endpoint that attaches to an element, given by `ref`, at one of its edges. */
 export interface ConnectorRefPoint {
   ref: RefObject<Element | null>;
   side?: ConnectorSide;
@@ -96,6 +100,7 @@ export interface ConnectorRefPoint {
  */
 export type ConnectorEndpoint = ConnectorPoint | ConnectorAnchorPoint | ConnectorRefPoint;
 
+/** Props for `Connector`. */
 export interface ConnectorProps {
   /**
    * Start point. Either `{ x, y, side? }` where each axis is independently a
@@ -122,7 +127,7 @@ export interface ConnectorProps {
    * The closed visual style set. Each bundles a stroke colour token, weight,
    * dash pattern and default start/end caps. Default `neutral`.
    * - `flow` — accent, 2px, solid, →arrow. Sequential steps / before-after.
-   * - `prototype` — blue, 1.5px, solid, dot→triangle. A navigation link, à la
+   * - `prototype` — input, 1.5px, solid, dot→triangle. A navigation link, à la
    *   Figma prototype connections.
    * - `reference` — secondary, 1.5px, dashed, →arrow. A loose cross-reference.
    * - `neutral` — chrome hairline, 1px, solid, →arrow.

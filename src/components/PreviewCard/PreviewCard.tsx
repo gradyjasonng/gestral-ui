@@ -4,6 +4,7 @@ import { Text, Stack, Icon, type IconName } from '@primitives';
 import { Card } from '@components/Card/Card';
 import { ThumbnailChips } from './thumbnailChips';
 
+/** The colour of a `PreviewCard`'s thumbnail: `accent` or `secondary`. */
 export type PreviewCardPalette = 'accent' | 'secondary';
 
 const paletteClasses: Record<PreviewCardPalette, string> = {
@@ -16,8 +17,11 @@ const paletteThumbnailClasses: Record<PreviewCardPalette, string> = {
   secondary: 'bg-secondary-subtle',
 };
 
+/** Props for `PreviewCard`. */
 export interface PreviewCardProps {
+  /** Card title. */
   title: string;
+  /** A short description under the title. */
   description?: string;
   /** Pinned as a chrome chip to the thumbnail's top-right corner. */
   date?: string;
@@ -27,9 +31,11 @@ export interface PreviewCardProps {
   icon?: IconName;
   /** Rendered as the first chip in the thumbnail's bottom-right stack, ahead of `tags`. */
   categoryLabel?: string;
+  /** Labels shown as tags on the thumbnail, after the category. */
   tags?: string[];
   /** Thumbnail content — any children, clipped to the thumbnail wrapper */
   children?: ReactNode;
+  /** Where the whole card links to. */
   href: string;
   className?: string;
 }

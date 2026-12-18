@@ -5,6 +5,7 @@ import { Text } from '@primitives/Text/Text';
 const meta = {
   title: 'Primitives/Stack',
   component: Stack,
+  tags: ['autodocs'],
 } satisfies Meta<typeof Stack>;
 
 export default meta;

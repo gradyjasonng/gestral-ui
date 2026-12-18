@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 import { Field as BaseField } from '@base-ui/react/field';
 import { cn } from '@lib/cn';
 
+/** Props for `Field`. */
 export interface FieldProps {
   /** The field's visible name. It labels the control inside, so it is read out with it. */
   label: ReactNode;

@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import { cn } from '@lib/cn';
 
+/** Props for `Canvas`. */
 export interface CanvasProps {
   children?: ReactNode;
   className?: string;

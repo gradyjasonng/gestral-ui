@@ -16,9 +16,12 @@ import {
 } from './shared';
 
 export type { ButtonSize, ButtonPalette, ButtonSurface } from './shared';
+/** Layout of a `Button`: `horizontal` (icon beside the label), `vertical` (icon above it) or `iconOnly` (a square icon with no visible label, which needs an `aria-label`). */
 export type ButtonVariant = 'horizontal' | 'vertical' | 'iconOnly';
 
+/** Props for `Button`. Also accepts any standard `<button>` attribute. */
 export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
+  /** Layout. Defaults to `horizontal`. */
   variant?: ButtonVariant;
   /** Controls padding and text size */
   size?: ButtonSize;
@@ -32,6 +35,7 @@ export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   surface?: ButtonSurface;
   /** Renders as <a> when provided */
   href?: string;
+  /** Leading icon, by name. `customIcon` takes precedence when both are given. */
   icon?: IconName;
   /** Arbitrary icon content (e.g. a site-specific SVG) sized to match `icon`. Takes precedence over `icon` when both are given. */
   customIcon?: ReactNode;
@@ -109,6 +113,13 @@ export function IconFill({ icon, customIcon, size = 'md', iconSize, active = fal
 /** Applied whenever `disabled` is true, on top of any active/palette/surface styling — dims the button and blocks interaction regardless of those other states. */
 const disabledClass = 'opacity-40 pointer-events-none cursor-not-allowed';
 
+/**
+ * The system's basic action. It renders a `<button>`, or an `<a>` when `href` is set (through the
+ * provider's `linkComponent` for internal links), or a plain `<span>` when `interactive` is false.
+ * Colour appears only while `active` (selected), except `palette="danger"`, which shows at rest so
+ * a destructive action reads as one. `variant="iconOnly"` has no visible label, so give it an
+ * `aria-label`. Accepts any standard `<button>` attribute.
+ */
 export function Button({
   variant = 'horizontal',
   size = 'md',

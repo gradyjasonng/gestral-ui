@@ -47,6 +47,12 @@ const twMerge = extendTailwindMerge({
   },
 });
 
+/**
+ * Joins class names and resolves conflicting Tailwind utilities, so the last one wins:
+ * `cn('px-2', cond && 'px-4')` gives `px-4` when `cond` is true. It knows Gestral's own text, radius
+ * and spacing scales (`text-eyebrow`, `rounded-pill`, `p-sp-md`), which a stock merge would
+ * misread. Use it to build a `className` for any component that takes one.
+ */
 export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));
 }

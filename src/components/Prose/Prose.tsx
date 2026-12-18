@@ -2,6 +2,7 @@ import type { ElementType, ReactNode } from 'react';
 import { cn } from '@lib/cn';
 import './Prose.css';
 
+/** Props for `Prose`. */
 export interface ProseProps {
   children: ReactNode;
   className?: string;

@@ -3,23 +3,29 @@ import { cn } from '@lib/cn';
 import { type IconName, Stack } from '@primitives';
 import { Button, type ButtonSize, type ButtonPalette } from '@components/Button/Button';
 
+/** The colour scheme of a `SegmentedControl`'s selected option, the same values as `Button`'s `palette`. */
 export type SegmentedControlPalette = ButtonPalette;
 
+/** One option of a `SegmentedControl`. */
 export interface SegmentedControlOption {
   label: string;
   value: string;
   icon?: IconName;
 }
 
+/** Props for `SegmentedControl`. */
 export interface SegmentedControlProps {
+  /** The options, in order. */
   options: SegmentedControlOption[];
   /** Controlled selection. Omit to let SegmentedControl manage its own state. */
   value?: string;
   /** Initial selection when uncontrolled. */
   defaultValue?: string;
+  /** Called with the chosen option's `value`, not an event. */
   onChange?: (value: string) => void;
   /** Color scheme applied to the selected option. Defaults to `input`, the standard palette for form/interactive controls. */
   palette?: SegmentedControlPalette;
+  /** Size of the options, `xs` to `xl`. */
   size?: ButtonSize;
   /** Rendered as `data-name`, letting non-React listeners scope a `gui-change` CustomEvent to this instance. */
   name?: string;

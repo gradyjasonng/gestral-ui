@@ -29,6 +29,7 @@ export type ArtboardTone = 'accent' | 'input' | 'secondary';
  */
 export type ArtboardVariant = 'frame' | 'section';
 
+/** The props `Artboard` defines itself; `ArtboardProps` adds those of the element it renders. */
 export interface ArtboardOwnProps {
   /**
    * Frame label shown above the content, evoking a Figma layer/artboard name.

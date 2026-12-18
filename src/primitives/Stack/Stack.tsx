@@ -1,10 +1,15 @@
 import type { ElementType, HTMLAttributes, ReactNode } from 'react';
 import { cn } from '@lib/cn';
 
+/** Main axis of a `Stack`: `row` lays children out horizontally, `col` vertically. */
 export type StackDirection = 'row' | 'col';
+/** Cross-axis alignment of a `Stack`'s children (`align-items`). */
 export type StackAlign = 'start' | 'center' | 'end' | 'stretch' | 'baseline';
+/** Main-axis distribution of a `Stack`'s children (`justify-content`). */
 export type StackJustify = 'start' | 'center' | 'end' | 'between' | 'around';
+/** A step on the spacing scale, from `none` (0) up to `2xl`, resolved through the generated `sp-*` tokens. */
 export type StackGap = 'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | '2xl';
+/** Padding for a `Stack`, `Grid` or `Surface`-like box: a spacing-scale step on all sides, or `-squish` (less vertical than horizontal) / `-stretch` (more vertical than horizontal) variants of that step. */
 export type StackPadding =
   | 'none' | 'xs' | 'sm' | 'md' | 'lg' | 'xl' | '2xl'
   | 'xs-squish'  | 'xs-stretch'
@@ -62,12 +67,19 @@ const justifyClass: Record<StackJustify, string> = {
   around:  'justify-around',
 };
 
+/** Props for `Stack`. Also accepts any standard HTML attribute of the rendered element. */
 export interface StackProps extends HTMLAttributes<HTMLElement> {
+  /** Main axis. Defaults to `col`. */
   direction?: StackDirection;
+  /** Space between children, a step on the spacing scale. Defaults to `none`. */
   gap?: StackGap;
+  /** Space inside the stack. Unset leaves the stack unpadded. */
   padding?: StackPadding;
+  /** Cross-axis alignment of the children. */
   align?: StackAlign;
+  /** Main-axis distribution of the children. */
   justify?: StackJustify;
+  /** Lets children wrap onto further lines instead of overflowing. Defaults to `false`. */
   wrap?: boolean;
   as?: ElementType;
   children: ReactNode;

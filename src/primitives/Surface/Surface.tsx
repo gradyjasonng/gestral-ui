@@ -56,8 +56,11 @@ const elevationClass: Record<SurfaceElevation, string> = {
   floating: 'shadow-xl',
 };
 
+/** Props for `Surface`. Also accepts any standard HTML attribute of the rendered element except `className` and `children`, which it takes itself. */
 export interface SurfaceProps extends Omit<HTMLAttributes<HTMLElement>, 'className' | 'children'> {
+  /** The token set for the surface's border, background and text. Defaults to `chrome`. */
   palette?: SurfacePalette;
+  /** Shadow depth. Defaults to `flat`. */
   elevation?: SurfaceElevation;
   /** Whether to render the palette's border. Defaults to `true`. */
   border?: boolean;

@@ -3,6 +3,7 @@ import { Stack, Text } from '@primitives';
 import { Card } from '@components/Card/Card';
 import { cn } from '@lib/cn';
 
+/** Props for `RailHeader`. */
 export interface RailHeaderProps {
   /** Left slot: logo link in SiteRail, back chevron button in CanvasRail */
   left?: ReactNode;

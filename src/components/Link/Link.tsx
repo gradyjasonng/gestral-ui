@@ -3,8 +3,10 @@ import { cn } from '@lib/cn';
 import { useLinkTag } from '@lib/linkComponent';
 import { Text, type TextVariant } from '@primitives';
 
+/** How a `Link` is decorated: `underline` (the default) or `subtle`, which has no underline and a quieter text colour. Both turn accent on hover. */
 export type LinkVariant = 'underline' | 'subtle';
 
+/** Props for `Link`. Also accepts any standard `<a>` attribute. */
 export interface LinkProps extends AnchorHTMLAttributes<HTMLAnchorElement> {
   /** Controls underline decoration and default color. Does not affect typography. */
   variant?: LinkVariant;
