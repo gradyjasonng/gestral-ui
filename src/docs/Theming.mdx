@@ -51,18 +51,22 @@ The rotations are defaults. If you want a specific hue, set the seed directly:
 
 Only the seed's hue and chroma matter. Its lightness is replaced by each step's fixed lightness. Keep the three hues at least 60° apart if you want them to stay distinguishable.
 
-## A light brand and text contrast
+## A very vivid brand and text contrast
 
-Because lightness is fixed per step, a brand's hue cannot make a step unreadable. A very light *brand colour* is still a risk: `accent-text` is computed from your chroma, and a yellow or pale green can leave text on a light surface below 4.5:1. Set `--brand-text` to replace that step in light mode:
+Lightness is fixed per step, so a light or dark brand colour cannot make a step unreadable. What can is chroma. `accent-text` keeps your brand's chroma (scaled), and a very saturated colour loses luminance contrast at that fixed lightness. Measured against the light surfaces, `accent-text` stays at or above 4.5:1 for every hue up to a chroma of about 0.2. Past roughly 0.25, mostly teals and greens (hues near 140 to 220), it can fall to about 4.1:1 at 0.3 and 3.7:1 at 0.4. A pale yellow or any other hue at a normal chroma is fine.
+
+If your brand is that vivid, set `--brand-text` to replace the step in light mode:
 
 ```css
 :root {
-  --brand: oklch(0.88 0.17 95);    /* a yellow */
-  --brand-text: oklch(0.45 0.1 95); /* darker, for coloured text and links */
+  --brand: oklch(0.75 0.3 180);      /* a very vivid teal: accent-text is 4.1:1 */
+  --brand-text: oklch(0.45 0.1 180); /* less saturated, for coloured text and links: 6.3:1 */
 }
 ```
 
-`accent-default` is a fill, not text: it is only about 2.5:1 on light surfaces, so use `accent-text` for coloured text and underlines. After changing the brand, open Storybook's accessibility panel (or run your own axe check) on a page with links, active buttons and a `Tag`, in both modes.
+Dark mode needs no override: its `accent-text` measured 4.6:1 or better across every hue and chroma up to 0.4. `--brand-text` has no effect there.
+
+`accent-default` is a fill, not text. On light surfaces it sits between about 1.3:1 and 2.6:1 depending on the brand, so use `accent-text` for coloured text and underlines. After changing the brand, open Storybook's accessibility panel (or run your own axe check) on a page with links, active buttons and a `Tag`, in both modes.
 
 ## Dark mode
 
@@ -79,12 +83,12 @@ These are fixed on purpose.
 
 ## Browser support
 
-The derivation uses CSS relative colour syntax (`oklch(from var(--brand) …)`), available in Chrome 119, Safari 16.4 and Firefox 128 and later. In an older browser the accent steps do not resolve.
+The derivation uses CSS relative colour syntax (`oklch(from var(--brand) …)`) with `calc()` on the `h` and `c` channels. That works in Chrome and Edge 122, Safari 18 and Firefox 128, and later. Earlier versions have partial support that does not handle these expressions: Chrome 119 to 121 reads the `l` channel on the wrong scale, and Safari 16.4 to 17 does not handle `calc(h + 100)` without a unit. In a browser older than that, the derived colours do not resolve.
 
 ## Troubleshooting
 
 - **Nothing changed.** Check that your `:root` rule comes *after* the Gestral import, and that the value is a valid CSS colour. An invalid `--brand` falls back to unset, not to the default.
 - **Only some colours changed.** The ones that did not are neutrals or status colours, which are fixed (see above).
 - **A frame is the wrong tone colour.** `tone` on `Artboard` is `accent`, `input` or `secondary`. Set the seed for that slot, not the brand, to move one slot independently.
-- **Links or active text are hard to read.** The brand is probably light. Set `--brand-text`.
+- **Links or active text are hard to read.** The brand is probably very vivid. Lower its chroma or set `--brand-text`.
 - **It works in light mode but not dark.** Dark steps derive from the same `--brand`. If you set `--brand` inside a `@media (prefers-color-scheme: …)` block, set it on `:root` for both modes instead.
