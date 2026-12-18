@@ -1,3 +1,11 @@
+# [0.24.0](https://github.com/gradyjasonng/gestral-ui/compare/v0.23.0...v0.24.0) (2026-12-18)
+
+
+### Features
+
+* add the Inspector playground story ([a0691c6](https://github.com/gradyjasonng/gestral-ui/commit/a0691c635336ca499eca9bdbbba1e1a21e10e9f6))
+* **TextArea:** render through Field so it is named, described and invalidated ([61348e8](https://github.com/gradyjasonng/gestral-ui/commit/61348e8793881ae3a029e56fd73313c0754d9aca))
+
 # [0.23.0](https://github.com/gradyjasonng/gestral-ui/compare/v0.22.0...v0.23.0) (2026-12-17)
 
 
