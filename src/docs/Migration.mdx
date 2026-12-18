@@ -130,11 +130,14 @@ Like `InputText`, a `TextArea` inside a `Field` is now named, described and mark
 - **A right-hand panel on `Shell`:** the `aside` slot sits to the right of the canvas, scrolls on its own and is hidden below `md`, like the left rails. Give the panel its own width.
 - **`GestralProvider` and `linkComponent`:** wrap your app once so every link-rendering component uses your router's link.
 
-  ```tsx
+  ```tsx check
+  import type { ReactNode } from 'react';
   import Link from 'next/link';
   import { GestralProvider } from '@gradyjasonng/gestral-ui';
 
-  <GestralProvider linkComponent={Link}>{children}</GestralProvider>
+  export function Providers({ children }: { children: ReactNode }) {
+    return <GestralProvider linkComponent={Link}>{children}</GestralProvider>;
+  }
   ```
 
   External URLs, `mailto:`, `tel:` and `target="_blank"` links stay plain anchors. If you wrapped Gestral's buttons in your own `Link`, delete the wrappers.

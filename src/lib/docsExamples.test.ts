@@ -14,6 +14,11 @@ describe('extractCheckedExamples', () => {
     expect(extractCheckedExamples(source)).toEqual([{ code: 'const b = 2;\n', line: 5 }]);
   });
 
+  it('reads a block inside a list item and drops its indent', () => {
+    const source = ['- item', '  ```tsx check', '  const a = {', '    b: 1,', '  };', '  ```', '- next'].join('\n');
+    expect(extractCheckedExamples(source)).toEqual([{ code: 'const a = {\n  b: 1,\n};\n', line: 2 }]);
+  });
+
   it('fails on a block that is never closed', () => {
     expect(() => extractCheckedExamples('```tsx check\nconst a = 1;')).toThrow(/Unclosed/);
   });
