@@ -1,3 +1,10 @@
+# [0.25.0](https://github.com/gradyjasonng/gestral-ui/compare/v0.24.0...v0.25.0) (2026-12-18)
+
+
+### Features
+
+* add LayerList selection, Artboard size and a Shell aside slot ([#23](https://github.com/gradyjasonng/gestral-ui/issues/23)) ([5a2bd51](https://github.com/gradyjasonng/gestral-ui/commit/5a2bd51513dd4173a20c10233d5b97cea5ef02c8))
+
 # [0.24.0](https://github.com/gradyjasonng/gestral-ui/compare/v0.23.0...v0.24.0) (2026-12-18)
 
 
