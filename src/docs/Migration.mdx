@@ -1,0 +1,128 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Migration guide" />
+
+# Migration guide
+
+How to move an app from **0.16.x** to the current release. Gestral is still before 1.0, so every release is a minor and a change can break you without a major version. This page lists each one that does, with the edit it needs. Everything else in the changelog is additive.
+
+If you are on 0.16.0 or later, work through "Changes you must make" top to bottom. Each step says how to find the code it affects.
+
+## Changes you must make
+
+### 1. Rename `Artboard` tones
+
+`tone` now takes the shared palette slot names instead of colour names.
+
+| Before | After |
+| --- | --- |
+| `tone="default"` | `tone="accent"` |
+| `tone="interactive"` | `tone="input"` |
+| `tone="external"` | `tone="secondary"` |
+
+A `tone` left off still means `accent`, so only explicit values need changing. Find them with:
+
+```bash
+grep -rnE "tone=[\"'{]+(default|interactive|external)" src
+```
+
+The slot a tone suits is a suggestion, not a rule: accent for static content, input for live or interactive content, secondary for embedded third-party content. Use the colours to tell kinds of frame apart in whatever way helps.
+
+### 2. Rename `Tag` palettes
+
+`Tag`'s `palette` (used by `variant="solid"`) follows the same slot names.
+
+| Before | After |
+| --- | --- |
+| `palette="emerald"` | `palette="accent"` |
+| `palette="blue"` | `palette="input"` |
+| `palette="purple"` | `palette="secondary"` |
+
+`chrome`, `warning` and `danger` are unchanged.
+
+```bash
+grep -rnE "palette=[\"'{]+(emerald|blue|purple)" src
+```
+
+### 3. Rename the selection colour tokens
+
+If your own CSS or Tailwind classes use the selection tokens, rename them. They are now aliases of the palette slots.
+
+| Before | After |
+| --- | --- |
+| `--color-selection-emerald` | `--color-selection-accent` |
+| `--color-selection-blue` | `--color-selection-input` |
+| `--color-selection-purple` | `--color-selection-secondary` |
+| `--color-selection-emerald-text` | `--color-selection-accent-text` |
+| `--color-selection-blue-text` | `--color-selection-input-text` |
+| `--color-selection-purple-text` | `--color-selection-secondary-text` |
+
+The matching Tailwind utilities (`bg-selection-emerald` and the rest) rename the same way.
+
+```bash
+grep -rnE "selection-(emerald|blue|purple)" src
+```
+
+If you wrote CSS against the `data-artboard-tone` attribute, its values changed with the prop: `default` is now `accent` and `interactive` is now `input`.
+
+### 4. Check your peer dependencies and install
+
+`react` and `react-dom` (^19) are now declared as peer dependencies, and the package depends on `@base-ui/react`. A package manager installs it for you, so there is nothing to add by hand, but check that your app is on React 19. `tailwindcss` is still a peer, and you still import the single `tailwind` entry:
+
+```css
+@import 'tailwindcss';
+@import '@gradyjasonng/gestral-ui/tailwind';
+```
+
+## Changes that need no edit, but are worth knowing
+
+### The palette is derived from one colour
+
+`accent`, `input` and `secondary` now come from a single `--brand` custom property, so you re-theme the whole system by setting it:
+
+```css
+:root {
+  --brand: oklch(0.72 0.17 50);
+}
+```
+
+At the default brand, `accent` and `input` look the same as before. **`secondary` moves from violet to a magenta-leaning purple**, because it is now the brand hue rotated 160° rather than a fixed violet. If a screenshot test or a design spec pins the old violet, update it.
+
+You can set the other two seeds, `--brand-input` and `--brand-secondary`, to override the rotated defaults. `--brand-text` replaces the light-mode `accent-text` step when the derived one doesn't suit you. These four are the stable public custom properties; everything else is internal and may change.
+
+### `Dialog` does not close on an outside click by default
+
+`dismissOnOutsideClick` is new and off by default, so existing dialogs behave as before. Set it on a desktop modal to close on a backdrop click.
+
+### Components work in Next.js Server Component trees
+
+The bundle now starts with `'use client'`, so a Server Component can import Gestral components without a wrapper. A linked copy previously failed there. Remove any `'use client'` re-export wrapper file you added to work around it.
+
+### Text and fill contrast
+
+Several fills and muted text colours were adjusted to meet contrast (0.16.0), and a stronger `chrome-border-strong` was added for the neutral connector and the form-control borders. Nothing to change, but visual snapshots of your own pages may differ slightly.
+
+## New things you may want to adopt
+
+- **Form controls on Base UI:** `Field`, `FieldGroup`, `Checkbox`, `RadioGroup`/`Radio`, `Select`, `NumberField` and `DateField`. `InputText` renders through `Field` too, so inside a `Field` it is named, described and marked invalid automatically. Replace hand-rolled `<label htmlFor>` and `aria-describedby` wiring with `Field`.
+- **`GestralProvider` and `linkComponent`:** wrap your app once so every link-rendering component uses your router's link.
+
+  ```tsx
+  import Link from 'next/link';
+  import { GestralProvider } from '@gradyjasonng/gestral-ui';
+
+  <GestralProvider linkComponent={Link}>{children}</GestralProvider>
+  ```
+
+  External URLs, `mailto:`, `tel:` and `target="_blank"` links stay plain anchors. If you wrapped Gestral's buttons in your own `Link`, delete the wrappers.
+- **`Button` `palette="danger"`:** a destructive action that shows its colour at rest.
+- **`dist/rules.md`:** the design rules as a digest you can include in a project, instead of copying them. Import it as `@gradyjasonng/gestral-ui/rules`.
+
+## Checking your upgrade
+
+1. Run the three `grep` commands above and fix what they find.
+2. Type-check. The renamed `tone` and `palette` values are string unions, so any left over is a type error.
+3. Build and look at a page with an `Artboard`, a solid `Tag` and a `Connector`. The colours should match your design apart from the secondary hue.
+4. If you use Next.js, remove any `'use client'` wrapper you added around Gestral and confirm the page still renders.
+
+Something this page missed? Open an issue with the version you came from.
