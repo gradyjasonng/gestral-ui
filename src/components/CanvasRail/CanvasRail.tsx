@@ -4,7 +4,9 @@ import { Rail } from '@components/Rail/Rail';
 import { RailHeader } from '@components/RailHeader/RailHeader';
 import { cn } from '@lib/cn';
 
+/** Props for `CanvasRail`. */
 export interface CanvasRailProps {
+  /** Heading of the rail, such as the page's title. */
   title: string;
   /** Subtitle display name (e.g. "Blog") — maps to an item in SiteRail */
   subtitle?: string;

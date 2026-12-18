@@ -2,12 +2,17 @@ import type { ReactNode } from 'react';
 import { Canvas } from '@components/Canvas/Canvas';
 import { cn } from '@lib/cn';
 
+/** Props for `Shell`. */
 export interface ShellProps {
+  /** A full-width row above the rails and canvas, such as a `MobileNav` top bar. */
   overline?: ReactNode;
+  /** The left-hand rails, such as a `SiteRail` and a `CanvasRail`. Hidden below `md`. */
   rails: ReactNode;
+  /** The scrolling content area. Defaults to an empty `Canvas`. */
   canvas?: ReactNode;
   /** A panel to the right of the canvas, such as an inspector. It scrolls on its own, and like the left rails it is hidden below `md`. Give it its own width. */
   aside?: ReactNode;
+  /** A row under the rails, such as a small credit line. Hidden below `md`. */
   footer?: ReactNode;
   className?: string;
 }

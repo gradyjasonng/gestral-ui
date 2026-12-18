@@ -3,9 +3,6 @@ import "./styles/global.css";
 
 // Utilities
 export { cn } from './lib/cn';
-export { ARTBOARD_FRAME_STORAGE_KEY, getStoredFramePreference, setStoredFramePreference } from './lib/artboardFrame';
-export { RAIL_COLLAPSED_STORAGE_KEY, getStoredRailCollapsed, setStoredRailCollapsed } from './lib/railCollapse';
-export { slugify } from './lib/slugify';
 
 // Primitives
 export { Text } from './primitives/Text/Text';
@@ -77,8 +74,6 @@ export type {
   ConnectorAxisMatch,
   ConnectorEdge,
   ConnectorLength,
-  ConnectorCoordinate,
-  ConnectorCoordinatePoint,
   ConnectorAnchorPoint,
   ConnectorRefPoint,
 } from './components/Connector/Connector';
@@ -93,7 +88,6 @@ export type { CanvasRailProps } from './components/CanvasRail/CanvasRail';
 export { PageList } from './components/PageList/PageList';
 export type { PageListProps, PageListItem } from './components/PageList/PageList';
 export { LayerList } from './components/LayerList/LayerList';
-export { DEFAULT_ARTBOARD_ICON } from './lib/defaultArtboardIcon';
 export type { LayerListProps, TocItem, NodeIndent } from './components/LayerList/LayerList';
 export { MetaList } from './components/MetaList/MetaList';
 export type { MetaListProps, MetaEntry } from './components/MetaList/MetaList';

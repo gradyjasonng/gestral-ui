@@ -2,6 +2,7 @@ import { forwardRef, type InputHTMLAttributes } from 'react';
 import { InputText } from '../InputText/InputText';
 import { cn } from '@lib/cn';
 
+/** Props for `DateField`. Also accepts any standard `<input>` attribute except `type`, `value`, `defaultValue`, `onChange`, `min` and `max`, which it redefines. */
 export interface DateFieldProps
   extends Omit<InputHTMLAttributes<HTMLInputElement>, 'type' | 'value' | 'defaultValue' | 'onChange' | 'min' | 'max'> {
   /** The date as `yyyy-mm-dd`, or `''` for none. Pair with `onValueChange`. */

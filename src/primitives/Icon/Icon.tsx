@@ -100,11 +100,16 @@ const icons = {
   'refresh-ccw':  LuRefreshCcw,
 } as const;
 
+/** The name of an icon in the set. The set is small and curated, so an unknown name is a type error. */
 export type IconName = keyof typeof icons;
+/** Icon size on the scale shared with `Button`, from `xs` to `xl`. */
 export type IconSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl';
 
+/** Props for `Icon`. */
 export interface IconProps {
+  /** Which icon to draw. */
   name: IconName;
+  /** Icon size. Defaults to `md`. */
   size?: IconSize;
   /** Accessible label. When omitted the icon is hidden from assistive technology. */
   label?: string;

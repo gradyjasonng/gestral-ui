@@ -1,6 +1,7 @@
 import type { ElementType, ReactNode } from 'react';
 import { LinkComponentContext } from '@lib/linkComponent';
 
+/** Props for `GestralProvider`. */
 export interface GestralProviderProps {
   /**
    * The component every internal link renders through, so navigation is client-side in your

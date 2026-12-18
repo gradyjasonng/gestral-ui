@@ -10,7 +10,9 @@ const paletteThumbnailClasses: Record<PreviewCardPalette, string> = {
   secondary: 'bg-secondary-subtle',
 };
 
+/** Props for `AssetCard`. */
 export interface AssetCardProps {
+  /** Card title, shown under the thumbnail. */
   title: string;
   /** Pinned as a chrome chip to the thumbnail's top-right corner — typically the publish date. */
   date?: string;
@@ -29,6 +31,7 @@ export interface AssetCardProps {
   palette?: PreviewCardPalette;
   /** Thumbnail content — any children, clipped to the thumbnail's aspect ratio. */
   children?: ReactNode;
+  /** Where the whole card links to. */
   href: string;
   className?: string;
 }

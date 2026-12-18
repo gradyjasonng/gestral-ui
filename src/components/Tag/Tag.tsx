@@ -2,6 +2,7 @@ import type { ElementType, HTMLAttributes, ReactNode } from 'react';
 import { Text } from '@primitives/Text/Text';
 import { cn } from '@lib/cn';
 
+/** How a `Tag` sits against its background: `floating`, `inset` or `solid`. */
 export type TagVariant = 'floating' | 'inset' | 'solid';
 
 /** Colour scheme for the `solid` variant — the same palette slots (`accent`, `input`, `secondary`) `Artboard`/`Connector` colour themselves with, `chrome` for a neutral fill, or `warning`/`danger` for a status. Ignored by `floating`/`inset`, which are always chrome-toned. */
@@ -21,6 +22,7 @@ const solidPaletteClass: Record<TagPalette, string> = {
   danger: '[background:var(--color-status-danger)] text-status-danger-on',
 };
 
+/** Props for `Tag`. Also accepts any standard HTML attribute. */
 export interface TagProps extends HTMLAttributes<HTMLElement> {
   /**
    * How the tag sits against its background:

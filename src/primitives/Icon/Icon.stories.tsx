@@ -5,6 +5,7 @@ import { Text } from '@primitives/Text/Text';
 const meta = {
   title: 'Primitives/Icon',
   component: Icon,
+  tags: ['autodocs'],
   args: {
     name: 'home',
     size: 'md',

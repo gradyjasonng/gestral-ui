@@ -47,4 +47,5 @@ export const TEXT_SCALE = {
   labelXSmall: { slug: 'label-xs',       size: 'var(--text-xs)',   leading: 'calc(var(--spacing) * 4)',   leadingComment: 'leading-4',    element: 'span', className: 'font-ui font-bold' },
 } satisfies Record<string, TextScaleEntry>;
 
+/** A named typographic style: a size, line height, weight and typeface together, from `subheading1` down to `labelXSmall`. Use these instead of sizing text by hand. */
 export type TextVariant = keyof typeof TEXT_SCALE;

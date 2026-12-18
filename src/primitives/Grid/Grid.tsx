@@ -2,8 +2,11 @@ import type { ElementType, HTMLAttributes, ReactNode } from 'react';
 import { cn } from '@lib/cn';
 import { gapClass, paddingClass, type StackGap, type StackPadding } from '@primitives/Stack/Stack';
 
+/** Number of equal-width columns in a `Grid`, 1 to 6. */
 export type GridColumns = 1 | 2 | 3 | 4 | 5 | 6;
+/** Cross-axis alignment of each item within its own cell (`align-items`). */
 export type GridAlign = 'start' | 'center' | 'end' | 'stretch' | 'baseline';
+/** Inline-axis alignment of each item within its own cell (`justify-items`). */
 export type GridJustify = 'start' | 'center' | 'end' | 'stretch';
 
 const columnsClass: Record<GridColumns, string> = {
@@ -34,6 +37,7 @@ const justifyClass: Record<GridJustify, string> = {
   stretch: 'justify-items-stretch',
 };
 
+/** Props for `Grid`. Also accepts any standard HTML attribute of the rendered element. */
 export interface GridProps extends HTMLAttributes<HTMLElement> {
   /**
    * A fixed column count (1–6), or a raw space-separated string of Tailwind
@@ -47,7 +51,9 @@ export interface GridProps extends HTMLAttributes<HTMLElement> {
    * breakpoint is inherently content-specific. Defaults to `2`.
    */
   columns?: GridColumns | string;
+  /** Space between cells, a step on the spacing scale. Defaults to `none`. */
   gap?: StackGap;
+  /** Space inside the grid, using the same values as `Stack`'s `padding`. */
   padding?: StackPadding;
   /** Cross-axis alignment of each item within its own cell (`align-items`). */
   align?: GridAlign;

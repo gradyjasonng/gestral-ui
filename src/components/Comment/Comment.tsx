@@ -4,6 +4,7 @@ import { Icon, Text, Stack } from '@primitives';
 import { useEdgeCollision } from '@lib/useEdgeCollision';
 import './Comment.css';
 
+/** Props for `Comment`. */
 export interface CommentProps {
   /** An optional string for the author */
   by?: string;

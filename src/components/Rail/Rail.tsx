@@ -5,8 +5,10 @@ import { cn } from '@lib/cn';
 import { applyRailCollapsed, getStoredRailCollapsed, setStoredRailCollapsed } from '@lib/railCollapse';
 import './Rail.css';
 
+/** Props for `Rail`. */
 export interface RailProps {
   children: ReactNode;
+  /** A Tailwind width class for the rail. Defaults to `w-12`. */
   width?: string;
   /** Accessible label for the aside landmark (required when multiple Rails are on a page) */
   'aria-label'?: string;

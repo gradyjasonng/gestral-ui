@@ -2,12 +2,15 @@ import { Fragment } from 'react';
 import { Text, Grid, Stack } from '@primitives';
 import { Tag } from '@components/Tag/Tag';
 
+/** One row of a `MetaList`: a key and one or more values. */
 export interface MetaEntry {
   key: string;
   value: string | string[];
 }
 
+/** Props for `MetaList`. */
 export interface MetaListProps {
+  /** The rows, in order. A row with several values shows each as a tag. */
   meta: MetaEntry[];
   className?: string;
 }

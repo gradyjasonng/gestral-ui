@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 import { Stack, Text } from '@primitives';
 import { cn } from '@lib/cn';
 
+/** Props for `RailSection`. */
 export interface RailSectionProps {
   /** Section heading (e.g. "Layers", "Info", "Up Next") */
   label: string;

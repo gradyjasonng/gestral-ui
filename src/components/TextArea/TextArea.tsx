@@ -2,6 +2,7 @@ import { forwardRef, useImperativeHandle, useLayoutEffect, useRef, type Ref, typ
 import { Field } from '@base-ui/react/field';
 import { cn } from '@lib/cn';
 
+/** Props for `TextArea`. Also accepts any standard `<textarea>` attribute. */
 export interface TextAreaProps extends TextareaHTMLAttributes<HTMLTextAreaElement> {
   /** Makes Enter submit the surrounding form, as in a chat box. Shift+Enter still adds a line. */
   submitOnEnter?: boolean;

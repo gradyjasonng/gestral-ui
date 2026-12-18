@@ -29,6 +29,7 @@ export type ArtboardTone = 'accent' | 'input' | 'secondary';
  */
 export type ArtboardVariant = 'frame' | 'section';
 
+/** The props `Artboard` defines itself; `ArtboardProps` adds those of the element it renders. */
 export interface ArtboardOwnProps {
   /** Fixed width: a number is pixels, a string is any CSS length. Leave it unset for a frame that fills its container. */
   width?: number | string;

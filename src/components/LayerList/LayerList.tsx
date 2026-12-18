@@ -2,6 +2,7 @@ import { Stack, type IconName } from '@primitives';
 import { Button } from '@components/Button/Button';
 import { DEFAULT_ARTBOARD_ICON } from '@lib/defaultArtboardIcon';
 
+/** How far a `LayerList` row is indented: 0, 1 or 2 levels. */
 export type NodeIndent = 0 | 1 | 2;
 
 // Indent by padding a wrapper around the row, not by a margin on the `Button`
@@ -14,6 +15,7 @@ const indentPadding: Record<NodeIndent, string> = {
   2: 'pl-8',
 };
 
+/** One row of a `LayerList`. */
 export interface TocItem {
   label: string;
   /** Where the row links to, as in a page's table of contents. Omit it for a row that is only selected (see `LayerList`'s `value`). */
@@ -36,7 +38,9 @@ function indentForDepth(depth?: number): NodeIndent {
   return Math.min(Math.max((depth ?? 2) - 2, 0), 2) as NodeIndent;
 }
 
+/** Props for `LayerList`. */
 export interface LayerListProps {
+  /** The rows, in order. */
   items: TocItem[];
   /** The selected row's `id` (or `href`). Rows are marked `active` to match, so the list is controlled: pair it with `onValueChange`. Omit it to leave each row's own `active` as given. */
   value?: string | null;
