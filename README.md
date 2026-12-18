@@ -44,7 +44,7 @@ I was *really* into *Clair Obscur: Expedition 33* when I first started this proj
 pnpm add @gradyjasonng/gestral-ui tailwindcss
 ```
 
-You need React (the library is developed against React 19) and Tailwind CSS v4.
+You need React 19 (a peer dependency) and Tailwind CSS v4. The [quick start](https://main--6a58691b5cdafff733026425.chromatic.com/?path=/docs/quick-start--docs) walks through the rest.
 
 In your global CSS:
 
@@ -62,7 +62,7 @@ import { Artboard, Text } from '@gradyjasonng/gestral-ui';
 
 export function Figure() {
   return (
-    <Artboard label="figure-1" tone="default">
+    <Artboard label="figure-1" tone="accent">
       <Text variant="body">Anything can sit in a frame.</Text>
     </Artboard>
   );
