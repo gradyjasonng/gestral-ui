@@ -31,6 +31,10 @@ export type ArtboardVariant = 'frame' | 'section';
 
 /** The props `Artboard` defines itself; `ArtboardProps` adds those of the element it renders. */
 export interface ArtboardOwnProps {
+  /** Fixed width: a number is pixels, a string is any CSS length. Leave it unset for a frame that fills its container. */
+  width?: number | string;
+  /** Fixed height: a number is pixels, a string is any CSS length. Leave it unset for a frame that sizes to its content. */
+  height?: number | string;
   /**
    * Frame label shown above the content, evoking a Figma layer/artboard name.
    * Also becomes this Artboard's `id` (slugified), so omit it for content
@@ -198,8 +202,11 @@ export function Artboard<C extends ElementType = 'div'>({
   exemptFromFrameToggle = false,
   isAlwaysOutlined = false,
   includeInToc: _includeInToc,
+  width,
+  height,
   children,
   className,
+  style,
   as,
   ...rest
 }: ArtboardProps<C>) {
@@ -226,8 +233,10 @@ export function Artboard<C extends ElementType = 'div'>({
       data-artboard-keep-label={frame && keepLabel ? '' : undefined}
       data-artboard-always-outlined={frame && isAlwaysOutlined ? '' : undefined}
       id={label ? slugify(label) : undefined}
+      style={{ width, height, ...(style as object) }}
       className={cn(
-        'relative outline-none bg-transparent overflow-visible w-full p-0',
+        'relative outline-none bg-transparent overflow-visible p-0',
+        width == null && 'w-full',
         hasLabelLine && 'mt-6',
         isSection && 'p-sp-md rounded-xs',
         isSection && hasLabelLine && 'mt-8',
