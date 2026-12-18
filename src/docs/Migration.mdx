@@ -114,9 +114,20 @@ The bundle now starts with `'use client'`, so a Server Component can import Gest
 
 Several fills and muted text colours were adjusted to meet contrast (0.16.0), and a stronger `chrome-border-strong` was added for the neutral connector and the form-control borders. Nothing to change, but visual snapshots of your own pages may differ slightly.
 
+### `TocItem.href` is optional
+
+A `LayerList` row no longer needs a link, because a row can now be selected instead. The `href` field on `TocItem` is therefore `string | undefined`. Code that builds items is unaffected. Code that reads `item.href` from an item you typed as `TocItem` needs a fallback or a check, and the type checker points at each place.
+
+### `TextArea` is wired into `Field`
+
+Like `InputText`, a `TextArea` inside a `Field` is now named, described and marked invalid automatically, and it shows the danger border while invalid. A `TextArea` on its own is unchanged, but give it an `aria-label` since nothing else names it.
+
 ## New things you may want to adopt
 
 - **Form controls on Base UI:** `Field`, `FieldGroup`, `Checkbox`, `RadioGroup`/`Radio`, `Select`, `NumberField` and `DateField`. `InputText` renders through `Field` too, so inside a `Field` it is named, described and marked invalid automatically. Replace hand-rolled `<label htmlFor>` and `aria-describedby` wiring with `Field`.
+- **Selectable layers:** `LayerList` takes `value` and `onValueChange` to mark the selected row and report clicks, and a row can have an `id` and no `href`. Use it for a layer panel instead of a table of contents.
+- **Sized artboards:** `Artboard` takes `width` and `height`, a number of pixels or any CSS length. Without `width` it still fills its container.
+- **A right-hand panel on `Shell`:** the `aside` slot sits to the right of the canvas, scrolls on its own and is hidden below `md`, like the left rails. Give the panel its own width.
 - **`GestralProvider` and `linkComponent`:** wrap your app once so every link-rendering component uses your router's link.
 
   ```tsx
