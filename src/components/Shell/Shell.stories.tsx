@@ -77,6 +77,25 @@ export const PageLayout: Story = {
 };
 
 /**
+ * `aside` adds a panel to the right of the canvas, such as an inspector. It scrolls on its own and,
+ * like the left rails, is hidden below `md`. Give it its own width.
+ */
+export const WithAside: Story = {
+  name: 'With Aside',
+  render: () => (
+    <Shell
+      rails={<SiteRail items={navItems} externalLinks={externalLinks} siteName="Gestral UI" expanded />}
+      canvas={<PageContent />}
+      aside={
+        <Stack direction="col" gap="sm" padding="md" className="w-64">
+          <Text variant="bodySmall">Inspector</Text>
+        </Stack>
+      }
+    />
+  ),
+};
+
+/**
  * Mobile composition: a MobileNav in the `overline` slot provides the top
  * bar + drawer below `md`, while the rails column hides itself
  * (`hidden md:flex`) and the canvas fills the full width. On `md` and up the

@@ -7,6 +7,7 @@ import { Rail } from '@components/Rail/Rail';
 import { RailSection } from '@components/RailSection/RailSection';
 import { Artboard, type ArtboardTone } from '@components/Artboard/Artboard';
 import { Button } from '@components/Button/Button';
+import { LayerList } from '@components/LayerList/LayerList';
 import { Dialog } from '@components/Dialog/Dialog';
 import { Field } from '@components/Field/Field';
 import { InputText } from '@components/InputText/InputText';
@@ -14,7 +15,7 @@ import { NumberField } from '@components/NumberField/NumberField';
 import { Select } from '@components/Select/Select';
 import { Checkbox } from '@components/Checkbox/Checkbox';
 import { TextArea } from '@components/TextArea/TextArea';
-import { Stack, Surface, Text } from '@primitives';
+import { Stack, Text } from '@primitives';
 
 interface Frame {
   id: string;
@@ -63,28 +64,51 @@ function Playground() {
       rails={
         <Rail width="w-56" aria-label="Layers">
           <RailSection label="Layers">
-            <Stack direction="col" gap="xs">
-              {frames.map((frame) => (
-                <Button
-                  key={frame.id}
-                  variant="horizontal"
-                  size="sm"
-                  icon="frame"
-                  active={frame.id === selectedId}
-                  onClick={() => setSelectedId(frame.id)}
-                >
-                  {frame.name}
-                </Button>
-              ))}
-            </Stack>
+            <LayerList
+              items={frames.map((frame) => ({ id: frame.id, label: frame.name }))}
+              value={selectedId}
+              onValueChange={setSelectedId}
+            />
           </RailSection>
         </Rail>
       }
+      aside={
+        <Stack direction="col" gap="md" padding="md" as="aside" aria-label="Inspector" className="w-64">
+        {selected == null ? (
+          <Text variant="bodySmall" className="text-chrome-text-secondary">
+            Select a layer to edit it.
+          </Text>
+        ) : (
+          <>
+            <Field label="Name">
+              <InputText value={selected.name} onChange={(event) => update({ name: event.target.value })} />
+            </Field>
+            <Stack direction="row" gap="sm">
+              <Field label="Width">
+                <NumberField value={selected.width} min={40} max={640} scrubLabel="W" unit="px" onValueChange={(width) => width != null && update({ width })} />
+              </Field>
+              <Field label="Height">
+                <NumberField value={selected.height} min={40} max={640} scrubLabel="H" unit="px" onValueChange={(height) => height != null && update({ height })} />
+              </Field>
+            </Stack>
+            <Field label="Tone">
+              <Select options={TONES} value={selected.tone} onValueChange={(tone) => update({ tone: tone as ArtboardTone })} />
+            </Field>
+            <Checkbox label="Visible" checked={selected.visible} onCheckedChange={(visible) => update({ visible })} />
+            <Field label="Notes">
+              <TextArea value={selected.notes} onChange={(event) => update({ notes: event.target.value })} />
+            </Field>
+            <Button variant="horizontal" size="sm" icon="x" palette="danger" onClick={() => setConfirmDelete(true)}>
+              Delete frame
+            </Button>
+          </>
+        )}
+        </Stack>
+      }
       canvas={
         <Canvas className="p-12">
-          <Stack direction="row" gap="xl" align="start">
-            <Stack direction="row" gap="xl" align="start" wrap className="flex-1">
-              {frames
+          <Stack direction="row" gap="xl" align="start" wrap>
+            {frames
                 .filter((frame) => frame.visible)
                 .map((frame) => (
                   <Artboard
@@ -93,7 +117,8 @@ function Playground() {
                     tone={frame.tone}
                     isAlwaysOutlined={frame.id === selectedId}
                     withHandles={frame.id === selectedId}
-                    style={{ width: frame.width, height: frame.height }}
+                    width={frame.width}
+                    height={frame.height}
                   >
                     <Text variant="bodySmall" className="text-canvas-text-secondary">
                       {frame.width} × {frame.height}
@@ -101,40 +126,6 @@ function Playground() {
                   </Artboard>
                 ))}
             </Stack>
-            <Surface palette="chrome" className="w-64 shrink-0 rounded-lg" aria-label="Inspector" as="aside">
-              <Stack direction="col" gap="md" padding="md">
-                {selected == null ? (
-                  <Text variant="bodySmall" className="text-chrome-text-secondary">
-                    Select a layer to edit it.
-                  </Text>
-                ) : (
-                  <>
-                    <Field label="Name">
-                      <InputText value={selected.name} onChange={(event) => update({ name: event.target.value })} />
-                    </Field>
-                    <Stack direction="row" gap="sm">
-                      <Field label="Width">
-                        <NumberField value={selected.width} min={40} max={640} scrubLabel="W" unit="px" onValueChange={(width) => width != null && update({ width })} />
-                      </Field>
-                      <Field label="Height">
-                        <NumberField value={selected.height} min={40} max={640} scrubLabel="H" unit="px" onValueChange={(height) => height != null && update({ height })} />
-                      </Field>
-                    </Stack>
-                    <Field label="Tone">
-                      <Select options={TONES} value={selected.tone} onValueChange={(tone) => update({ tone: tone as ArtboardTone })} />
-                    </Field>
-                    <Checkbox label="Visible" checked={selected.visible} onCheckedChange={(visible) => update({ visible })} />
-                    <Field label="Notes">
-                      <TextArea value={selected.notes} onChange={(event) => update({ notes: event.target.value })} />
-                    </Field>
-                    <Button variant="horizontal" size="sm" icon="x" palette="danger" onClick={() => setConfirmDelete(true)}>
-                      Delete frame
-                    </Button>
-                  </>
-                )}
-              </Stack>
-            </Surface>
-          </Stack>
           <Dialog
             open={confirmDelete}
             onClose={() => setConfirmDelete(false)}
@@ -173,11 +164,9 @@ type Story = StoryObj<typeof meta>;
  * colour literals and no one-off CSS, and the play test drives it end to end: pick a layer, edit
  * the inspector, delete.
  *
- * Gaps this build found, to settle before 1.0 rather than work around:
- * - `LayerList` takes `href` links, not a selected id and `onSelect`, so the layers here are
- *   `Button`s.
- * - `Artboard` has no `width` or `height`, so the size goes in through `style`.
- * - `Shell` has no right-hand rail, so the inspector sits inside the canvas.
+ * Building it found three gaps, now closed: `LayerList` takes a controlled `value` and
+ * `onValueChange`, `Artboard` takes `width` and `height`, and `Shell` has an `aside` slot for the
+ * inspector.
  */
 export const Inspector: Story = {
   render: () => <Playground />,

@@ -41,6 +41,25 @@ export const Default: Story = {
 };
 
 /**
+ * `width` and `height` fix the frame's size: a number is pixels, a string is any CSS length. Unset,
+ * a frame fills its container's width and sizes to its content, as before. A tool binds these to
+ * its inspector.
+ */
+export const Sized: Story = {
+  args: {
+    label: 'phone',
+    width: 320,
+    height: 200,
+    children: placeholder,
+  },
+  play: async ({ canvasElement }) => {
+    const frame = canvasElement.querySelector('[data-artboard-border]') as HTMLElement;
+    await expect(frame.style.width).toBe('320px');
+    await expect(frame.style.height).toBe('200px');
+  },
+};
+
+/**
  * `input` tone (second-hue accent) — use when the Artboard wraps an
  * embedded mini-app, prototype, or other live/interactive content, so it
  * reads visually distinct from static prose.

@@ -1,4 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
+import { useState } from 'react';
+import { expect, userEvent, within } from 'storybook/test';
 import { LayerList } from './LayerList';
 
 const meta = {
@@ -47,5 +49,33 @@ export const PerItemIconOverride: Story = {
       { label: 'The gallery',    href: '#gallery',  depth: 2, icon: 'palette' },
       { label: 'How it works',   href: '#how',      depth: 2 },
     ],
+  },
+};
+
+/**
+ * `value` and `onValueChange` make the list a controlled selection, for a tool where rows are
+ * picked rather than followed. Rows take an `id` instead of an `href`. The selected row is marked
+ * `active`.
+ */
+export const Selectable: Story = {
+  render: function Render() {
+    const [value, setValue] = useState<string | null>('hero');
+    return (
+      <LayerList
+        items={[
+          { id: 'hero', label: 'Hero' },
+          { id: 'pricing', label: 'Pricing' },
+          { id: 'faq', label: 'FAQ', depth: 3 },
+        ]}
+        value={value}
+        onValueChange={setValue}
+      />
+    );
+  },
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    await userEvent.click(canvas.getByRole('button', { name: 'Pricing' }));
+    await expect(canvas.getByRole('button', { name: 'Pricing' }).firstElementChild).toHaveClass('bg-accent-active');
+    await expect(canvas.getByRole('button', { name: 'Hero' }).firstElementChild).not.toHaveClass('bg-accent-active');
   },
 };
