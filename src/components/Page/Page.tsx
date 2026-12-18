@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import { cn } from '@lib/cn';
 
+/** Props for `Page`. */
 export interface PageProps {
   children: ReactNode;
   className?: string;

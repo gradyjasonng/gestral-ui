@@ -4,7 +4,9 @@ import { TEXT_SCALE, type TextVariant } from '@lib/textScale';
 
 export type { TextVariant };
 
+/** Props for `Text`. Also accepts any standard attribute of the rendered element except `children` and `className`, which it takes itself. */
 export interface TextProps extends Omit<ComponentPropsWithoutRef<'p'>, 'children' | 'className'> {
+  /** The typographic style, which also picks the default HTML element and typeface. See the Text stories for each. */
   variant?: TextVariant;
   children: ReactNode;
   className?: string;

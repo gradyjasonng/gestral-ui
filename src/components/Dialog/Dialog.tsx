@@ -2,8 +2,10 @@ import { useEffect, useId, useRef, type DialogHTMLAttributes, type ReactNode } f
 import { Stack, Text } from '@primitives';
 import { cn } from '@lib/cn';
 
+/** Props for `Dialog`. Also accepts any standard `<dialog>` attribute except those it redefines. */
 export interface DialogProps
   extends Omit<DialogHTMLAttributes<HTMLDialogElement>, 'open' | 'title' | 'children' | 'onClose' | 'onCancel'> {
+  /** Whether the dialog is showing. Controlled: change it in response to `onClose` and to your own buttons. */
   open: boolean;
   /** Called when the reader dismisses the dialog with Escape. Set `open` to `false` in response. */
   onClose: () => void;

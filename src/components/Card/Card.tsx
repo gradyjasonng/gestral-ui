@@ -10,7 +10,9 @@ export type CardElevation = SurfaceElevation;
 export type CardSurface = Extract<SurfacePalette, 'chrome' | 'editorial'>;
 
 type CardOwnProps = {
+  /** Shadow depth. Defaults to `flat`. */
   elevation?: CardElevation;
+  /** Which token set the card uses. Defaults to `chrome`. */
   surface?: CardSurface;
   children?: ReactNode;
   className?: string;
@@ -18,13 +20,19 @@ type CardOwnProps = {
   as?: ElementType;
 };
 
+/** Props for `Card`. A card is a link (`href`), a button (`onClick`) or neither, and setting both is a type error. */
 export type CardProps = CardOwnProps &
   (
-    | ({ href: string; onClick?: never } & Omit<AnchorHTMLAttributes<HTMLAnchorElement>, 'href' | 'className' | 'children'>)
-    | ({ href?: undefined; onClick: NonNullable<ButtonHTMLAttributes<HTMLButtonElement>['onClick']> } & Omit<
-        ButtonHTMLAttributes<HTMLButtonElement>,
-        'onClick' | 'className' | 'children'
-      >)
+    | ({
+        /** Makes the card a link to this address. Also accepts any standard `<a>` attribute. */
+        href: string;
+        onClick?: never;
+      } & Omit<AnchorHTMLAttributes<HTMLAnchorElement>, 'href' | 'className' | 'children'>)
+    | ({
+        href?: undefined;
+        /** Makes the card a button that calls this on click. Also accepts any standard `<button>` attribute. */
+        onClick: NonNullable<ButtonHTMLAttributes<HTMLButtonElement>['onClick']>;
+      } & Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'onClick' | 'className' | 'children'>)
     | ({ href?: undefined; onClick?: undefined } & Omit<HTMLAttributes<HTMLDivElement>, 'className' | 'children'>)
   );
 

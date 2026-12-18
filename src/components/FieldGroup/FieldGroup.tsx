@@ -2,6 +2,7 @@ import { useId, type ReactNode } from 'react';
 import { Fieldset } from '@base-ui/react/fieldset';
 import { cn } from '@lib/cn';
 
+/** Props for `FieldGroup`. */
 export interface FieldGroupProps {
   /** Names the group, read out before each control inside it. */
   legend: ReactNode;

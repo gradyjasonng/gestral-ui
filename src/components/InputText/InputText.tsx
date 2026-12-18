@@ -2,6 +2,7 @@ import { forwardRef, type InputHTMLAttributes } from 'react';
 import { Field } from '@base-ui/react/field';
 import { cn } from '@lib/cn';
 
+/** Props for `InputText`: any standard `<input>` attribute. */
 export type InputTextProps = InputHTMLAttributes<HTMLInputElement>;
 
 /**

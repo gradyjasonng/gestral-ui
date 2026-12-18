@@ -12,6 +12,7 @@ export const LogoPlaceholder = () => (
   <span className="w-6 h-6 rounded-sm bg-accent-default shrink-0" aria-hidden="true" />
 );
 
+/** One navigation entry of a `SiteRail`. */
 export interface SiteRailItem {
   label: string;
   href: string;
@@ -27,6 +28,7 @@ export interface SiteRailItem {
   onClick?: MouseEventHandler<HTMLElement>;
 }
 
+/** One entry of a `SiteRail`'s secondary links: a page, an external site or a social profile. */
 export interface SiteRailExternalLink {
   label: string;
   href: string;
@@ -43,7 +45,9 @@ export interface SiteRailExternalLink {
   preview?: ReactNode;
 }
 
+/** Props for `SiteRail`. */
 export interface SiteRailProps {
+  /** The main navigation entries, in order. */
   items: SiteRailItem[];
   /**
     A secondary set of links — individual pages, external sites, or social
@@ -56,8 +60,11 @@ export interface SiteRailProps {
   externalLinks?: SiteRailExternalLink[];
   /** Gray `labelSm` heading rendered just below the divider, above `externalLinks`. Only shown when the rail is `expanded`. */
   externalLinksLabel?: string;
+  /** Site name, shown beside the logo when the rail is expanded. */
   siteName?: string;
+  /** Logo shown at the top of the rail. Defaults to a small accent square. */
   logo?: ReactNode;
+  /** Where the logo links to, usually the home page. */
   logoHref?: string;
   /** When true, shows labels alongside icons */
   expanded?: boolean;

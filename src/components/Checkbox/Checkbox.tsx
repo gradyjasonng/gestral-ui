@@ -5,6 +5,7 @@ import { Icon } from '@primitives';
 import { cn } from '@lib/cn';
 import { choiceBoxStates } from '@lib/choiceBox';
 
+/** Props for `Checkbox`. */
 export interface CheckboxProps {
   /** The checkbox's visible name. Clicking it toggles the checkbox. */
   label: ReactNode;
@@ -18,8 +19,11 @@ export interface CheckboxProps {
   onCheckedChange?: (checked: boolean) => void;
   /** A mixed state, for a parent that summarises a set. A click still sets it to checked. */
   indeterminate?: boolean;
+  /** Dims the checkbox and stops it being toggled. */
   disabled?: boolean;
+  /** Shows the state but does not let the reader change it. */
   readOnly?: boolean;
+  /** Marks the field as required in a submitted form. */
   required?: boolean;
   /** Names the field in a submitted form. */
   name?: string;

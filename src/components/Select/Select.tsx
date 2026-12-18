@@ -3,12 +3,14 @@ import { Select as BaseSelect } from '@base-ui/react/select';
 import { Icon } from '@primitives';
 import { cn } from '@lib/cn';
 
+/** One choice in a `Select`. */
 export interface SelectOption<Value = string> {
   value: Value;
   label: ReactNode;
   disabled?: boolean;
 }
 
+/** Props for `Select`. */
 export interface SelectProps<Value = string> {
   /** The choices, in order. */
   options: ReadonlyArray<SelectOption<Value>>;
@@ -20,8 +22,11 @@ export interface SelectProps<Value = string> {
   onValueChange?: (value: Value) => void;
   /** Shown while nothing is chosen. */
   placeholder?: string;
+  /** Dims the select and stops it opening. */
   disabled?: boolean;
+  /** Shows the chosen value but does not let the reader change it. */
   readOnly?: boolean;
+  /** Marks the field as required in a submitted form. */
   required?: boolean;
   /** Names the field in a submitted form. */
   name?: string;

@@ -3,6 +3,7 @@ import { NumberField as BaseNumberField } from '@base-ui/react/number-field';
 import { Icon } from '@primitives';
 import { cn } from '@lib/cn';
 
+/** Props for `NumberField`. */
 export interface NumberFieldProps {
   /** Controlled value. `null` is an empty field. Pair with `onValueChange`. */
   value?: number | null;
@@ -10,7 +11,9 @@ export interface NumberFieldProps {
   defaultValue?: number;
   /** Called with the new number, or `null` when the field is cleared. */
   onValueChange?: (value: number | null) => void;
+  /** Smallest allowed value. */
   min?: number;
+  /** Largest allowed value. */
   max?: number;
   /** How far an Arrow key or a stepper button moves the value. Defaults to 1. */
   step?: number;
@@ -29,8 +32,11 @@ export interface NumberFieldProps {
   scrubLabel?: ReactNode;
   /** Formats the number, for example `{ style: 'percent' }` or `{ maximumFractionDigits: 2 }`. */
   format?: Intl.NumberFormatOptions;
+  /** Dims the field and stops it being edited or stepped. */
   disabled?: boolean;
+  /** Shows the value but does not let the reader change it. */
   readOnly?: boolean;
+  /** Marks the field as required in a submitted form. */
   required?: boolean;
   /** Names the field in a submitted form. */
   name?: string;

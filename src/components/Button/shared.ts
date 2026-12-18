@@ -37,6 +37,7 @@ export {
   inactiveMutedClass,
 } from '@primitives/Surface/Surface';
 
+/** Button size, `xs` to `xl`. It sets the text size, the padding and, unless `iconSize` overrides it, the icon size. */
 export type ButtonSize = 'xs' | 'sm' | 'md' | 'lg' | 'xl';
 
 export const buttonToIconSizeMap = { xs: 'xs', sm: 'xs', md: 'sm', lg: 'md', xl: 'lg' } as const;

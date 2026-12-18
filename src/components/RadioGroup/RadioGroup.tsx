@@ -4,6 +4,7 @@ import { RadioGroup as BaseRadioGroup } from '@base-ui/react/radio-group';
 import { cn } from '@lib/cn';
 import { choiceBoxStates } from '@lib/choiceBox';
 
+/** Props for `RadioGroup`. */
 export interface RadioGroupProps<Value = string> {
   /** Controlled value. Pair with `onValueChange`. */
   value?: Value;
@@ -11,8 +12,11 @@ export interface RadioGroupProps<Value = string> {
   defaultValue?: Value;
   /** Called with the chosen value, not an event. */
   onValueChange?: (value: Value) => void;
+  /** Dims every radio in the group and stops them being chosen. */
   disabled?: boolean;
+  /** Shows the chosen value but does not let the reader change it. */
   readOnly?: boolean;
+  /** Marks the group as required in a submitted form. */
   required?: boolean;
   /** Names the field in a submitted form. */
   name?: string;
@@ -36,6 +40,7 @@ export function RadioGroup<Value = string>({ onValueChange, className, ...rest }
   );
 }
 
+/** Props for `Radio`. */
 export interface RadioProps<Value = string> {
   /** The value the group takes when this radio is chosen. */
   value: Value;
@@ -43,6 +48,7 @@ export interface RadioProps<Value = string> {
   label: ReactNode;
   /** Help text under the label. */
   description?: ReactNode;
+  /** Dims this radio and stops it being chosen. */
   disabled?: boolean;
   className?: string;
 }

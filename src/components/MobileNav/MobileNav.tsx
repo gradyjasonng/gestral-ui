@@ -7,6 +7,7 @@ import { LabelledIconButton } from '@components/Button/LabelledIconButton';
 import { cn } from '@lib/cn';
 import { LinkAnchor } from '@lib/linkComponent';
 
+/** Props for `MobileNav`. */
 export interface MobileNavProps {
   /**
    * Top-level nav entries, rendered as a row of icon+label buttons in the
@@ -15,8 +16,11 @@ export interface MobileNavProps {
    * plain link. Omit the entry the logo already stands in for (Home).
    */
   items: SiteRailItem[];
+  /** Site name shown in the top bar. */
   siteName?: string;
+  /** Logo shown in the top bar, linking to `logoHref`. */
   logo?: ReactNode;
+  /** Where the logo links to, usually the home page. */
   logoHref?: string;
   /**
    * Section name shown under `siteName` in the bar (e.g. "Blog") — mirrors

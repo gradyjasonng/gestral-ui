@@ -2,8 +2,10 @@ import type { HTMLAttributes, ReactNode } from 'react';
 import { cn } from '@lib/cn';
 import { Text } from '@primitives/Text/Text';
 
+/** The look of a `Popover`. Only `annotation` (the accent palette) exists today. */
 export type PopoverVariant = 'annotation';
 
+/** Props for `Popover`. Also accepts any standard HTML attribute except `children`. */
 export interface PopoverProps extends Omit<HTMLAttributes<HTMLElement>, 'children'> {
   children: ReactNode;
   /** Color scheme applied to the popover. Defaults to `'annotation'` (accent palette). */

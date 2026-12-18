@@ -13,9 +13,12 @@ import {
   dangerClass,
 } from './shared';
 
+/** Where the label sits relative to the icon in a `LabelledIconButton`. */
 export type LabelledIconButtonDirection = 'horizontal' | 'vertical';
 
+/** Props for `LabelledIconButton`. Takes `Button`'s other props except `variant`, `icon` and `children`. */
 export interface LabelledIconButtonProps extends Omit<ButtonProps, 'variant' | 'icon' | 'children'> {
+  /** The icon, by name. */
   icon: IconName;
   /** Label text, rendered outside the icon fill. */
   children: ReactNode;

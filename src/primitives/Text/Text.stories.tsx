@@ -1,9 +1,10 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Text, type TextVariant } from './Text';
 
 const meta = {
   title: 'Primitives/Text',
   component: Text,
+  tags: ['autodocs'],
   args: {
     children: 'The quick brown fox jumps over the lazy dog',
   },

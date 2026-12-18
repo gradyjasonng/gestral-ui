@@ -1,10 +1,11 @@
-import type { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Link } from './Link';
 import { Text } from '@primitives';
 
 const meta = {
   title: 'Content/Link',
   component: Link,
+  tags: ['autodocs'],
   args: {
     children: 'Link text',
     href: '#',

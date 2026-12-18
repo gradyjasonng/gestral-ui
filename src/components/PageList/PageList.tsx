@@ -4,6 +4,7 @@ import { Button } from '@components/Button/Button';
 import { buttonHeightMap } from '@components/Button/shared';
 import { ButtonWithPreviewCard } from '@components/ButtonWithPreviewCard/ButtonWithPreviewCard';
 
+/** One entry of a `PageList`. */
 export interface PageListItem {
   label: string;
   href: string;
@@ -13,7 +14,9 @@ export interface PageListItem {
   previewCard: ReactNode;
 }
 
+/** Props for `PageList`. */
 export interface PageListProps {
+  /** The entries, in order. */
   pages: PageListItem[];
   /** Entries shown per page before pagination kicks in. Defaults to 6. */
   pageSize?: number;
