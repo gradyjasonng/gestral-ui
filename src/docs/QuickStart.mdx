@@ -39,7 +39,7 @@ The input and secondary colours, and dark mode, follow. See the **Theming guide*
 
 ## 4. Use a component
 
-```tsx
+```tsx check
 import { Artboard, Text } from '@gradyjasonng/gestral-ui';
 
 export function Hello() {
@@ -57,7 +57,7 @@ An `Artboard` is invisible at rest and outlines on hover or focus, like a frame 
 
 The form controls are controlled: they take a value and report a change, never an event. Wrap one in a `Field` and its label, description and error are wired to it for you.
 
-```tsx
+```tsx check
 import { useState } from 'react';
 import { Field, InputText, NumberField, Button } from '@gradyjasonng/gestral-ui';
 
@@ -87,7 +87,7 @@ Errors are written, not only coloured. `Select`, `Checkbox`, `RadioGroup`, `Date
 
 Components that render links (`Button`, `Card`, `Link` and the rest) use a plain `<a>` unless you tell them otherwise. Wrap your app once with your router's link component:
 
-```tsx
+```tsx check
 import Link from 'next/link';
 import { GestralProvider } from '@gradyjasonng/gestral-ui';
 
