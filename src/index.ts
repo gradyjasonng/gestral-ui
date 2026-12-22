@@ -20,6 +20,10 @@ export type { SurfaceProps, SurfaceElevation, SurfacePalette } from './primitive
 export { Button } from './components/Button/Button';
 export type { ButtonProps, ButtonVariant, ButtonSize, ButtonSurface, ButtonPalette } from './components/Button/Button';
 export { LabelledIconButton } from './components/Button/LabelledIconButton';
+export { FloatingButton } from './components/FloatingButton/FloatingButton';
+export type { FloatingButtonProps } from './components/FloatingButton/FloatingButton';
+export { PrimaryButton } from './components/PrimaryButton/PrimaryButton';
+export type { PrimaryButtonProps } from './components/PrimaryButton/PrimaryButton';
 export type { LabelledIconButtonProps, LabelledIconButtonDirection } from './components/Button/LabelledIconButton';
 export { InputText } from './components/InputText/InputText';
 export type { InputTextProps } from './components/InputText/InputText';
