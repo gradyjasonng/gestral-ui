@@ -18,9 +18,11 @@ export interface PrimaryButtonProps extends ButtonHTMLAttributes<HTMLButtonEleme
 
 const base =
   'inline-flex max-w-full cursor-pointer select-none items-center justify-center gap-sp-sm rounded-sm px-sp-md py-sp-sm ' +
-  // Solid brand fill with the surface colour as text, which reads in both modes.
-  'bg-accent-default text-chrome-surface transition-colors ' +
-  'hover:bg-accent-text active:bg-accent-text active:opacity-90 ' +
+  // Solid fill from the accent text step, which passes 4.5:1 against the surface colour in both
+  // modes (white on the dark light-mode step, dark on the pale dark-mode step). The fill is not
+  // `accent-default`: that step is about 2.5:1 against white, so it is too light to carry text.
+  'bg-accent-text text-chrome-surface transition-opacity ' +
+  'hover:opacity-90 active:opacity-80 ' +
   'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-default ' +
   'disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-40';
 
