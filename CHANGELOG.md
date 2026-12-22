@@ -1,3 +1,15 @@
+# [0.26.0](https://github.com/gradyjasonng/gestral-ui/compare/v0.25.0...v0.26.0) (2026-12-22)
+
+
+### Bug Fixes
+
+* **primary-button:** pass contrast on the solid accent fill ([3551a55](https://github.com/gradyjasonng/gestral-ui/commit/3551a55b8a8da51ea209272c51c93c624796aee0))
+
+
+### Features
+
+* add FloatingButton and PrimaryButton components ([db62825](https://github.com/gradyjasonng/gestral-ui/commit/db62825f2cf8e0a9ecf4bec9e1c840bfab027075))
+
 # [0.25.0](https://github.com/gradyjasonng/gestral-ui/compare/v0.24.0...v0.25.0) (2026-12-18)
 
 
